@@ -76,7 +76,7 @@ impl Rng {
     // Deterministic stochastic rounding, not a binomial population model.
     fn rate(&mut self, n: i64, per_million: i64) -> i64 {
         let x = n * per_million;
-        x / 1_000_000 + i64::from((self.next() % 1_000_000) < (x % 1_000_000) as u64)
+        x / 1_000_000 + if (self.next() % 1_000_000) < (x % 1_000_000) as u64 { 1 } else { 0 }
     }
 }
 
@@ -173,7 +173,7 @@ impl World {
             for _ in 0..firms_per_sector {
                 let account = cash.len();
                 cash.push(capacity * 30_000);
-                firms.push(Firm { account, sector, capacity, workers: 0, wage: 1_000 });
+                firms.push(Firm { account, sector, capacity, workers: 0, wage: 300 });
             }
         }
         let landlord = cash.len();
@@ -182,7 +182,7 @@ impl World {
         let initial = cash.iter().sum();
         Self {
             day: 0, pops, firms, prices: Prices {
-                grain: 40, wholesale_food: 100, retail_food: 180, daily_rent: 120,
+                grain: 50, wholesale_food: 100, retail_food: 180, daily_rent: 120,
             },
             housing_units: groups as i64 * 39,
             last: Daily::default(), ledger: Ledger { cash, initial }, inventory,
@@ -212,10 +212,27 @@ impl World {
         Self::rotated(&mut indices, self.day);
         let mut jobs: Vec<_> = (0..self.firms.len()).collect();
         Self::rotated(&mut jobs, self.day);
+        // Hire for anticipated sales rather than keeping every site at full capacity.
+        // The common demand proxy is a simplifying assumption, not private forecasts.
+        let target = if self.day == 0 { self.population() } else {
+            (self.population() + self.last.retail_food.demand) / 2
+        };
+        let ceil = |n: i64, divisor: i64| (n.max(0) + divisor - 1) / divisor;
+        let mut need = [
+            ceil(target - self.stock(GRAIN), 8),
+            ceil(target - self.stock(FOOD), 7),
+            ceil(target, 6),
+        ];
+        let mut sites = [0_i64; 3];
+        let slot = |s: Sector| match s { Sector::Farm => 0, Sector::Mill => 1, Sector::Shop => 2 };
+        for f in &self.firms { sites[slot(f.sector)] += 1; }
         let mut cursor = 0;
         for fi in jobs {
             let f = &mut self.firms[fi];
-            let mut remaining = f.capacity.min(self.ledger.cash[f.account] / f.wage);
+            let k = slot(f.sector);
+            let planned = ceil(need[k], sites[k].max(1)).min(f.capacity);
+            sites[k] -= 1;
+            let mut remaining = planned.min(self.ledger.cash[f.account] / f.wage);
             f.workers = 0;
             while remaining > 0 && cursor < indices.len() {
                 let p = &mut self.pops[indices[cursor]];
@@ -229,6 +246,7 @@ impl World {
                 remaining -= n;
                 d.wages += pay;
             }
+            need[k] = (need[k] - f.workers).max(0);
         }
     }
     fn housing(&mut self, d: &mut Daily) {
@@ -251,20 +269,25 @@ impl World {
     fn dividends(&mut self, d: &mut Daily) {
         // Aggregate domestic ownership: distribute excess cash, not fictional income.
         // Cash buffer is a heuristic; this is not yet profit-based corporate accounting.
-        let mut paid = 0;
-        let mut owners: Vec<_> = self.pops.iter().filter(|p| p.adults > 0).map(|p| p.account).collect();
-        if owners.is_empty() { return; }
-        Self::rotated(&mut owners, self.day);
-        let mut n = 0;
+        let owners: Vec<_> = self.pops.iter().filter(|p| p.adults > 0).map(|p| (p.account, p.adults)).collect();
+        let total_weight: i64 = owners.iter().map(|(_, n)| *n).sum();
+        if total_weight == 0 { return; }
+        // Use the landlord account as a domestic distribution pool in this prototype.
+        // Equal per-adult ownership is a placeholder for a real equity ledger.
         for f in &self.firms {
             let excess = (self.ledger.cash[f.account] - f.capacity * 30_000).max(0) / 2;
-            self.ledger.transfer(f.account, owners[n % owners.len()], excess);
-            paid += excess;
-            n += 1;
+            self.ledger.transfer(f.account, self.landlord, excess);
         }
-        let rent = self.ledger.cash[self.landlord];
-        self.ledger.transfer(self.landlord, owners[n % owners.len()], rent);
-        d.dividends = paid + rent;
+        let pool = self.ledger.cash[self.landlord];
+        let mut left = pool;
+        for (i, &(account, weight)) in owners.iter().enumerate() {
+            let share = if i + 1 == owners.len() { left } else {
+                (pool as i128 * weight as i128 / total_weight as i128) as i64
+            };
+            self.ledger.transfer(self.landlord, account, share);
+            left -= share;
+        }
+        d.dividends = pool;
     }
     fn demographics(&mut self, d: &mut Daily) {
         for p in &mut self.pops {

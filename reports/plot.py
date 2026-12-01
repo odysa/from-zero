@@ -1,5 +1,6 @@
 """Check the saved series and generate the validation charts."""
 from pathlib import Path
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -13,8 +14,9 @@ INITIAL_POPULATION = 100_000
 
 
 def main():
-    daily = pd.read_csv(REPORTS / "economy-daily.csv").set_index("day")
-    cli = pd.read_csv(REPORTS / "economy-100y.csv").set_index("day")
+    output_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else REPORTS
+    daily = pd.read_csv(output_dir / "economy-daily.csv").set_index("day")
+    cli = pd.read_csv(output_dir / "economy-100y.csv").set_index("day")
     assert daily.index.equals(pd.RangeIndex(1, 36_501))
     assert cli.index.equals(pd.Index([*range(30, 36_501, 30), 36_500]))
     for column in ["population", "adults", "employed", "food_consumed",
@@ -67,7 +69,7 @@ def main():
     ax.set(title="Cash by account category", ylabel="Millions of currency units", xlabel="Simulated years")
     ax.legend(loc="lower right")
     fig.suptitle("100-year simulation · seed 42", fontsize=16)
-    fig.savefig(REPORTS / "economy-100y.png", dpi=160)
+    fig.savefig(output_dir / "economy-100y.png", dpi=160)
     plt.close(fig)
 
     first_year = daily.iloc[:365]
@@ -75,13 +77,11 @@ def main():
     for signal in ("demand", "supply"):
         axes[0].plot(first_year.index, first_year[f"retail_{signal}"], label=f"Retail {signal}")
     axes[0].plot(first_year.index, first_year.food_consumed, linestyle="--", label="Consumed")
-    axes[0].set(title="Retail market collapse", ylabel="Food units per day")
-    axes[0].axvline(130, color="gray", linestyle=":")
+    axes[0].set(title="Retail food supply, demand and consumption", ylabel="Food units per day")
     axes[0].legend()
     axes[1].plot(first_year.index, first_year.employed, label="Employed")
-    axes[1].axvline(184, color="gray", linestyle=":")
-    axes[1].set(title="Employment falls to zero", xlabel="Simulated day", ylabel="People")
-    fig.savefig(REPORTS / "collapse-year-1.png", dpi=160)
+    axes[1].set(title="Employment", xlabel="Simulated day", ylabel="People")
+    fig.savefig(output_dir / "markets-year-1.png", dpi=160)
     plt.close(fig)
 
 

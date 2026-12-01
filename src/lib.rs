@@ -5,6 +5,20 @@ pub type Account = usize;
 const GRAIN: usize = 0;
 const FOOD: usize = 1;
 const GOODS: usize = 2;
+const WAGE: Money = 300;
+const FARM_OUTPUT: Quantity = 8;
+const MILL_OUTPUT: Quantity = 7;
+const SHOP_OUTPUT: Quantity = 6;
+
+fn wage_cost_per_unit(output: Quantity) -> Money {
+    (WAGE + output - 1) / output
+}
+
+// Limit posted quotes to a band around full-throughput replacement cost.
+// The band represents a fixed markup range in this prototype.
+fn commodity_price(price: Money, flow: Flow, unit_cost: Money) -> Money {
+    adjust_price(price, flow.demand, flow.supply).clamp(unit_cost, 2 * unit_cost)
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Sector { Farm, Mill, Shop }
@@ -173,7 +187,7 @@ impl World {
             for _ in 0..firms_per_sector {
                 let account = cash.len();
                 cash.push(capacity * 30_000);
-                firms.push(Firm { account, sector, capacity, workers: 0, wage: 300 });
+                firms.push(Firm { account, sector, capacity, workers: 0, wage: WAGE });
             }
         }
         let landlord = cash.len();
@@ -219,9 +233,9 @@ impl World {
         };
         let ceil = |n: i64, divisor: i64| (n.max(0) + divisor - 1) / divisor;
         let mut need = [
-            ceil(target - self.stock(GRAIN), 8),
-            ceil(target - self.stock(FOOD), 7),
-            ceil(target, 6),
+            ceil(target - self.stock(GRAIN), FARM_OUTPUT),
+            ceil(target - self.stock(FOOD), MILL_OUTPUT),
+            ceil(target, SHOP_OUTPUT),
         ];
         let mut sites = [0_i64; 3];
         let slot = |s: Sector| match s { Sector::Farm => 0, Sector::Mill => 1, Sector::Shop => 2 };
@@ -321,7 +335,6 @@ impl World {
         let old_food = self.stock(FOOD);
         let mut d = Daily::default();
         self.labor(&mut d);
-        self.housing(&mut d);
         let mut farms = self.firms_in(Sector::Farm);
         let mut mills = self.firms_in(Sector::Mill);
         let mut shops = self.firms_in(Sector::Shop);
@@ -332,22 +345,23 @@ impl World {
         // Farms produce grain. Storage cap limits production when stocks accumulate.
         for &i in &farms {
             let f = &self.firms[i];
-            let q = (f.workers * 8).min((f.capacity * 40 - self.inventory[f.account][GRAIN]).max(0));
+            let q = (f.workers * FARM_OUTPUT).min((f.capacity * 40 - self.inventory[f.account][GRAIN]).max(0));
             self.inventory[f.account][GRAIN] += q;
             d.grain_produced += q;
         }
         let buyers: Vec<_> = mills.iter().map(|&i| {
             let f = &self.firms[i];
-            Order { account: f.account, quantity: (f.workers * 7 - self.inventory[f.account][GRAIN]).max(0) }
+            Order { account: f.account, quantity: (f.workers * MILL_OUTPUT - self.inventory[f.account][GRAIN]).max(0) }
         }).collect();
         let sellers: Vec<_> = farms.iter().map(|&i| self.firms[i].account).collect();
         d.grain = clear_market(&mut self.ledger, &mut self.inventory, GRAIN, &buyers, &sellers, self.prices.grain);
-        self.prices.grain = adjust_price(self.prices.grain, d.grain.demand, d.grain.supply);
+        let next_grain =
+            commodity_price(self.prices.grain, d.grain, wage_cost_per_unit(FARM_OUTPUT));
 
         // Fixed-proportion technology: one grain unit becomes one food unit.
         for &i in &mills {
             let f = &self.firms[i];
-            let q = (f.workers * 7).min(self.inventory[f.account][GRAIN])
+            let q = (f.workers * MILL_OUTPUT).min(self.inventory[f.account][GRAIN])
                 .min((f.capacity * 35 - self.inventory[f.account][FOOD]).max(0));
             self.inventory[f.account][GRAIN] -= q;
             self.inventory[f.account][FOOD] += q;
@@ -356,11 +370,15 @@ impl World {
         }
         let buyers: Vec<_> = shops.iter().map(|&i| {
             let f = &self.firms[i];
-            Order { account: f.account, quantity: (f.workers * 6 - self.inventory[f.account][FOOD]).max(0) }
+            Order { account: f.account, quantity: (f.workers * SHOP_OUTPUT - self.inventory[f.account][FOOD]).max(0) }
         }).collect();
         let sellers: Vec<_> = mills.iter().map(|&i| self.firms[i].account).collect();
         d.wholesale_food = clear_market(&mut self.ledger, &mut self.inventory, FOOD, &buyers, &sellers, self.prices.wholesale_food);
-        self.prices.wholesale_food = adjust_price(self.prices.wholesale_food, d.wholesale_food.demand, d.wholesale_food.supply);
+        let next_wholesale = commodity_price(
+            self.prices.wholesale_food,
+            d.wholesale_food,
+            next_grain + wage_cost_per_unit(MILL_OUTPUT),
+        );
 
         // Only stock supported by today's paid shop labor is offered.
         // The shop target stock is at most today's capacity; previous leftovers
@@ -368,7 +386,7 @@ impl World {
         let mut withheld = Vec::with_capacity(shops.len());
         for &i in &shops {
             let f = &self.firms[i];
-            let q = (self.inventory[f.account][FOOD] - f.workers * 6).max(0);
+            let q = (self.inventory[f.account][FOOD] - f.workers * SHOP_OUTPUT).max(0);
             self.inventory[f.account][FOOD] -= q;
             withheld.push((f.account, q));
         }
@@ -379,13 +397,22 @@ impl World {
         let sellers: Vec<_> = shops.iter().map(|&i| self.firms[i].account).collect();
         d.retail_food = clear_market(&mut self.ledger, &mut self.inventory, FOOD, &buyers, &sellers, self.prices.retail_food);
         for (a, q) in withheld { self.inventory[a][FOOD] += q; }
-        self.prices.retail_food = adjust_price(self.prices.retail_food, d.retail_food.demand, d.retail_food.supply);
+        self.prices.retail_food = commodity_price(
+            self.prices.retail_food,
+            d.retail_food,
+            next_wholesale + wage_cost_per_unit(SHOP_OUTPUT),
+        );
+        self.prices.grain = next_grain;
+        self.prices.wholesale_food = next_wholesale;
         for p in &self.pops {
             d.food_consumed += self.inventory[p.account][FOOD];
             self.inventory[p.account][FOOD] = 0;
         }
+        // Households buy food first. Recycle rent and excess firm cash after
+        // markets close so those proceeds can fund the next day's purchases.
+        self.housing(&mut d);
+        self.dividends(&mut d);
         if (self.day + 1) % 30 == 0 {
-            self.dividends(&mut d);
             self.demographics(&mut d);
         }
         self.day += 1;
@@ -440,6 +467,21 @@ mod tests {
         let cash = world.cash_total();
         for _ in 0..36_500 { world.tick(); }
         assert_eq!(world.day, 36_500);
+        assert_eq!(world.cash_total(), cash);
+    }
+    #[test]
+    fn food_trade_survives_beyond_initial_cash_buffers() {
+        let mut world = World::new(42, 100, 10);
+        let cash = world.cash_total();
+        for _ in 0..3_650 {
+            world.tick();
+        }
+        for _ in 0..365 {
+            let need = world.population();
+            let daily = world.tick();
+            assert!(daily.food_consumed >= need / 2);
+            assert!(world.workers() > 0);
+        }
         assert_eq!(world.cash_total(), cash);
     }
     #[test]

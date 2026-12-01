@@ -5,12 +5,14 @@ import math
 from pathlib import Path
 import statistics
 import subprocess
+import sys
 
 REPORTS = Path(__file__).resolve().parent
 BINARY = REPORTS.parent / "target/release/examples/validation"
 
 
 def main():
+    output_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else REPORTS
     raw_rows = []
     summaries = []
     for groups in (1_000, 10_000, 100_000):
@@ -34,7 +36,7 @@ def main():
         ("benchmark-ticks.csv", "population,groups,firms_per_sector,day,tick_ns", raw_rows),
         ("benchmark.csv", "population,groups,firms_per_sector,samples,mean_tick_ms,p99_tick_ms,peak_rss_kib", summaries),
     ):
-        with (REPORTS / name).open("w", newline="") as output:
+        with (output_dir / name).open("w", newline="") as output:
             writer = csv.writer(output, lineterminator="\n")
             writer.writerow(header.split(","))
             writer.writerows(rows)

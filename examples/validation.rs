@@ -28,6 +28,53 @@ fn daily() {
     }
 }
 
+fn scenarios() {
+    const DAYS: u64 = 36_500;
+    println!("scenario,seed,groups,firms_per_sector,days,final_population,final_employed,zero_food_days,zero_employment_days,food_consumed,food_need,final_year_food_consumed,final_year_food_need,initial_cash_cents,final_cash_cents");
+    for (name, seed, groups, firms) in [
+        ("reference", 42, 1_000, 100),
+        ("alternate_seed", 7, 1_000, 100),
+        ("alternate_seed", 2026, 1_000, 100),
+        ("small_market", 42, 100, 10),
+        ("dense_market", 42, 1_000, 300),
+        ("housing_expansion", 42, 1_000, 100),
+        ("zero_fertility", 42, 1_000, 100),
+    ] {
+        let mut world = World::new(seed, groups, firms);
+        let cash = world.cash_total();
+        if name == "zero_fertility" {
+            world.set_fertility(0);
+        }
+        let mut zero_food_days = 0;
+        let mut zero_employment_days = 0;
+        let mut consumed = 0;
+        let mut need = 0;
+        let mut final_year_consumed = 0;
+        let mut final_year_need = 0;
+        for day in 1..=DAYS {
+            if name == "housing_expansion" && day == 3_651 {
+                world.add_housing(10_000);
+            }
+            let population = world.population();
+            let food = world.tick().food_consumed;
+            consumed += food;
+            need += population;
+            zero_food_days += u64::from(food == 0);
+            zero_employment_days += u64::from(world.workers() == 0);
+            if day > DAYS - 365 {
+                final_year_consumed += food;
+                final_year_need += population;
+            }
+        }
+        println!(
+            "{name},{seed},{groups},{firms},{DAYS},{},{},{zero_food_days},{zero_employment_days},{consumed},{need},{final_year_consumed},{final_year_need},{cash},{}",
+            world.population(),
+            world.workers(),
+            world.cash_total(),
+        );
+    }
+}
+
 fn benchmark(groups: usize) {
     const WARMUP: usize = 30;
     const SAMPLES: usize = 365;
@@ -62,7 +109,8 @@ fn benchmark(groups: usize) {
 fn main() {
     match std::env::args().nth(1).as_deref() {
         Some("daily") => daily(),
+        Some("scenarios") => scenarios(),
         Some(groups) => benchmark(groups.parse().expect("expected POP group count")),
-        None => panic!("expected daily or POP group count"),
+        None => panic!("expected daily, scenarios, or POP group count"),
     }
 }

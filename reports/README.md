@@ -1,5 +1,7 @@
 # Rust prototype validation
 
+This report records the original validation at `fe0d00b`. See the [trade recovery iteration](trade-recovery/README.md) for results from the revised model. Reproduce this baseline from commit `fe0d00b`.
+
 The seed-42 economy conserved all **2,300,000,000 cents** through 36,500 ticks. Retail food consumption stopped permanently on day 130, and employment stayed at zero from day 184 onward. The model still ended with 87,210 residents. This run demonstrates the prototype's cash and quantity invariants under a workload that produces an economically implausible collapse.
 
 ## Run and artifacts

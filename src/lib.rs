@@ -422,12 +422,16 @@ mod tests {
     #[test]
     fn market_respects_cash_inventory_and_conserves_cash() {
         let mut ledger = Ledger { cash: vec![250, 1000, 0], initial: 1250 };
-        let mut inventory = vec![[0,0], [0,0], [5,0]];
+        let mut inventory = vec![[0; GOODS]; 3];
+        inventory[2][GRAIN] = 5;
         let buyers = [Order { account: 0, quantity: 10 }, Order { account: 1, quantity: 10 }];
         let result = clear_market(&mut ledger, &mut inventory, GRAIN, &buyers, &[2], 100);
         assert_eq!(result.traded, 5);
         assert_eq!(ledger.cash, vec![50, 700, 500]);
-        assert_eq!(inventory, vec![[2,0], [3,0], [0,0]]);
+        let mut expected = vec![[0; GOODS]; 3];
+        expected[0][GRAIN] = 2;
+        expected[1][GRAIN] = 3;
+        assert_eq!(inventory, expected);
         assert_eq!(ledger.total(), 1250);
     }
     #[test]

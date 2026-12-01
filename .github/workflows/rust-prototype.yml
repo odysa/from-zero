@@ -1,0 +1,17 @@
+name: Rust prototype
+on:
+  push:
+    branches: [rust-prototype, main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+      - run: cargo +stable test
+      - run: cargo +stable build --release --lib --target wasm32-unknown-unknown
+      - run: cargo +stable run --release -- 365 1000 100 42 > economy.csv
+      - run: cargo +stable run --release -- 365 10000 1000 42 > /dev/null

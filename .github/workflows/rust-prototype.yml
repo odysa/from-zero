@@ -15,3 +15,12 @@ jobs:
       - run: cargo +stable build --release --lib --target wasm32-unknown-unknown
       - run: cargo +stable run --release -- 365 1000 100 42 > economy.csv
       - run: cargo +stable run --release -- 365 10000 1000 42 > /dev/null
+      - name: Run 100-year simulation
+        run: |
+          cargo +stable run --release -- 36500 1000 100 42 > economy-100y.csv
+          head -n 5 economy-100y.csv
+          tail -n 5 economy-100y.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: economy-100y
+          path: economy-100y.csv

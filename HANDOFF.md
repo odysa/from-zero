@@ -1,0 +1,32 @@
+# From Zero — development handoff
+
+## Product decisions (latest discussion)
+Single-player, offline-first, mobile-first economic sandbox inspired by Victoria 3. Player is an ordinary individual, not a state. Start with labor income and progress through savings, trade, stores, companies, investing, primary/secondary capital markets, IPO and acquisitions. No fixed upgrade tree, no multiplayer, no mandatory backend, no LLM per NPC. Prefer Web-first PWA, React/TypeScript, local simulation in a Web Worker via WASM, IndexedDB saves with import/export. Native desktop later, third-party mods PC only. Official content data-driven across platforms. Rust is the active experimental engine; earlier Go/native-mobile documents are historical architecture proposals, not current priorities. Final language choice remains open pending browser measurements.
+
+## Read first
+- docs/game-design.md: gameplay.
+- docs/economy.md: POP, Needs, production, markets and accounting.
+- docs/demographics-property.md: fertility, aging, migration, housing and commercial units.
+- docs/finance.md: corporate ownership, banking, securities and funding.
+- docs/architecture.md and docs/modding.md: earlier architecture and extensibility principles.
+- docs/roadmap.md and docs/references.md: milestones and research leads.
+- On rust-prototype: docs/rust-prototype.md, reports/README.md, reports/trade-recovery/README.md, src/lib.rs, src/main.rs, examples/validation.rs (inspect actual tree for current tools).
+
+## Repository and working branch
+Use odysa/from-zero, branch rust-prototype for the active implementation. PR #1 was originally opened for validation. Inspect current branch/PR state before writing; do not overwrite others' work, reset history or merge to main without approval. main contains original design material. Prefer the latest branch code and reports over prior conversation or outdated README status.
+
+## Verified repository-reported results
+Original 36,500-day seed-42 baseline maintained cash but food trade ceased day 130 and employment ceased day 184. Revised trade-recovery report records seven century scenarios with nonzero food trade and employment throughout. Reference 100K initial population, 1K POPs, 300 firms: final population 87,210; final-year food coverage 80.86%; final employment 31,357. Zero fertility final-year coverage 18.20%. Retail markup ceiling binds on 28,197 days; rent floor binds on 36,186 days. Housing expansion has no measured food/employment effect. Native benchmark reported mean/P99 tick and peak RSS: 100K 0.044/0.110 ms, 1,200 KiB; 1M 0.501/0.962 ms, 2,192 KiB; 10M 6.446/10.939 ms, 13,908 KiB. These are historical reported measurements on a shared native host, not browser measurements. Report records seven tests passing and WASM library build; no callable browser interface verified. Reproduce before claiming current results.
+
+## Immediate next task
+1. Inspect current code/reports and run cargo test; build release library for wasm32-unknown-unknown. Reproduce reference and alternate seeds with the existing validation harness. Preserve artifacts.
+2. Instrument firm-level working capital, wages, staffing, inventory, actual margins, and household food/rent shortfalls. Separate nominal demand, affordable demand, served demand, unmet need. Track distributions rather than aggregates alone.
+3. Explain why rent stays at floor and retail at ceiling. Test individual rule changes with matched seeds: inventory-aware procurement, demand planning, viable pricing, household budget priorities, working-capital constraints, ownership distributions. Avoid arbitrary subsidies or hard clamps as a substitute for real economic feedback. Document assumptions, failure cases, regression results.
+4. Retain deterministic replay and quantity/cash/population invariants. Use integer money, explicit rounding, atomic cash/inventory settlement. Current closed-cash ledger is not yet full double-entry or a banking model.
+5. Add a minimal WASM API and Worker benchmark only after native results are reproducible. Measure mean/P95/P99 tick, memory, cancellation latency, save size and browser responsiveness; distinguish desktop Chrome from iPhone Safari. Keep UI thin and engine authoritative.
+
+## Longer-term sequence
+Household cohorts with age-sex rates and household formation; needs categories and substitution; multiple regional markets, labor matching and migration; land, housing leases, construction and commercial units; independent companies and player actions; banking and accounting; primary financing, cap tables, public exchange and IPO; technology, policy, macro statistics. Add data registry and PC mod hooks without exposing direct ledger mutation. Store deterministic RNG state and versioned snapshots. Historical transaction data must be bounded or aggregated for mobile.
+
+## Acceptance
+No fabricated benchmark or pass claims. A century without panic is not proof of a healthy economy. Test food coverage, employment, firm survival, market liquidity, price-bound saturation, housing affordability, demographic dynamics, distributional outcomes and sensitivity to seeds. Keep a reproducible report with exact commit, toolchain, commands, environment, CSVs and charts. Do not silently change product scope or merge. All economic parameters are provisional and not empirical forecasts.

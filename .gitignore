@@ -1,0 +1,4 @@
+/target/
+*.csv
+!/reports/*.csv
+!/reports/trade-recovery/*.csv

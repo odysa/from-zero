@@ -18,12 +18,36 @@ pub struct FirmDay {
     /// not covered by food on hand fit opening cash at today's wholesale quote.
     /// Computed in both arms; equals wage_affordable_workers for farms and mills.
     pub budget_affordable_workers: i64,
+    /// Mills, observation only (never applied to hiring): largest
+    /// n <= wage_affordable_workers with
+    /// n * wage + max(0, MILL_OUTPUT * n - opening_grain) * grain quote <= opening_cash,
+    /// at the grain quote today's grain market clears at. Zero for farms and shops.
+    pub mill_budget_affordable_workers: i64,
     pub input_order: Quantity,
     pub input_affordable: Quantity,
     pub input_filled: Quantity,
     /// Affordable input order left unfilled by supply: input_affordable - input_filled.
     /// (input_order - input_affordable is the part limited by cash.)
     pub input_supply_shortfall: Quantity,
+    /// Input order units left unbought because cash after wages could not pay
+    /// for them: input_order - input_affordable. Mills and shops.
+    pub input_cash_limited: Quantity,
+    /// Mills only (zero otherwise), production stage. Output units today's paid
+    /// labour could make: paid_workers * MILL_OUTPUT.
+    pub paid_capacity: Quantity,
+    /// Grain on hand after today's grain purchase, before milling.
+    pub available_grain: Quantity,
+    /// Finished-food room before milling: max(0, capacity * 35 - food on hand).
+    pub output_space: Quantity,
+    /// Food actually milled: min(paid_capacity, available_grain, output_space).
+    pub actual_output: Quantity,
+    /// paid_capacity - min(paid_capacity, available_grain), in output units.
+    pub input_limited_output: Quantity,
+    /// min(paid_capacity, available_grain) - actual_output: output units lost to
+    /// finished-food storage, not to cash. Output units, not an independently
+    /// attributed count of lost workers. Mills can still sell old food wholesale
+    /// without labour, so this is not lost revenue either.
+    pub storage_limited_output: Quantity,
     pub input_price: Money,
     pub opening_cash: Money,
     pub after_wages_cash: Money,
@@ -88,8 +112,11 @@ impl TickDiagnostics {
                 opening_cash: w.cash_of(f.account),
                 opening_grain: w.inventory[f.account][GRAIN],
                 opening_food: w.inventory[f.account][FOOD],
-                planned_workers: 0, affordable_workers: 0, wage_affordable_workers: 0, budget_affordable_workers: 0,
-                input_order: 0, input_affordable: 0, input_filled: 0, input_supply_shortfall: 0, input_price: 0, paid_workers: 0, after_wages_cash: 0, wages: 0, purchases: 0,
+                planned_workers: 0, affordable_workers: 0, wage_affordable_workers: 0, budget_affordable_workers: 0, mill_budget_affordable_workers: 0,
+                input_order: 0, input_affordable: 0, input_filled: 0, input_supply_shortfall: 0, input_cash_limited: 0,
+                paid_capacity: 0, available_grain: 0, output_space: 0, actual_output: 0,
+                input_limited_output: 0, storage_limited_output: 0,
+                input_price: 0, paid_workers: 0, after_wages_cash: 0, wages: 0, purchases: 0,
                 sales: 0, cash_operating_surplus: 0, owner_payout: 0,
                 closing_cash: 0, closing_grain: 0, closing_food: 0,
                 after_grain_cash: 0, before_retail_cash: 0, after_retail_cash: 0,
@@ -109,6 +136,14 @@ impl TickDiagnostics {
             row.paid_workers = f.workers;
             row.after_wages_cash = w.cash_of(f.account);
             row.wages = row.opening_cash - row.after_wages_cash;
+            if f.sector == Sector::Mill {
+                // Hiring moves no goods and pays out of the firm's own cash only, so
+                // opening cash and grain are the values seen at this firm's hiring.
+                row.mill_budget_affordable_workers = super::budget::input_budget_workers(
+                    row.wage_affordable_workers, row.opening_cash, f.wage,
+                    super::MILL_OUTPUT, row.opening_grain, w.prices.grain,
+                );
+            }
         }
         for p in &mut self.pops {
             p.wages = w.cash_of(p.account) - p.opening_cash;
@@ -133,8 +168,19 @@ impl TickDiagnostics {
         }
     }
     pub(super) fn after_grain(&mut self, w: &World) {
-        for f in &mut self.firms {
+        for (f, firm) in self.firms.iter_mut().zip(&w.firms) {
             f.after_grain_cash = w.cash_of(f.account);
+            if f.sector == Sector::Mill {
+                // Same terms as milling in tick_inner, which follows with no change
+                // to mill grain or food in between.
+                f.paid_capacity = firm.workers * super::MILL_OUTPUT;
+                f.available_grain = w.inventory[f.account][GRAIN];
+                f.output_space = (firm.capacity * 35 - w.inventory[f.account][FOOD]).max(0);
+                let with_input = f.paid_capacity.min(f.available_grain);
+                f.actual_output = with_input.min(f.output_space);
+                f.input_limited_output = f.paid_capacity - with_input;
+                f.storage_limited_output = with_input - f.actual_output;
+            }
             match f.sector {
                 Sector::Farm => f.sales = f.after_grain_cash - f.after_wages_cash,
                 Sector::Mill => f.purchases = f.after_wages_cash - f.after_grain_cash,
@@ -165,6 +211,7 @@ impl TickDiagnostics {
             }
             if f.input_price > 0 { f.input_filled = f.purchases / f.input_price; }
             f.input_supply_shortfall = f.input_affordable - f.input_filled;
+            f.input_cash_limited = f.input_order - f.input_affordable;
             f.cash_operating_surplus = f.sales - f.purchases - f.wages;
         }
         for p in &mut self.pops {

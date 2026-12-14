@@ -4,6 +4,8 @@ pub mod snapshot;
 mod budget;
 #[cfg(test)]
 mod budget_tests;
+#[cfg(test)]
+mod mill_observation_tests;
 
 pub type Money = i64; // cents
 pub type Quantity = i64;

@@ -16,25 +16,38 @@
 
 use super::{Money, Quantity, SHOP_OUTPUT};
 
-/// Cash needed to pay `n` workers today and buy the food they can sell that is
-/// not already on hand, at `price`. Nondecreasing in `n`: both terms are.
-pub(crate) fn shop_cost(n: i64, wage: Money, food: Quantity, price: Money) -> i128 {
+/// Cash needed to pay `n` workers today and buy, at `price`, the input their
+/// output `n * output` needs beyond `stock` already on hand. Nondecreasing in
+/// `n`: both terms are.
+pub(crate) fn input_cost(n: i64, wage: Money, output: Quantity, stock: Quantity, price: Money) -> i128 {
     let n = n as i128;
-    let gap = (n * SHOP_OUTPUT as i128 - food as i128).max(0);
+    let gap = (n * output as i128 - stock as i128).max(0);
     n * wage as i128 + gap * price as i128
 }
 
-/// Largest `n` in `0..=cap` with `shop_cost(n) <= cash`. Because `shop_cost` is
-/// nondecreasing and `shop_cost(0) == 0 <= cash`, the feasible set is a prefix
-/// `0..=n*` and binary search finds its end exactly. i128 keeps every product
-/// exact within the validated World bounds.
-pub(crate) fn shop_budget_workers(cap: i64, cash: Money, wage: Money, food: Quantity, price: Money) -> i64 {
-    debug_assert!(cap >= 0 && cash >= 0 && wage > 0 && food >= 0 && price >= 0);
+/// Largest `n` in `0..=cap` with `input_cost(n) <= cash`. Because `input_cost`
+/// is nondecreasing and `input_cost(0) == 0 <= cash`, the feasible set is a
+/// prefix `0..=n*` and binary search finds its end exactly. i128 keeps every
+/// product exact for any i64 inputs.
+pub(crate) fn input_budget_workers(
+    cap: i64, cash: Money, wage: Money, output: Quantity, stock: Quantity, price: Money,
+) -> i64 {
+    debug_assert!(cap >= 0 && cash >= 0 && wage > 0 && output > 0 && stock >= 0 && price >= 0);
     let cash = cash as i128;
     let (mut lo, mut hi) = (0_i64, cap.max(0)); // invariant: lo feasible; answer in lo..=hi
     while lo < hi {
         let mid = lo + (hi - lo + 1) / 2;
-        if shop_cost(mid, wage, food, price) <= cash { lo = mid; } else { hi = mid - 1; }
+        if input_cost(mid, wage, output, stock, price) <= cash { lo = mid; } else { hi = mid - 1; }
     }
     lo
+}
+
+/// Shop form (food input, SHOP_OUTPUT per worker). Unchanged behaviour.
+#[cfg(test)]
+pub(crate) fn shop_cost(n: i64, wage: Money, food: Quantity, price: Money) -> i128 {
+    input_cost(n, wage, SHOP_OUTPUT, food, price)
+}
+
+pub(crate) fn shop_budget_workers(cap: i64, cash: Money, wage: Money, food: Quantity, price: Money) -> i64 {
+    input_budget_workers(cap, cash, wage, SHOP_OUTPUT, food, price)
 }

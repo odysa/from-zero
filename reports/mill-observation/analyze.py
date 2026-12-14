@@ -1,10 +1,12 @@
 """Reconcile exported integer totals and apply the pre-execution priority gate."""
-import csv, json, pathlib, sys
+import csv, gzip, json, pathlib, sys
 from fractions import Fraction
 root = pathlib.Path(sys.argv[1])
 results = []
 for seed in [42, 7, 1234, 2026, 9001]:
-    with (root/f"{seed}.csv").open() as f:
+    path = root/f"{seed}.csv"
+    stream = path.open() if path.exists() else gzip.open(str(path)+".gz", "rt")
+    with stream as f:
         rows = [{k:int(v) for k,v in row.items()} for row in csv.DictReader(f)]
     assert [r["day"] for r in rows] == list(range(1, 36501))
     with (root/f"{seed}.stdout").open() as f:

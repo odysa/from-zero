@@ -44,3 +44,8 @@ cargo run --release --example shop_budget_experiment -- on 42 --header
 ```
 
 共享机器上运行前须按当地资源协调规则取得时段；不要覆盖 reports 中封存的原始结果。浏览器开发暂缓，当前优先完善 core。
+
+### Mill budget observation
+The unchanged mill rules passed a five-seed observation screen with zero cash-limited
+grain purchase events across 18.25 million mill-days. No mill budget policy was
+adopted; see [the evidence and limitations](reports/mill-observation/REPORT.md).

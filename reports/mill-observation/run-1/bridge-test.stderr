@@ -1,0 +1,5 @@
+   Compiling from-zero-sim v0.1.0 (/workspace/from-zero)
+   Compiling from-zero-bridge v0.1.0 (/workspace/from-zero/bridge)
+    Finished `release` profile [optimized] target(s) in 6.75s
+     Running unittests src/lib.rs (bridge/target/release/deps/from_zero_bridge-0197f9f32c71fcba)
+   Doc-tests from_zero_bridge

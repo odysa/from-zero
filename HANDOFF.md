@@ -36,3 +36,9 @@ Chengxu e12e5f6c explicitly directs core simulator first. Browser slice is froze
 
 ## Adopted core change: joint shop budget
 Task9 met all frozen criteria on seeds42,7,1234,2026,9001: final-year food coverage +0.87 to+5.44pp, wages +6.27 to+10.89%, zero-worker shop-days lower in every pair. New worlds use the inventory-aware joint wage/input budget (code3); old code0 saves preserve their policy. See reports/shop-budget for raw evidence and exact decisions. Rejected procurement and resale remain archived, not combined. Browser work remains frozen under core-first direction.
+
+## Mill observation follow-up
+The five-seed observation at 80cba19 found zero paid-mill cash-limited input
+events and zero candidate budget-cap differences over 18.25 million mill-days.
+No mill budget rule is adopted. Mill diagnostics are now available, with cash,
+supply and storage constraints kept separate. See reports/mill-observation.

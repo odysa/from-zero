@@ -1,4 +1,10 @@
 //! Deterministic, closed-cash economic sandbox. No UI or external dependencies.
+pub mod diagnostics;
+pub mod snapshot;
+mod budget;
+#[cfg(test)]
+mod budget_tests;
+
 pub type Money = i64; // cents
 pub type Quantity = i64;
 pub type Account = usize;
@@ -167,6 +173,9 @@ pub struct World {
     initial_population: i64,
     total_births: i64,
     total_deaths: i64,
+    /// Shop operating budget (task #9, default on): cap shop hiring by wage plus
+    /// inventory-aware input budget. Saved in the snapshot header (rules code 3).
+    shop_budget: bool,
 }
 impl World {
     /// One city, three linked sectors, configurable number of aggregated POPs.
@@ -202,6 +211,7 @@ impl World {
             last: Daily::default(), ledger: Ledger { cash, initial }, inventory,
             landlord, rng: Rng(seed), fertility_ppm: 1_800,
             initial_population: groups as i64 * 100, total_births: 0, total_deaths: 0,
+            shop_budget: true,
         }
     }
     pub fn population(&self) -> i64 { self.pops.iter().map(Pop::population).sum() }
@@ -213,6 +223,10 @@ impl World {
     /// Monthly births per million adults (stylized, not calibrated TFR).
     pub fn set_fertility(&mut self, ppm: i64) { assert!((0..=10_000).contains(&ppm)); self.fertility_ppm = ppm; }
     pub fn add_housing(&mut self, units: i64) { assert!(units >= 0); self.housing_units += units; }
+    /// Joint wage + input budget for shop hiring (new-world default on).
+    /// Set false explicitly for historical policy comparisons.
+    pub fn set_shop_budget(&mut self, on: bool) { self.shop_budget = on; }
+    pub fn shop_budget(&self) -> bool { self.shop_budget }
 
     fn firms_in(&self, sector: Sector) -> Vec<usize> {
         self.firms.iter().enumerate().filter_map(|(i, f)| (f.sector == sector).then_some(i)).collect()
@@ -220,7 +234,7 @@ impl World {
     fn rotated<T>(xs: &mut [T], day: u64) {
         if !xs.is_empty() { let offset = (day % xs.len() as u64) as usize; xs.rotate_left(offset); }
     }
-    fn labor(&mut self, d: &mut Daily) {
+    fn labor(&mut self, d: &mut Daily, observation: &mut Option<&mut diagnostics::TickDiagnostics>) {
         for p in &mut self.pops { p.employed = 0; }
         let mut indices: Vec<_> = (0..self.pops.len()).collect();
         Self::rotated(&mut indices, self.day);
@@ -246,7 +260,22 @@ impl World {
             let k = slot(f.sector);
             let planned = ceil(need[k], sites[k].max(1)).min(f.capacity);
             sites[k] -= 1;
-            let mut remaining = planned.min(self.ledger.cash[f.account] / f.wage);
+            let cash = self.ledger.cash[f.account];
+            let wage_affordable = planned.min(cash / f.wage);
+            // Joint budget at the quote today's wholesale market will clear at.
+            // Computed for shops in both arms (observation only when off).
+            let budget_affordable = if f.sector == Sector::Shop {
+                budget::shop_budget_workers(
+                    wage_affordable, cash, f.wage, self.inventory[f.account][FOOD], self.prices.wholesale_food,
+                )
+            } else { wage_affordable };
+            let mut remaining = if self.shop_budget { budget_affordable } else { wage_affordable };
+            if let Some(o) = observation.as_mut() {
+                o.firms[fi].planned_workers = planned;
+                o.firms[fi].wage_affordable_workers = wage_affordable;
+                o.firms[fi].budget_affordable_workers = budget_affordable;
+                o.firms[fi].affordable_workers = remaining;
+            }
             f.workers = 0;
             while remaining > 0 && cursor < indices.len() {
                 let p = &mut self.pops[indices[cursor]];
@@ -331,10 +360,23 @@ impl World {
     }
 
     pub fn tick(&mut self) -> Daily {
+        self.tick_inner(None)
+    }
+
+    /// Observe settlement boundaries without changing decisions or RNG draws.
+    /// Rows describe POP groups, not individual households; money is cents.
+    pub fn tick_with_diagnostics(&mut self) -> (Daily, diagnostics::TickDiagnostics) {
+        let mut observation = diagnostics::TickDiagnostics::opening(self);
+        let daily = self.tick_inner(Some(&mut observation));
+        (daily, observation)
+    }
+
+    fn tick_inner(&mut self, mut observation: Option<&mut diagnostics::TickDiagnostics>) -> Daily {
         let old_grain = self.stock(GRAIN);
         let old_food = self.stock(FOOD);
         let mut d = Daily::default();
-        self.labor(&mut d);
+        self.labor(&mut d, &mut observation);
+        if let Some(o) = observation.as_mut() { o.after_labor(self); }
         let mut farms = self.firms_in(Sector::Farm);
         let mut mills = self.firms_in(Sector::Mill);
         let mut shops = self.firms_in(Sector::Shop);
@@ -354,7 +396,9 @@ impl World {
             Order { account: f.account, quantity: (f.workers * MILL_OUTPUT - self.inventory[f.account][GRAIN]).max(0) }
         }).collect();
         let sellers: Vec<_> = farms.iter().map(|&i| self.firms[i].account).collect();
+        if let Some(o) = observation.as_mut() { o.before_grain(self); }
         d.grain = clear_market(&mut self.ledger, &mut self.inventory, GRAIN, &buyers, &sellers, self.prices.grain);
+        if let Some(o) = observation.as_mut() { o.after_grain(self); }
         let next_grain =
             commodity_price(self.prices.grain, d.grain, wage_cost_per_unit(FARM_OUTPUT));
 
@@ -373,7 +417,9 @@ impl World {
             Order { account: f.account, quantity: (f.workers * SHOP_OUTPUT - self.inventory[f.account][FOOD]).max(0) }
         }).collect();
         let sellers: Vec<_> = mills.iter().map(|&i| self.firms[i].account).collect();
+        if let Some(o) = observation.as_mut() { o.before_wholesale(self); }
         d.wholesale_food = clear_market(&mut self.ledger, &mut self.inventory, FOOD, &buyers, &sellers, self.prices.wholesale_food);
+        if let Some(o) = observation.as_mut() { o.before_retail(self); }
         let next_wholesale = commodity_price(
             self.prices.wholesale_food,
             d.wholesale_food,
@@ -397,6 +443,7 @@ impl World {
         let sellers: Vec<_> = shops.iter().map(|&i| self.firms[i].account).collect();
         d.retail_food = clear_market(&mut self.ledger, &mut self.inventory, FOOD, &buyers, &sellers, self.prices.retail_food);
         for (a, q) in withheld { self.inventory[a][FOOD] += q; }
+        if let Some(o) = observation.as_mut() { o.after_retail(self); }
         self.prices.retail_food = commodity_price(
             self.prices.retail_food,
             d.retail_food,
@@ -411,7 +458,9 @@ impl World {
         // Households buy food first. Recycle rent and excess firm cash after
         // markets close so those proceeds can fund the next day's purchases.
         self.housing(&mut d);
+        if let Some(o) = observation.as_mut() { o.after_housing(self); }
         self.dividends(&mut d);
+        if let Some(o) = observation.as_mut() { o.closing(self); }
         if (self.day + 1) % 30 == 0 {
             self.demographics(&mut d);
         }
@@ -508,3 +557,6 @@ mod tests {
         assert!(b.population() < a.population());
     }
 }
+
+#[cfg(test)]
+mod recovery_tests;

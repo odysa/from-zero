@@ -1,0 +1,2 @@
+wasm == native save for seed=42 groups=1000 firms=100 days=3650 (81483 bytes)
+engine_smoke: 20 checks passed

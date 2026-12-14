@@ -1,0 +1,47 @@
+[
+  {
+    "command": [
+      "cargo",
+      "test",
+      "-j4"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--lib",
+      "--target",
+      "wasm32-unknown-unknown",
+      "-j4"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--example",
+      "diagnostics",
+      "-j4"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "target/release/examples/diagnostics",
+      "reports/diagnostics/export"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "python3",
+      "reports/diagnostics/summarize.py"
+    ],
+    "exit": 0
+  }
+]

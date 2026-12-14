@@ -1,0 +1,48 @@
+
+running 19 tests
+test diagnostics::tests::distinguishes_affordability_from_supply_shortfall ... ok
+test recovery_tests::one_wage_and_saleable_inventory_break_the_zero_labor_condition ... ok
+test resale_tests::buyers_are_limited_by_cash_and_gap_and_sellers_must_be_stalled_with_stock ... ok
+test resale_tests::resale_moves_stock_and_cash_atomically_and_conserves_totals ... ok
+test resale_tests::off_leaves_the_absorbing_state_unchanged ... ok
+test resale_tests::three_day_witness_after_resale ... ok
+test tests::initial_housing_shock_lowers_rent ... ok
+test resale_tests::rule_survives_save_and_load_and_bad_codes_are_rejected ... ok
+test tests::market_respects_cash_inventory_and_conserves_cash ... ok
+test tests::price_moves_with_imbalance ... ok
+test recovery_tests::sub_wage_shop_is_an_absorbing_state_even_with_inventory ... ok
+test resale_tests::default_is_off_and_explicit_off_is_identical ... ok
+test tests::deterministic_replay ... ok
+test tests::lower_fertility_reduces_population ... ok
+test diagnostics::tests::observed_replay_is_identical_and_settlements_reconcile ... ok
+test tests::food_trade_survives_beyond_initial_cash_buffers ... ok
+test resale_tests::replay_observed_parity_and_century_conservation_with_rule_on ... ok
+test tests::long_run_invariants ... ok
+test resale_tests::off_matches_archived_pre_rule_native_save ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.43s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test save_is_deterministic_and_versioned ... ok
+test day_is_bounded ... ok
+test aggregate_inventory_is_bounded ... ok
+test population_counters_are_bounded_with_headroom ... ok
+test semantic_validation_rejects_tampered_saves ... ok
+test every_truncation_is_rejected ... ok
+test bit_flips_are_caught_by_checksum ... ok
+test random_resealed_mutations_never_panic_and_survivors_are_runnable ... ok
+test save_load_continue_matches_uninterrupted_run ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

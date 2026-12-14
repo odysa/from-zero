@@ -1,0 +1,50 @@
+[
+  {
+    "name": "baseline-build",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--example",
+      "price_screen",
+      "-j4"
+    ],
+    "start": "2026-12-13T22:39:24.284927+00:00",
+    "end": "2026-12-13T22:39:29.065938+00:00",
+    "exit": 0
+  },
+  {
+    "name": "baseline",
+    "command": [
+      "target/release/examples/price_screen"
+    ],
+    "start": "2026-12-13T22:39:29.065993+00:00",
+    "end": "2026-12-13T22:39:34.867528+00:00",
+    "exit": 0
+  },
+  {
+    "name": "variant-build",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--example",
+      "price_screen",
+      "--features",
+      "experiment-unbounded-retail",
+      "-j4"
+    ],
+    "start": "2026-12-13T22:39:34.867579+00:00",
+    "end": "2026-12-13T22:39:38.749372+00:00",
+    "exit": 0
+  },
+  {
+    "name": "variant",
+    "command": [
+      "target/release/examples/price_screen"
+    ],
+    "start": "2026-12-13T22:39:38.749421+00:00",
+    "end": "2026-12-13T22:39:44.477851+00:00",
+    "exit": 0
+  }
+]

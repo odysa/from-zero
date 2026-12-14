@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From Zero · 经济观察台</title>
+<style>
+:root{font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#203b36;background:#f4f2eb;color-scheme:light}*{box-sizing:border-box}html{height:100%;overflow:hidden}body{margin:0;height:100%;overflow-y:auto}main{max-width:1040px;margin:auto;padding:32px 24px 64px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d9ddd4;padding-bottom:20px;margin-bottom:34px}.brand{font-weight:800;letter-spacing:.12em}.tag{font-size:12px;border:1px solid #bfcac0;border-radius:30px;padding:5px 12px}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;line-height:1.2;margin:12px 0 16px}h2{font-size:17px;margin:0 0 14px}.eyebrow{font-size:12px;letter-spacing:.12em;color:#60766a}.intro{max-width:620px;color:#62746c;margin-bottom:28px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.metric{padding:20px;border-radius:14px;background:#fff;border:1px solid #e2e5dc}.metric small{display:block;color:#6f7d73;font-size:12px}.metric strong{display:block;font-size:27px;font-variant-numeric:tabular-nums;margin:9px 0}.metric span{font-size:12px;color:#7b867e}.panel{background:#fff;border:1px solid #e2e5dc;border-radius:16px;padding:24px;margin:16px 0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.toolbar label{flex:1;min-width:120px}.toolbar input{width:100%}label{display:inline-block;font-size:13px;color:#52685e;margin:6px 8px 6px 0}input{border:1px solid #cbd5ca;background:#fff;color:#203b36;border-radius:7px;padding:10px;min-height:44px;max-width:100%;font:inherit}button{min-height:44px;border:1px solid #bacabd;background:#fff;color:#284f41;border-radius:8px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}button:hover{background:#edf3ec}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d5aa50;outline-offset:3px}.primary{background:#214d3e;color:white;border-color:#214d3e}.primary:hover{background:#32634f}#status{padding:14px 16px;background:#ecf1e9;border-radius:8px;min-height:50px;font-size:13px}.err{color:#a12f25;background:#fff0eb!important}details{margin-top:20px}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}fieldset{border:0;padding:0;margin:14px 0}legend{font-weight:600}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td{padding:8px;border-bottom:1px solid #edf0e9}td:last-child{text-align:right}.muted{color:#768477;font-size:12px}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.file{display:block;width:100%}footer{color:#758174;font-size:12px;margin-top:28px}.day{font:600 15px monospace;color:#46634f}@media(max-width:650px){main{padding:20px 16px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{display:block}.panel{padding:18px}.metric{padding:16px}.metric strong{font-size:23px}.tag{font-size:10px}.toolbar label{flex:1 0 100%;margin-right:0}.toolbar button{flex:1 0 auto;white-space:nowrap;padding:10px 12px}input[type=file]{font-size:12px;width:100%}header{margin-bottom:26px}}
+</style></head><body><main>
+<header><div class="brand">FROM ZERO<span class="muted"> / 从零开始</span></div><span class="tag">经济实验预览 · 01</span></header>
+<div class="eyebrow">一个自己运转的世界</div><h1>从一笔交易，<br>看见整个经济。</h1><p class="intro">人口工作、企业采购和生产、家庭购买食物与住房。推进时间，观察真实库存与资金如何流动。当前版本是经济内核预览，个人角色与创业玩法尚未接入。</p>
+<div class="metrics"><div class="metric"><small>居民</small><strong id="m-pop">—</strong><span>模拟中的总人口</span></div><div class="metric"><small>就业人数</small><strong id="m-jobs">—</strong><span>当前就业人口</span></div><div class="metric"><small>当日食物成交</small><strong id="m-food">—</strong><span>实际售出的食物单位</span></div><div class="metric"><small>零售食品价格</small><strong id="m-price">—</strong><span>每单位 · 虚拟美元</span></div></div>
+<div class="grid"><section class="panel"><h2>推进世界 <span id="day-label" class="day">DAY —</span></h2><div class="toolbar"><label>推进天数<input id="days" type="number" value="365" min="1" max="365000"></label><button class="primary" id="run">开始推进</button><button id="pause">暂停</button><button id="step">推进一天</button></div><p id="status" role="status" aria-live="polite">正在准备世界…</p><p class="muted">关闭页面不会继续推进。导出存档后，可在这里导入并接着观察。</p></section>
+<section class="panel"><h2>保存这一刻</h2><p class="muted">存档包含人口、企业、库存、现金和随机状态。未经校准的参数不代表现实经济预测。</p><button id="export">导出存档</button><label class="file">恢复已有世界<input id="import" type="file" accept=".fzsave,application/octet-stream"></label></section></div>
+<details class="panel"><summary>世界设定与实验</summary><p class="muted">这些是模拟实验控制，不是个人角色的能力。新建世界会替换当前内存中的进度，请先导出需要保留的存档。</p>
+<fieldset><legend>开局</legend><label>随机种子 <input id="seed" type="number" value="42" min="0"></label><label>人口组（每组初始100人） <input id="groups" type="number" value="1000" min="1" max="100000"></label><label>每个行业企业数 <input id="firms" type="number" value="100" min="1" max="100000"></label><button id="new">新建世界</button></fieldset>
+<fieldset><legend>情景调整</legend><label>每月每百万成人出生数 <input id="fert" type="number" value="1800" min="0" max="10000"></label><button id="setfert">调整出生率</button><label>新增住房单位 <input id="units" type="number" value="1000" min="0"></label><button id="addhouse">增加住房</button><label>每批推进天数 <input id="chunk" type="number" value="30" min="1" max="3650"></label></fieldset></details>
+<details class="panel"><summary>查看经济明细</summary><table id="stats"></table></details><footer>实验模型，尚非完整游戏。工资、库存与成交来自模拟结算；价格仍含原型规则约束，资本市场与银行尚未实现。</footer></main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const worker = new Worker('./worker.js', { type: 'module' });
+let pauseSentAt = null, lastChunk = null, reqSeq = 0;
+
+const status = (text, isErr = false) => { const s = $('status'); s.textContent = text; s.className = isErr ? 'err' : ''; };
+const send = (msg, transfer) => worker.postMessage(msg, transfer || []);
+const num = (id) => Number($(id).value);
+
+function render(stats) {
+  $('m-pop').textContent=stats.population.toLocaleString();
+  $('m-jobs').textContent=stats.employed.toLocaleString();
+  $('m-food').textContent=stats.food_consumed.toLocaleString();
+  $('m-price').textContent='$'+(Number(stats.retail_food_price)/100).toFixed(2);
+  $('day-label').textContent='DAY '+stats.day.toLocaleString();
+  $('stats').innerHTML = Object.entries(stats).filter(([k]) => k !== 'stats_version')
+    .map(([k, v]) => `<tr><td>${k.replaceAll('_', ' ')}</td><td>${v.toLocaleString()}</td></tr>`).join('');
+}
+
+worker.onmessage = ({ data: m }) => {
+  switch (m.type) {
+    case 'ready': status('世界已准备好，正在创建默认经济。'); send({type:'new',seed:42,groups:1000,firms:100}); break;
+    case 'stats':
+      render(m.stats);
+      if (m.chunkDays) { lastChunk = m; status(`正在推进：第 ${m.stats.day} 天`); } else { status(`世界位于第 ${m.stats.day} 天。可以推进、调整或保存。`); }
+      break;
+    case 'paused': {
+      const lat = pauseSentAt === null ? '' : ` (pause latency ${(performance.now() - pauseSentAt).toFixed(1)} ms)`;
+      pauseSentAt = null; status(`已暂停在第 ${m.day} 天`); break;
+    }
+    case 'done': status(`推进完成：第 ${m.day} 天`); break;
+    case 'cmdResult': status(`情景调整已在第 ${m.day} 天生效`); break;
+    case 'saved': {
+      const blob = new Blob([m.bytes], { type: 'application/octet-stream' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = `from-zero-day${m.day}.fzsave`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      status(`Exported day ${m.day}, ${m.bytes.byteLength.toLocaleString()} bytes (${m.engine}); ${m.commands.length} commands since load`);
+      break;
+    }
+    case 'loaded': status(`Imported save from ${m.engine}, day ${m.day}`); break;
+    case 'error': {
+      const rec = m.recoveredDay != null ? ` Recovered from checkpoint at day ${m.recoveredDay}.` : '';
+      status(`Error ${m.code}: ${m.message}.${rec}`, true); break;
+    }
+  }
+};
+worker.onerror = (e) => status(`Worker failed: ${e.message}`, true);
+send({ type: 'init', wasmUrl: new URL('./from_zero_bridge.wasm', location.href).href });
+
+$('new').onclick = () => send({ type: 'new', seed: num('seed'), groups: num('groups'), firms: num('firms') });
+$('run').onclick = () => send({ type: 'run', days: num('days'), chunk: num('chunk') });
+$('pause').onclick = () => { pauseSentAt = performance.now(); send({ type: 'pause' }); };
+$('step').onclick = () => send({ type: 'step', days: 1 });
+$('setfert').onclick = () => send({ type: 'cmd', name: 'setFertility', args: { ppm: num('fert') }, reqId: ++reqSeq });
+$('addhouse').onclick = () => send({ type: 'cmd', name: 'addHousing', args: { units: num('units') }, reqId: ++reqSeq });
+$('export').onclick = () => send({ type: 'save', reqId: ++reqSeq });
+$('import').onchange = async (ev) => {
+  const f = ev.target.files[0]; if (!f) return;
+  if (f.size > 64 * 1024 * 1024) { status('存档超过64MB限制，请选择有效存档。', true); ev.target.value=''; return; }
+  const buf = await f.arrayBuffer();
+  send({ type: 'load', bytes: buf, reqId: ++reqSeq }, [buf]);
+  ev.target.value = '';
+};
+</script>
+</body>
+</html>

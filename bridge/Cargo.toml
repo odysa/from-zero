@@ -1,0 +1,17 @@
+[package]
+name = "from-zero-bridge"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Dependency-free C ABI over from-zero-sim for the browser Worker"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+from-zero-sim = { path = ".." }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

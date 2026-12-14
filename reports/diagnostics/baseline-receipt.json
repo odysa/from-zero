@@ -1,0 +1,52 @@
+[
+  {
+    "name": "toolchain",
+    "command": [
+      "rustc",
+      "--version"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "tests",
+    "command": [
+      "cargo",
+      "test",
+      "-j4"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "wasm",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--lib",
+      "--target",
+      "wasm32-unknown-unknown",
+      "-j4"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "validation-build",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--example",
+      "validation",
+      "-j4"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "scenarios",
+    "command": [
+      "target/release/examples/validation",
+      "scenarios"
+    ],
+    "exit": 0
+  }
+]

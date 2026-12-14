@@ -1,0 +1,2 @@
+arm,seed,groups,firms_per_sector,days,mill_days,space_binding_mill_days,avoidable_grain,avoidable_grain_cash,mill_grain_cash,carried_grain_on_binding_days,low_cash_mill_days,low_cash_mill_days_after_avoidable,final_year_food_coverage_ppm,final_year_mean_employed,final_year_mean_mill_grain,final_year_mean_mill_cash,final_year_mean_firm_cash,final_year_mean_retail_price,final_year_retail_traded,final_population,days_without_food_trade,days_without_employment
+baseline,1,1000,100,36500,3650000,0,0,0,109087170147,0,0,0,854428,33238,0,6055396,5457085,212,27267727,87369,0,0

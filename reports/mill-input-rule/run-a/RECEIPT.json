@@ -1,0 +1,82 @@
+{
+  "slot": "5444ae6a",
+  "start": "2026-12-13T22:55:13.698349+00:00",
+  "commit": "3ab2fc8231bec7d5ee2c771ef3c7d1578a31286f",
+  "untimed": true,
+  "commands": [
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "-j",
+        "4"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "mill_input_experiment"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "baseline-42",
+      "argv": [
+        "target/release/examples/mill_input_experiment",
+        "baseline",
+        "42",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "baseline-7",
+      "argv": [
+        "target/release/examples/mill_input_experiment",
+        "baseline",
+        "7",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "baseline-1",
+      "argv": [
+        "target/release/examples/mill_input_experiment",
+        "baseline",
+        "1",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "baseline-2",
+      "argv": [
+        "target/release/examples/mill_input_experiment",
+        "baseline",
+        "2",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "baseline-3",
+      "argv": [
+        "target/release/examples/mill_input_experiment",
+        "baseline",
+        "3",
+        "--header"
+      ],
+      "exit": 0
+    }
+  ],
+  "end": "2026-12-13T22:55:31.086815+00:00"
+}

@@ -1,0 +1,22 @@
+
+running 7 tests
+test tests::market_respects_cash_inventory_and_conserves_cash ... ok
+test tests::price_moves_with_imbalance ... ok
+test tests::initial_housing_shock_lowers_rent ... ok
+test tests::deterministic_replay ... ok
+test tests::lower_fertility_reduces_population ... ok
+test tests::food_trade_survives_beyond_initial_cash_buffers ... ok
+test tests::long_run_invariants ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

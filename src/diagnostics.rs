@@ -1,0 +1,259 @@
+//! Observational daily settlement records. No policy, prices, or RNG are changed.
+//! Cash operating surplus is NOT accrual profit: inventory cost basis is absent.
+use super::{Account, Money, Quantity, Sector, World, FOOD, GRAIN};
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct FirmDay {
+    pub account: Account,
+    pub sector: Sector,
+    pub capacity: i64,
+    /// Workers paid today, before the monthly demographic adjustment.
+    pub paid_workers: i64,
+    pub planned_workers: i64,
+    /// Hiring cap actually applied (planned, cash and, if the rule is on, budget).
+    pub affordable_workers: i64,
+    /// min(planned, opening cash / wage): affordable on wages alone.
+    pub wage_affordable_workers: i64,
+    /// Shops: largest n <= wage_affordable_workers whose wages plus the inputs
+    /// not covered by food on hand fit opening cash at today's wholesale quote.
+    /// Computed in both arms; equals wage_affordable_workers for farms and mills.
+    pub budget_affordable_workers: i64,
+    pub input_order: Quantity,
+    pub input_affordable: Quantity,
+    pub input_filled: Quantity,
+    /// Affordable input order left unfilled by supply: input_affordable - input_filled.
+    /// (input_order - input_affordable is the part limited by cash.)
+    pub input_supply_shortfall: Quantity,
+    pub input_price: Money,
+    pub opening_cash: Money,
+    pub after_wages_cash: Money,
+    pub wages: Money,
+    pub purchases: Money,
+    pub sales: Money,
+    pub cash_operating_surplus: Money,
+    pub owner_payout: Money,
+    pub closing_cash: Money,
+    pub opening_grain: Quantity,
+    pub opening_food: Quantity,
+    pub closing_grain: Quantity,
+    pub closing_food: Quantity,
+    after_grain_cash: Money,
+    before_retail_cash: Money,
+    after_retail_cash: Money,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PopDay {
+    pub account: Account,
+    /// Need at settlement, before the end-of-day demographic update.
+    pub residents: i64,
+    pub housing_need: i64,
+    pub opening_cash: Money,
+    pub wages: Money,
+    pub food_affordable: Quantity,
+    pub food_served: Quantity,
+    pub food_unaffordable: Quantity,
+    /// Affordable demand left unserved by available retail supply.
+    pub food_unserved: Quantity,
+    pub housing_affordable: i64,
+    pub housing_served: i64,
+    pub housing_unaffordable: i64,
+    pub housing_unserved: i64,
+    pub food_paid: Money,
+    pub rent_paid: Money,
+    pub distributions: Money,
+    pub closing_cash: Money,
+    before_food_cash: Money,
+    after_food_cash: Money,
+    after_rent_cash: Money,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TickDiagnostics {
+    pub day: u64,
+    pub retail_price: Money,
+    pub rent_price: Money,
+    pub firms: Vec<FirmDay>,
+    pub pops: Vec<PopDay>,
+}
+
+impl TickDiagnostics {
+    pub(super) fn opening(w: &World) -> Self {
+        Self {
+            day: w.day + 1,
+            retail_price: w.prices.retail_food,
+            rent_price: w.prices.daily_rent,
+            firms: w.firms.iter().map(|f| FirmDay {
+                account: f.account, sector: f.sector, capacity: f.capacity,
+                opening_cash: w.cash_of(f.account),
+                opening_grain: w.inventory[f.account][GRAIN],
+                opening_food: w.inventory[f.account][FOOD],
+                planned_workers: 0, affordable_workers: 0, wage_affordable_workers: 0, budget_affordable_workers: 0,
+                input_order: 0, input_affordable: 0, input_filled: 0, input_supply_shortfall: 0, input_price: 0, paid_workers: 0, after_wages_cash: 0, wages: 0, purchases: 0,
+                sales: 0, cash_operating_surplus: 0, owner_payout: 0,
+                closing_cash: 0, closing_grain: 0, closing_food: 0,
+                after_grain_cash: 0, before_retail_cash: 0, after_retail_cash: 0,
+            }).collect(),
+            pops: w.pops.iter().map(|p| PopDay {
+                account: p.account, residents: p.population(), housing_need: p.households(),
+                opening_cash: w.cash_of(p.account), wages: 0, food_affordable: 0,
+                food_served: 0, food_unaffordable: 0, food_unserved: 0,
+                housing_affordable: 0, housing_served: 0, housing_unaffordable: 0,
+                housing_unserved: 0, food_paid: 0, rent_paid: 0, distributions: 0,
+                closing_cash: 0, before_food_cash: 0, after_food_cash: 0, after_rent_cash: 0,
+            }).collect(),
+        }
+    }
+    pub(super) fn after_labor(&mut self, w: &World) {
+        for (row, f) in self.firms.iter_mut().zip(&w.firms) {
+            row.paid_workers = f.workers;
+            row.after_wages_cash = w.cash_of(f.account);
+            row.wages = row.opening_cash - row.after_wages_cash;
+        }
+        for p in &mut self.pops {
+            p.wages = w.cash_of(p.account) - p.opening_cash;
+        }
+    }
+    pub(super) fn before_grain(&mut self, w: &World) {
+        for (row, f) in self.firms.iter_mut().zip(&w.firms) {
+            if f.sector == Sector::Mill {
+                row.input_price = w.prices.grain;
+                row.input_order = (f.workers * super::MILL_OUTPUT - w.inventory[f.account][GRAIN]).max(0);
+                row.input_affordable = row.input_order.min(w.cash_of(f.account) / row.input_price);
+            }
+        }
+    }
+    pub(super) fn before_wholesale(&mut self, w: &World) {
+        for (row, f) in self.firms.iter_mut().zip(&w.firms) {
+            if f.sector == Sector::Shop {
+                row.input_price = w.prices.wholesale_food;
+                row.input_order = (f.workers * super::SHOP_OUTPUT - w.inventory[f.account][FOOD]).max(0);
+                row.input_affordable = row.input_order.min(w.cash_of(f.account) / row.input_price);
+            }
+        }
+    }
+    pub(super) fn after_grain(&mut self, w: &World) {
+        for f in &mut self.firms {
+            f.after_grain_cash = w.cash_of(f.account);
+            match f.sector {
+                Sector::Farm => f.sales = f.after_grain_cash - f.after_wages_cash,
+                Sector::Mill => f.purchases = f.after_wages_cash - f.after_grain_cash,
+                Sector::Shop => {},
+            }
+        }
+    }
+    pub(super) fn before_retail(&mut self, w: &World) {
+        for f in &mut self.firms {
+            f.before_retail_cash = w.cash_of(f.account);
+            match f.sector {
+                Sector::Mill => f.sales = f.before_retail_cash - f.after_grain_cash,
+                Sector::Shop => f.purchases = f.after_grain_cash - f.before_retail_cash,
+                Sector::Farm => {},
+            }
+        }
+        for p in &mut self.pops {
+            p.before_food_cash = w.cash_of(p.account);
+            p.food_affordable = p.residents.min(p.before_food_cash / self.retail_price);
+            p.food_unaffordable = p.residents - p.food_affordable;
+        }
+    }
+    pub(super) fn after_retail(&mut self, w: &World) {
+        for f in &mut self.firms {
+            f.after_retail_cash = w.cash_of(f.account);
+            if f.sector == Sector::Shop {
+                f.sales = f.after_retail_cash - f.before_retail_cash;
+            }
+            if f.input_price > 0 { f.input_filled = f.purchases / f.input_price; }
+            f.input_supply_shortfall = f.input_affordable - f.input_filled;
+            f.cash_operating_surplus = f.sales - f.purchases - f.wages;
+        }
+        for p in &mut self.pops {
+            p.after_food_cash = w.cash_of(p.account);
+            p.food_paid = p.before_food_cash - p.after_food_cash;
+            p.food_served = p.food_paid / self.retail_price;
+            p.food_unserved = p.food_affordable - p.food_served;
+            p.housing_affordable = p.housing_need.min(p.after_food_cash / self.rent_price);
+            p.housing_unaffordable = p.housing_need - p.housing_affordable;
+        }
+    }
+    pub(super) fn after_housing(&mut self, w: &World) {
+        for p in &mut self.pops {
+            p.after_rent_cash = w.cash_of(p.account);
+            p.rent_paid = p.after_food_cash - p.after_rent_cash;
+            p.housing_served = p.rent_paid / self.rent_price;
+            p.housing_unserved = p.housing_affordable - p.housing_served;
+        }
+    }
+    pub(super) fn closing(&mut self, w: &World) {
+        for f in &mut self.firms {
+            f.closing_cash = w.cash_of(f.account);
+            f.owner_payout = f.after_retail_cash - f.closing_cash;
+            f.closing_grain = w.inventory[f.account][GRAIN];
+            f.closing_food = w.inventory[f.account][FOOD];
+        }
+        for p in &mut self.pops {
+            p.closing_cash = w.cash_of(p.account);
+            p.distributions = p.closing_cash - p.after_rent_cash;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn observed_replay_is_identical_and_settlements_reconcile() {
+        for seed in [7, 42, 2026] {
+            let mut plain = World::new(seed, 20, 4);
+            plain.set_shop_budget(false); // preserve original-policy reconciliation; budget_tests covers on
+            let mut observed = plain.clone();
+            for _ in 0..730 {
+                plain.tick();
+                let (d, o) = observed.tick_with_diagnostics();
+                assert_eq!(format!("{plain:?}"), format!("{observed:?}"));
+                assert_eq!(o.pops.iter().map(|p| p.wages).sum::<i64>(), d.wages);
+                assert_eq!(o.pops.iter().map(|p| p.food_affordable).sum::<i64>(), d.retail_food.demand);
+                assert_eq!(o.pops.iter().map(|p| p.food_served).sum::<i64>(), d.food_consumed);
+                assert_eq!(o.pops.iter().map(|p| p.housing_affordable).sum::<i64>(), d.housing_demand);
+                assert_eq!(o.pops.iter().map(|p| p.housing_served).sum::<i64>(), d.housing_occupied);
+                assert_eq!(o.pops.iter().map(|p| p.distributions).sum::<i64>(), d.dividends);
+                for p in &o.pops {
+                    assert_eq!(p.residents, p.food_unaffordable + p.food_unserved + p.food_served);
+                    assert_eq!(p.housing_need, p.housing_unaffordable + p.housing_unserved + p.housing_served);
+                    assert!(p.food_unserved >= 0 && p.housing_unserved >= 0);
+                    assert_eq!(p.closing_cash, p.opening_cash + p.wages - p.food_paid - p.rent_paid + p.distributions);
+                }
+                assert_eq!(o.firms.iter().map(|f|f.wages).sum::<i64>(),d.wages);
+                assert_eq!(o.firms.iter().filter(|f|f.sector==Sector::Mill).map(|f|f.input_filled).sum::<i64>(),d.grain.traded);
+                assert_eq!(o.firms.iter().filter(|f|f.sector==Sector::Shop).map(|f|f.input_filled).sum::<i64>(),d.wholesale_food.traded);
+                for f in &o.firms {
+                    assert!(f.paid_workers <= f.affordable_workers && f.affordable_workers <= f.planned_workers);
+                    assert_eq!(f.affordable_workers, f.wage_affordable_workers, "rule off: wage cap applies");
+                    assert!(f.budget_affordable_workers <= f.wage_affordable_workers);
+                    assert!(f.input_supply_shortfall >= 0);
+                    assert!(f.input_filled <= f.input_affordable && f.input_affordable <= f.input_order);
+                    assert!(f.wages >= 0 && f.sales >= 0 && f.purchases >= 0 && f.owner_payout >= 0);
+                    assert_eq!(f.closing_cash, f.opening_cash + f.cash_operating_surplus - f.owner_payout);
+                }
+                for (sector, flow) in [(Sector::Farm, d.grain), (Sector::Mill, d.wholesale_food), (Sector::Shop, d.retail_food)] {
+                    assert_eq!(o.firms.iter().filter(|f| f.sector == sector).map(|f| f.sales).sum::<i64>(), flow.turnover);
+                }
+            }
+        }
+    }
+    #[test]
+    fn distinguishes_affordability_from_supply_shortfall() {
+        let mut w = World::new(42, 2, 1);
+        // No labor or food supply. One POP can afford its needs and one cannot.
+        for f in &mut w.firms { f.capacity = 0; }
+        let poor = w.pops[0].account;
+        let rich = w.pops[1].account;
+        let amount = w.cash_of(poor);
+        w.ledger.transfer(poor, rich, amount);
+        let (_, o) = w.tick_with_diagnostics();
+        assert_eq!(o.pops[0].food_unaffordable, 100);
+        assert_eq!(o.pops[0].food_unserved, 0);
+        assert_eq!(o.pops[1].food_unaffordable, 0);
+        assert_eq!(o.pops[1].food_unserved, 100);
+    }
+}

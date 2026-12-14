@@ -30,3 +30,9 @@ Household cohorts with age-sex rates and household formation; needs categories a
 
 ## Acceptance
 No fabricated benchmark or pass claims. A century without panic is not proof of a healthy economy. Test food coverage, employment, firm survival, market liquidity, price-bound saturation, housing affordability, demographic dynamics, distributional outcomes and sensitivity to seeds. Keep a reproducible report with exact commit, toolchain, commands, environment, CSVs and charts. Do not silently change product scope or merge. All economic parameters are provisional and not empirical forecasts.
+
+## December13 core-first update
+Chengxu e12e5f6c explicitly directs core simulator first. Browser slice is frozen; no further UI/PWA/benchmark work now. Native diagnostics and the paired retail-ceiling experiment are in reports/diagnostics and reports/price-screen. Removing only the retail markup ceiling worsened food coverage and employment across all5seeds; default pricing remains unchanged. Current work: inventory/output-space-aware procurement (implementation owner task4), household spending review (independent reviewer task5), and shop cash lock-up mechanism (project lead task1). Keep each change isolated and measure matched seeds before adoption. Browser evidence and limitations are in reports/integrated-validation-2/README.md.
+
+## Adopted core change: joint shop budget
+Task9 met all frozen criteria on seeds42,7,1234,2026,9001: final-year food coverage +0.87 to+5.44pp, wages +6.27 to+10.89%, zero-worker shop-days lower in every pair. New worlds use the inventory-aware joint wage/input budget (code3); old code0 saves preserve their policy. See reports/shop-budget for raw evidence and exact decisions. Rejected procurement and resale remain archived, not combined. Browser work remains frozen under core-first direction.

@@ -1,0 +1,144 @@
+{
+  "slot": "8db235a9",
+  "start": "2026-12-13T23:04:32.452067+00:00",
+  "commit": "84cd89ced52920ebe841a965c2ad12923aa8574c",
+  "untimed": true,
+  "commands": [
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "-j",
+        "4",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "shop_resale_experiment"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "off-42",
+      "argv": [
+        "target/release/examples/shop_resale_experiment",
+        "off",
+        "42",
+        "--header",
+        "--cohorts=reports/shop-resale/run-1/off-42-cohorts.csv"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "on-42",
+      "argv": [
+        "target/release/examples/shop_resale_experiment",
+        "on",
+        "42",
+        "--header",
+        "--cohorts=reports/shop-resale/run-1/on-42-cohorts.csv"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "off-7",
+      "argv": [
+        "target/release/examples/shop_resale_experiment",
+        "off",
+        "7",
+        "--header",
+        "--cohorts=reports/shop-resale/run-1/off-7-cohorts.csv"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "on-7",
+      "argv": [
+        "target/release/examples/shop_resale_experiment",
+        "on",
+        "7",
+        "--header",
+        "--cohorts=reports/shop-resale/run-1/on-7-cohorts.csv"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "off-1234",
+      "argv": [
+        "target/release/examples/shop_resale_experiment",
+        "off",
+        "1234",
+        "--header",
+        "--cohorts=reports/shop-resale/run-1/off-1234-cohorts.csv"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "on-1234",
+      "argv": [
+        "target/release/examples/shop_resale_experiment",
+        "on",
+        "1234",
+        "--header",
+        "--cohorts=reports/shop-resale/run-1/on-1234-cohorts.csv"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "off-2026",
+      "argv": [
+        "target/release/examples/shop_resale_experiment",
+        "off",
+        "2026",
+        "--header",
+        "--cohorts=reports/shop-resale/run-1/off-2026-cohorts.csv"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "on-2026",
+      "argv": [
+        "target/release/examples/shop_resale_experiment",
+        "on",
+        "2026",
+        "--header",
+        "--cohorts=reports/shop-resale/run-1/on-2026-cohorts.csv"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "off-9001",
+      "argv": [
+        "target/release/examples/shop_resale_experiment",
+        "off",
+        "9001",
+        "--header",
+        "--cohorts=reports/shop-resale/run-1/off-9001-cohorts.csv"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "on-9001",
+      "argv": [
+        "target/release/examples/shop_resale_experiment",
+        "on",
+        "9001",
+        "--header",
+        "--cohorts=reports/shop-resale/run-1/on-9001-cohorts.csv"
+      ],
+      "exit": 0
+    }
+  ],
+  "end": "2026-12-13T23:04:59.567072+00:00"
+}

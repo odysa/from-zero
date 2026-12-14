@@ -1,0 +1,2 @@
+8d4a2d840f57afcba663d417e0cbd43d58cb8ca9fdd2ecea7c8556f18fddd9a0  web/from_zero_bridge.wasm
+c15c7ad5fd4c3236f8093ec66f1739a0f43de5b32306defc68a221689167ed3b  /workspace/from-zero/reports/integrated-validation-2/native_42_1000_100_3650.fzsave

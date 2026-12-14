@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: pause cancels bench
+    at ok (file:///workspace/from-zero/web/test/worker_protocol.mjs:38:33)
+    at file:///workspace/from-zero/web/test/worker_protocol.mjs:129:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

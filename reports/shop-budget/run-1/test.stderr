@@ -1,0 +1,7 @@
+   Compiling from-zero-sim v0.1.0 (/workspace/from-zero-budget-screen)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.92s
+     Running unittests src/lib.rs (target/debug/deps/from_zero_sim-8385403c215bc890)
+     Running unittests src/main.rs (target/debug/deps/from_zero_sim-97883e99d2a4b1f1)
+     Running tests/snapshot_roundtrip.rs (target/debug/deps/snapshot_roundtrip-7e47f5899d6c716c)
+accepted 265 of 3000 mutated saves
+   Doc-tests from_zero_sim

@@ -10,7 +10,7 @@ use std::io::Write;
 
 const WAGE: i64 = 300; // lib.rs WAGE (all firms use it in this prototype)
 
-const COLS: [&str; 27] = [
+const COLS: [&str; 32] = [
     "mill_days", "zero_worker_mill_days", "low_cash_mill_days",
     "planned_workers", "wage_affordable_workers", "mill_budget_affordable_workers", "paid_workers",
     "budget_binding_mill_days", "budget_worker_gap",
@@ -22,6 +22,8 @@ const COLS: [&str; 27] = [
     // Wages paid by mills with storage_limited_output > 0. Context, not a causal
     // "wasted wage" count: storage loss is reported in output units only.
     "storage_limited_mill_wages",
+    "food_need", "zero_worker_no_plan", "zero_worker_wage_cap_zero",
+    "zero_worker_labor_unavailable", "cash_limited_mill_wages",
 ];
 
 fn main() {
@@ -38,14 +40,14 @@ fn main() {
     let mut w = World::new(seed, groups as usize, firms as usize);
     assert!(w.shop_budget(), "phase one runs the adopted shop default");
     let fy_start = days.saturating_sub(365);
-    let (mut full, mut fy) = ([0i128; 27], [0i128; 27]);
+    let (mut full, mut fy) = ([0i128; 32], [0i128; 32]);
 
     for _ in 0..days {
         let (_, o) = w.tick_with_diagnostics();
-        let mut t = [0i128; 27];
+        let mut t = [0i128; 32];
         for f in o.firms.iter().filter(|f| f.sector == Sector::Mill) {
             let paid = f.paid_workers > 0;
-            let v: [i64; 27] = [
+            let v: [i64; 32] = [
                 1, (!paid) as i64, (f.opening_cash < WAGE) as i64,
                 f.planned_workers, f.wage_affordable_workers, f.mill_budget_affordable_workers, f.paid_workers,
                 (f.mill_budget_affordable_workers < f.wage_affordable_workers) as i64,
@@ -57,12 +59,22 @@ fn main() {
                 f.input_limited_output, f.storage_limited_output,
                 f.wages, f.purchases, f.sales,
                 if f.storage_limited_output > 0 { f.wages } else { 0 },
+                0,
+                (!paid && f.planned_workers == 0) as i64,
+                (!paid && f.planned_workers > 0 && f.wage_affordable_workers == 0) as i64,
+                (!paid && f.planned_workers > 0 && f.wage_affordable_workers > 0) as i64,
+                if f.input_cash_limited > 0 { f.wages } else { 0 },
             ];
             for (a, b) in t.iter_mut().zip(v) { *a += b as i128; }
         }
+        // POP need at the market boundary, before end-of-day demographics.
+        t[27] = o.pops.iter().map(|p| p.residents as i128).sum();
+        assert_eq!(t[1], t[28] + t[29] + t[30]);
+        assert_eq!(t[13], t[14] + t[15] + t[16]);
+        assert_eq!(t[17], t[21] + t[22] + t[20]);
         let row: Vec<String> = t.iter().map(|v| v.to_string()).collect();
         writeln!(daily, "{},{}", o.day, row.join(",")).unwrap();
-        for i in 0..27 {
+        for i in 0..32 {
             full[i] += t[i];
             if o.day > fy_start { fy[i] += t[i]; }
         }

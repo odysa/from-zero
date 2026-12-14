@@ -17,7 +17,7 @@ budget rule is screened only if this happens.
 
 ## New per-firm fields (`diagnostics::FirmDay`)
 
-All mill fields are zero for farms and shops.
+Mill-specific production/candidate fields are zero for farms and shops; input_cash_limited also applies to shops.
 
 | field | definition |
 |---|---|
@@ -73,3 +73,21 @@ If `paid_cash_limited_mill_days` (mills with paid workers and
 mill budget experiment. Any other threshold is frozen after the independent
 review, before any experiment. Observed results are not back-filled into
 pre-registered criteria.
+
+## Frozen observation gate (before execution)
+
+Prioritise a controlled comparison only if final-365-day paid-mill cash-limited
+input units / food need >= 0.005 in at least three of the five seeds. This is an
+experiment-budget priority choice, not an upper bound on multi-day benefit and
+not proof of ineffectiveness below the threshold. Supply shortfall is reported,
+not used as an extra veto. The zero-event stop above also remains in force.
+Food need sums POP residents at the market boundary before demographics, exactly
+matching need in the diagnostics. With zero paid workers a mill orders zero grain,
+so aggregate input_cash_limited equals its paid-mill-only sum.
+
+The exporter additionally reports food_need; zero-worker days partitioned into
+no plan, positive plan with zero wage cap, and positive wage cap but no available
+labor; and wages paid by cash-limited mills (descriptive, not causal waste).
+Actual production and input accounting identities are checked on every daily
+aggregate. Save compatibility and observation neutrality are checked in tests.
+No controlled-rule adoption criteria are frozen by this observation-only phase.

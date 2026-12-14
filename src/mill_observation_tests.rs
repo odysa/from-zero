@@ -117,7 +117,8 @@ fn cash_limited_grain_is_reported_apart_from_supply() {
     let (mut w, fi) = mill_fixture(WAGE, 0, 0);
     let (_, o) = w.tick_with_diagnostics();
     let f = &o.firms[fi];
-    if f.paid_workers > 0 {
+    assert_eq!(f.paid_workers, 1, "fixture must exercise the cash gap");
+    {
         assert_eq!(f.input_order, f.paid_capacity);
         assert_eq!(f.input_affordable, 0);
         assert_eq!(f.input_cash_limited, f.input_order);
@@ -180,4 +181,20 @@ fn observing_leaves_save_bytes_identical() {
     for _ in 0..3650 { w.tick_with_diagnostics(); }
     let expected = include_bytes!("../reports/integrated-validation-2/native_42_1000_100_3650.fzsave");
     assert_eq!(snapshot::save(&w).as_slice(), expected.as_slice());
+}
+
+#[test]
+fn cash_and_supply_gaps_can_coexist() {
+    let (mut w, fi) = mill_fixture(400, 0, 0);
+    for firm in &mut w.firms {
+        if firm.sector == Sector::Farm { firm.capacity = 0; }
+    }
+    let (_, o) = w.tick_with_diagnostics();
+    let f = &o.firms[fi];
+    assert_eq!(f.paid_workers, 1);
+    assert_eq!(f.input_order, 7);
+    assert_eq!(f.input_affordable, 2);
+    assert_eq!(f.input_cash_limited, 5);
+    assert_eq!(f.input_supply_shortfall, 2);
+    assert_eq!(f.input_filled, 0);
 }

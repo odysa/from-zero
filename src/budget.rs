@@ -28,7 +28,7 @@ pub(crate) fn input_cost(n: i64, wage: Money, output: Quantity, stock: Quantity,
 /// Largest `n` in `0..=cap` with `input_cost(n) <= cash`. Because `input_cost`
 /// is nondecreasing and `input_cost(0) == 0 <= cash`, the feasible set is a
 /// prefix `0..=n*` and binary search finds its end exactly. i128 keeps every
-/// product exact for any i64 inputs.
+/// product exact within the validated World bounds (output is 6 or 7).
 pub(crate) fn input_budget_workers(
     cap: i64, cash: Money, wage: Money, output: Quantity, stock: Quantity, price: Money,
 ) -> i64 {
@@ -36,7 +36,8 @@ pub(crate) fn input_budget_workers(
     let cash = cash as i128;
     let (mut lo, mut hi) = (0_i64, cap.max(0)); // invariant: lo feasible; answer in lo..=hi
     while lo < hi {
-        let mid = lo + (hi - lo + 1) / 2;
+        let gap = hi - lo;
+        let mid = lo + gap / 2 + gap % 2;
         if input_cost(mid, wage, output, stock, price) <= cash { lo = mid; } else { hi = mid - 1; }
     }
     lo

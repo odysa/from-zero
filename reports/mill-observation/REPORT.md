@@ -44,3 +44,12 @@ are retained privately. `PUBLICATION_MANIFEST.json` distinguishes original and
 published hashes and identifies every transformation. No measurements or CSV
 values were edited. An earlier unreceipted developer compile is excluded from
 this validation and from all claims here.
+
+An independent read-only review verified all 23 original files against their
+manifest, every one of the 32 daily columns in both windows, and both accounting
+identities on every seed-day. It independently reproduced the zero-event result
+and 0/5 passing gates. The small supply gaps occurred only in days 1–38; they must
+not be described as cash shortages. On these measured paths, even the wage-only
+cap did not bind the planned headcount, and the candidate joint cap was identical.
+This closes this hypothesis for these initializations, not for other sizes, shocks
+or shop-policy settings. No controlled mill-policy comparison was run.

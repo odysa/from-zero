@@ -1,0 +1,33 @@
+PACK 147 71929239 bytes; recipient counts reconcile
+HORIZON 360
+0 0 {'employed_days': [2, 2], 'food_days': [179, 187], 'transfers': [43787, 44444], 'final_cash': [131, 234], 'personal_bonus_cents': [0, 0]}
+0 1 {'employed_days': [2, 2], 'food_days': [182, 188], 'transfers': [43860, 44920], 'final_cash': [180, 242], 'personal_bonus_cents': [176, 204]}
+250 0 {'employed_days': [252, 252], 'food_days': [360, 360], 'transfers': [44056, 44544], 'final_cash': [33110, 33359], 'personal_bonus_cents': [0, 0]}
+250 1 {'employed_days': [252, 252], 'food_days': [360, 360], 'transfers': [44425, 44767], 'final_cash': [33360, 33539], 'personal_bonus_cents': [177, 200]}
+500 0 {'employed_days': [360, 360], 'food_days': [360, 360], 'transfers': [43648, 44430], 'final_cash': [65522, 65696], 'personal_bonus_cents': [0, 0]}
+500 1 {'employed_days': [360, 360], 'food_days': [360, 360], 'transfers': [43777, 44728], 'final_cash': [65675, 65916], 'personal_bonus_cents': [188, 211]}
+999 0 {'employed_days': [0, 0], 'food_days': [360, 360], 'transfers': [213464, 223176], 'final_cash': [127057, 137338], 'personal_bonus_cents': [169440, 179933]}
+999 1 {'employed_days': [0, 0], 'food_days': [182, 189], 'transfers': [44206, 44697], 'final_cash': [195, 298], 'personal_bonus_cents': [174, 202]}
+personal_delta food_days -178 4 positive 14 negative 15
+personal_delta employed_days -1 0 positive 0 negative 1
+personal_delta transfers -178674 1522 positive 36 negative 24
+coverage_delta_pp -0.23715271210416056 0.44004446262343455
+wage_delta_pct -0.22827144219604856 0.4254688476762025
+HORIZON 1001
+0 0 {'employed_days': [593, 599], 'food_days': [794, 804], 'transfers': [109895, 113569], 'final_cash': [117437, 119246], 'personal_bonus_cents': [0, 0]}
+0 1 {'employed_days': [591, 601], 'food_days': [799, 806], 'transfers': [105428, 115159], 'final_cash': [116705, 121132], 'personal_bonus_cents': [477, 537]}
+250 0 {'employed_days': [625, 637], 'food_days': [1001, 1001], 'transfers': [107231, 115684], 'final_cash': [78933, 85100], 'personal_bonus_cents': [0, 0]}
+250 1 {'employed_days': [626, 637], 'food_days': [1001, 1001], 'transfers': [112055, 114202], 'final_cash': [81243, 85164], 'personal_bonus_cents': [479, 529]}
+500 0 {'employed_days': [656, 667], 'food_days': [1001, 1001], 'transfers': [111967, 116123], 'final_cash': [89771, 94648], 'personal_bonus_cents': [0, 0]}
+500 1 {'employed_days': [655, 666], 'food_days': [1001, 1001], 'transfers': [110357, 115617], 'final_cash': [89840, 94245], 'personal_bonus_cents': [494, 545]}
+999 0 {'employed_days': [587, 602], 'food_days': [1001, 1001], 'transfers': [602961, 613944], 'final_cash': [565364, 572323], 'personal_bonus_cents': [492857, 503693]}
+999 1 {'employed_days': [591, 600], 'food_days': [797, 807], 'transfers': [109092, 116602], 'final_cash': [117723, 121368], 'personal_bonus_cents': [480, 538]}
+personal_delta food_days -205 13 positive 17 negative 20
+personal_delta employed_days -10 12 positive 27 negative 21
+personal_delta transfers -501278 11820 positive 27 negative 33
+coverage_delta_pp -0.8316586323038888 0.6787478705098327
+wage_delta_pct -0.782953870837999 0.6441856901958642
+counts {'rows': 120120, 'legacy_rows_matched': 60060, 'legacy_csv_byte_equal': True, 'selected_all_account_days': 720}
+terminal Counter({(1001, 'WorkingAge'): 120})
+error 0 999.0009855837495614987554917060621753003 total_abs 59194607.51032081062286450181
+error 1 0.9989659083327773700713856828340783241043 total_abs 15985800.90660881848207811909

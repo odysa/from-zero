@@ -1,0 +1,698 @@
+[
+  {
+    "run": {
+      "seed": 42,
+      "days": 36500,
+      "final_population": 87210,
+      "final_workers": 31357,
+      "final_cash": 2300000000,
+      "rent_floor_days": 36187,
+      "retail_ceiling_days": 28198
+    },
+    "final_year_totals": {
+      "residents": 31863480,
+      "food_affordable": 28479403,
+      "food_served": 25764410,
+      "food_unaffordable": 3384077,
+      "food_unserved": 2714993,
+      "housing_need": 12429335,
+      "housing_affordable": 12140483,
+      "housing_served": 12140483,
+      "housing_unaffordable": 288852,
+      "housing_unserved": 0
+    },
+    "final_year_food_coverage": 0.8085874487030293,
+    "final_day_pop_cash": {
+      "min": 10431,
+      "p10": 16526,
+      "median_lower": 25867,
+      "p90": 1747629,
+      "max": 18697563
+    },
+    "final_day_pop_groups_missing_food": 609,
+    "sectors": {
+      "farm": {
+        "final_day_totals": {
+          "planned_workers": 8904,
+          "affordable_workers": 8904,
+          "paid_workers": 8904,
+          "input_order": 0,
+          "input_affordable": 0,
+          "input_filled": 0,
+          "wages": 2671200,
+          "sales": 2706816,
+          "purchases": 0,
+          "cash_operating_surplus": 35616
+        },
+        "final_day_distributions": {
+          "opening_cash": {
+            "min": 5866856,
+            "p10": 6000357,
+            "median_lower": 6000357,
+            "p90": 6000359,
+            "max": 6001424
+          },
+          "after_wages_cash": {
+            "min": 5840156,
+            "p10": 5973360,
+            "median_lower": 5973657,
+            "p90": 5973658,
+            "max": 5974724
+          },
+          "closing_cash": {
+            "min": 5866856,
+            "p10": 6000357,
+            "median_lower": 6000357,
+            "p90": 6000360,
+            "max": 6001424
+          },
+          "paid_workers": {
+            "min": 89,
+            "p10": 89,
+            "median_lower": 89,
+            "p90": 89,
+            "max": 90
+          },
+          "cash_operating_surplus": {
+            "min": -26700,
+            "p10": 356,
+            "median_lower": 356,
+            "p90": 356,
+            "max": 110328
+          },
+          "closing_grain": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 3560
+          },
+          "closing_food": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 0
+          }
+        },
+        "final_day_negative_cash_surplus_firms": 5
+      },
+      "mill": {
+        "final_day_totals": {
+          "planned_workers": 10176,
+          "affordable_workers": 10176,
+          "paid_workers": 10176,
+          "input_order": 71232,
+          "input_affordable": 71232,
+          "input_filled": 71232,
+          "wages": 3052800,
+          "sales": 11539584,
+          "purchases": 2706816,
+          "cash_operating_surplus": 5779968
+        },
+        "final_day_distributions": {
+          "opening_cash": {
+            "min": 6057369,
+            "p10": 6057369,
+            "median_lower": 6057936,
+            "p90": 6057937,
+            "max": 6057937
+          },
+          "after_wages_cash": {
+            "min": 6026769,
+            "p10": 6027069,
+            "median_lower": 6027336,
+            "p90": 6027337,
+            "max": 6027637
+          },
+          "closing_cash": {
+            "min": 6057369,
+            "p10": 6057369,
+            "median_lower": 6057936,
+            "p90": 6057937,
+            "max": 6057937
+          },
+          "paid_workers": {
+            "min": 101,
+            "p10": 101,
+            "median_lower": 102,
+            "p90": 102,
+            "max": 102
+          },
+          "cash_operating_surplus": {
+            "min": 57368,
+            "p10": 57368,
+            "median_lower": 57936,
+            "p90": 57936,
+            "max": 57936
+          },
+          "closing_grain": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 0
+          },
+          "closing_food": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 0
+          }
+        },
+        "final_day_negative_cash_surplus_firms": 0
+      },
+      "shop": {
+        "final_day_totals": {
+          "planned_workers": 17761,
+          "affordable_workers": 12277,
+          "paid_workers": 12277,
+          "input_order": 73662,
+          "input_affordable": 73662,
+          "input_filled": 71232,
+          "wages": 3683100,
+          "sales": 30202368,
+          "purchases": 11539584,
+          "cash_operating_surplus": 14979684
+        },
+        "final_day_distributions": {
+          "opening_cash": {
+            "min": 12,
+            "p10": 37,
+            "median_lower": 6175537,
+            "p90": 6254385,
+            "max": 6254400
+          },
+          "after_wages_cash": {
+            "min": 12,
+            "p10": 37,
+            "median_lower": 6134137,
+            "p90": 6194385,
+            "max": 6194400
+          },
+          "closing_cash": {
+            "min": 12,
+            "p10": 37,
+            "median_lower": 6175537,
+            "p90": 6254385,
+            "max": 6254400
+          },
+          "paid_workers": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 138,
+            "p90": 200,
+            "max": 200
+          },
+          "cash_operating_surplus": {
+            "min": -60000,
+            "p10": 0,
+            "median_lower": 175536,
+            "p90": 254400,
+            "max": 254400
+          },
+          "closing_grain": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 0
+          },
+          "closing_food": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 858,
+            "max": 1128
+          }
+        },
+        "final_day_negative_cash_surplus_firms": 2
+      }
+    }
+  },
+  {
+    "run": {
+      "seed": 7,
+      "days": 36500,
+      "final_population": 87623,
+      "final_workers": 32026,
+      "final_cash": 2300000000,
+      "rent_floor_days": 36133,
+      "retail_ceiling_days": 27653
+    },
+    "final_year_totals": {
+      "residents": 32009950,
+      "food_affordable": 28252738,
+      "food_served": 26206908,
+      "food_unaffordable": 3757212,
+      "food_unserved": 2045830,
+      "housing_need": 12523670,
+      "housing_affordable": 12218060,
+      "housing_served": 12218060,
+      "housing_unaffordable": 305610,
+      "housing_unserved": 0
+    },
+    "final_year_food_coverage": 0.8187113069529943,
+    "final_day_pop_cash": {
+      "min": 7122,
+      "p10": 16615,
+      "median_lower": 25589,
+      "p90": 1708351,
+      "max": 18562444
+    },
+    "final_day_pop_groups_missing_food": 602,
+    "sectors": {
+      "farm": {
+        "final_day_totals": {
+          "planned_workers": 9094,
+          "affordable_workers": 9094,
+          "paid_workers": 9094,
+          "input_order": 0,
+          "input_affordable": 0,
+          "input_filled": 0,
+          "wages": 2728200,
+          "sales": 2764538,
+          "purchases": 0,
+          "cash_operating_surplus": 36338
+        },
+        "final_day_distributions": {
+          "opening_cash": {
+            "min": 5890749,
+            "p10": 6000365,
+            "median_lower": 6000365,
+            "p90": 6000365,
+            "max": 6001263
+          },
+          "after_wages_cash": {
+            "min": 5863449,
+            "p10": 5973065,
+            "median_lower": 5973065,
+            "p90": 5973068,
+            "max": 5973963
+          },
+          "closing_cash": {
+            "min": 5890407,
+            "p10": 6000365,
+            "median_lower": 6000365,
+            "p90": 6000365,
+            "max": 6001265
+          },
+          "paid_workers": {
+            "min": 90,
+            "p10": 91,
+            "median_lower": 91,
+            "p90": 91,
+            "max": 91
+          },
+          "cash_operating_surplus": {
+            "min": -27000,
+            "p10": 364,
+            "median_lower": 364,
+            "p90": 364,
+            "max": 111780
+          },
+          "closing_grain": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 2941
+          },
+          "closing_food": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 0
+          }
+        },
+        "final_day_negative_cash_surplus_firms": 5
+      },
+      "mill": {
+        "final_day_totals": {
+          "planned_workers": 10393,
+          "affordable_workers": 10393,
+          "paid_workers": 10393,
+          "input_order": 72751,
+          "input_affordable": 72751,
+          "input_filled": 72751,
+          "wages": 3117900,
+          "sales": 11785662,
+          "purchases": 2764538,
+          "cash_operating_surplus": 5903224
+        },
+        "final_day_distributions": {
+          "opening_cash": {
+            "min": 6058513,
+            "p10": 6058793,
+            "median_lower": 6059072,
+            "p90": 6059072,
+            "max": 6059072
+          },
+          "after_wages_cash": {
+            "min": 6027589,
+            "p10": 6027731,
+            "median_lower": 6027872,
+            "p90": 6027872,
+            "max": 6028172
+          },
+          "closing_cash": {
+            "min": 6058509,
+            "p10": 6058932,
+            "median_lower": 6059072,
+            "p90": 6059072,
+            "max": 6059072
+          },
+          "paid_workers": {
+            "min": 103,
+            "p10": 104,
+            "median_lower": 104,
+            "p90": 104,
+            "max": 104
+          },
+          "cash_operating_surplus": {
+            "min": 58504,
+            "p10": 59072,
+            "median_lower": 59072,
+            "p90": 59072,
+            "max": 59072
+          },
+          "closing_grain": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 0
+          },
+          "closing_food": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 0
+          }
+        },
+        "final_day_negative_cash_surplus_firms": 0
+      },
+      "shop": {
+        "final_day_totals": {
+          "planned_workers": 17514,
+          "affordable_workers": 12539,
+          "paid_workers": 12539,
+          "input_order": 75234,
+          "input_affordable": 75234,
+          "input_filled": 72751,
+          "wages": 3761700,
+          "sales": 30846424,
+          "purchases": 11785662,
+          "cash_operating_surplus": 15299062
+        },
+        "final_day_distributions": {
+          "opening_cash": {
+            "min": 4,
+            "p10": 55,
+            "median_lower": 6176491,
+            "p90": 6254400,
+            "max": 6254400
+          },
+          "after_wages_cash": {
+            "min": 4,
+            "p10": 55,
+            "median_lower": 6134791,
+            "p90": 6194400,
+            "max": 6194400
+          },
+          "closing_cash": {
+            "min": 4,
+            "p10": 55,
+            "median_lower": 6176650,
+            "p90": 6254400,
+            "max": 6254400
+          },
+          "paid_workers": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 139,
+            "p90": 200,
+            "max": 200
+          },
+          "cash_operating_surplus": {
+            "min": -60000,
+            "p10": 0,
+            "median_lower": 176808,
+            "p90": 254400,
+            "max": 254400
+          },
+          "closing_grain": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 0
+          },
+          "closing_food": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 876,
+            "max": 1034
+          }
+        },
+        "final_day_negative_cash_surplus_firms": 2
+      }
+    }
+  },
+  {
+    "run": {
+      "seed": 2026,
+      "days": 36500,
+      "final_population": 86361,
+      "final_workers": 30509,
+      "final_cash": 2300000000,
+      "rent_floor_days": 36232,
+      "retail_ceiling_days": 34382
+    },
+    "final_year_totals": {
+      "residents": 31567620,
+      "food_affordable": 27783851,
+      "food_served": 25510716,
+      "food_unaffordable": 3783769,
+      "food_unserved": 2273135,
+      "housing_need": 12315210,
+      "housing_affordable": 11875833,
+      "housing_served": 11875833,
+      "housing_unaffordable": 439377,
+      "housing_unserved": 0
+    },
+    "final_year_food_coverage": 0.8081292159497612,
+    "final_day_pop_cash": {
+      "min": 4482,
+      "p10": 7484,
+      "median_lower": 200737,
+      "p90": 1933958,
+      "max": 20602521
+    },
+    "final_day_pop_groups_missing_food": 406,
+    "sectors": {
+      "farm": {
+        "final_day_totals": {
+          "planned_workers": 8778,
+          "affordable_workers": 8778,
+          "paid_workers": 8778,
+          "input_order": 0,
+          "input_affordable": 0,
+          "input_filled": 0,
+          "wages": 2633400,
+          "sales": 2667980,
+          "purchases": 0,
+          "cash_operating_surplus": 34580
+        },
+        "final_day_distributions": {
+          "opening_cash": {
+            "min": 5869849,
+            "p10": 6000349,
+            "median_lower": 6000353,
+            "p90": 6000353,
+            "max": 6001393
+          },
+          "after_wages_cash": {
+            "min": 5843749,
+            "p10": 5973951,
+            "median_lower": 5973953,
+            "p90": 5974250,
+            "max": 5975293
+          },
+          "closing_cash": {
+            "min": 5869849,
+            "p10": 6000349,
+            "median_lower": 6000353,
+            "p90": 6000353,
+            "max": 6001393
+          },
+          "paid_workers": {
+            "min": 87,
+            "p10": 87,
+            "median_lower": 88,
+            "p90": 88,
+            "max": 88
+          },
+          "cash_operating_surplus": {
+            "min": -26100,
+            "p10": 348,
+            "median_lower": 352,
+            "p90": 352,
+            "max": 112030
+          },
+          "closing_grain": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 3480
+          },
+          "closing_food": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 0
+          }
+        },
+        "final_day_negative_cash_surplus_firms": 5
+      },
+      "mill": {
+        "final_day_totals": {
+          "planned_workers": 10030,
+          "affordable_workers": 10030,
+          "paid_workers": 10030,
+          "input_order": 70210,
+          "input_affordable": 70210,
+          "input_filled": 70210,
+          "wages": 3009000,
+          "sales": 5686686,
+          "purchases": 2667980,
+          "cash_operating_surplus": 9706
+        },
+        "final_day_distributions": {
+          "opening_cash": {
+            "min": 5830301,
+            "p10": 6000101,
+            "median_lower": 6000101,
+            "p90": 6000101,
+            "max": 6000301
+          },
+          "after_wages_cash": {
+            "min": 5800301,
+            "p10": 5969801,
+            "median_lower": 5970101,
+            "p90": 5970101,
+            "max": 5970301
+          },
+          "closing_cash": {
+            "min": 5830301,
+            "p10": 6000101,
+            "median_lower": 6000101,
+            "p90": 6000101,
+            "max": 6000301
+          },
+          "paid_workers": {
+            "min": 100,
+            "p10": 100,
+            "median_lower": 100,
+            "p90": 101,
+            "max": 101
+          },
+          "cash_operating_surplus": {
+            "min": -56600,
+            "p10": 100,
+            "median_lower": 100,
+            "p90": 101,
+            "max": 87418
+          },
+          "closing_grain": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 0
+          },
+          "closing_food": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 2100
+          }
+        },
+        "final_day_negative_cash_surplus_firms": 3
+      },
+      "shop": {
+        "final_day_totals": {
+          "planned_workers": 17318,
+          "affordable_workers": 11701,
+          "paid_workers": 11701,
+          "input_order": 70206,
+          "input_affordable": 70206,
+          "input_filled": 70206,
+          "wages": 3510300,
+          "sales": 18393972,
+          "purchases": 5686686,
+          "cash_operating_surplus": 9196986
+        },
+        "final_day_distributions": {
+          "opening_cash": {
+            "min": 5,
+            "p10": 92,
+            "median_lower": 6117115,
+            "p90": 6157200,
+            "max": 6157200
+          },
+          "after_wages_cash": {
+            "min": 5,
+            "p10": 92,
+            "median_lower": 6072415,
+            "p90": 6097200,
+            "max": 6097200
+          },
+          "closing_cash": {
+            "min": 5,
+            "p10": 92,
+            "median_lower": 6117115,
+            "p90": 6157200,
+            "max": 6157200
+          },
+          "paid_workers": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 149,
+            "p90": 200,
+            "max": 200
+          },
+          "cash_operating_surplus": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 117114,
+            "p90": 157200,
+            "max": 157200
+          },
+          "closing_grain": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 0
+          },
+          "closing_food": {
+            "min": 0,
+            "p10": 0,
+            "median_lower": 0,
+            "p90": 0,
+            "max": 1200
+          }
+        },
+        "final_day_negative_cash_surplus_firms": 0
+      }
+    }
+  }
+]

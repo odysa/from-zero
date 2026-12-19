@@ -1,0 +1,29 @@
+{
+  "slot": "b86036d4",
+  "stage": "matrix",
+  "start": "2026-12-16T15:43:11.001555+00:00",
+  "source": "7acabb05d2634d499040d04a998b3abbce095e23",
+  "budget_seconds": 2400,
+  "untimed": true,
+  "commands": [
+    {
+      "name": "matrix",
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "hiring",
+        "--",
+        "<workspace>/deliverables/hiring-matrix-raw-2/matrix"
+      ],
+      "start": "2026-12-16T15:43:11.019198+00:00",
+      "exit": -9,
+      "interrupted_or_timeout": true,
+      "end": "2026-12-16T16:03:00.092620+00:00"
+    }
+  ],
+  "end": "2026-12-16T16:03:00.092712+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "slot": "5eb89ca1",
+  "start": "2026-12-13T22:51:57.494471+00:00",
+  "end": "2026-12-13T22:52:00.530377+00:00",
+  "command": "cargo test -j 4 -- --nocapture",
+  "exit": 0,
+  "base": "86c9c71",
+  "uncommitted": [
+    "src/recovery_tests.rs",
+    "src/lib.rs test module declaration"
+  ],
+  "untimed": true
+}

@@ -1,0 +1,5 @@
+   Compiling from-zero-sim v0.1.0 (/workspace/from-zero)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.19s
+     Running unittests src/lib.rs (target/debug/deps/from_zero_sim-8385403c215bc890)
+     Running unittests src/main.rs (target/debug/deps/from_zero_sim-97883e99d2a4b1f1)
+   Doc-tests from_zero_sim

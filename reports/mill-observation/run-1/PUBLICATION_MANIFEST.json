@@ -1,0 +1,140 @@
+[
+  {
+    "file": "7.csv.gz",
+    "original_sha256": "0adb58d00e5e49df92e88f38e3fa0d7becca2507ff185cef2a969d54dc616ea4",
+    "published_sha256": "3603e70d5c30efdb9f91890434832cd729bfc7d87026b44022687d38f50f9c5e",
+    "transformation": "gzip; decompressed bytes identical to original"
+  },
+  {
+    "file": "42.csv.gz",
+    "original_sha256": "ebee50cab29eab2059f3bb4d002e2d51f82aa53edbbc922ecca9523732376d33",
+    "published_sha256": "da9957dd308cf10aaecb8d65a4c303c8e7bb44e9f2fb993fa497c4d27bd45a36",
+    "transformation": "gzip; decompressed bytes identical to original"
+  },
+  {
+    "file": "build.stdout",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "42.stderr",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "9001.stdout",
+    "original_sha256": "9621fab6082e659f6c2631ac5be62d0f62fa93bbbe33e23d3990c537f082f117",
+    "published_sha256": "9621fab6082e659f6c2631ac5be62d0f62fa93bbbe33e23d3990c537f082f117",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "9001.csv.gz",
+    "original_sha256": "615d172cef5059f30a3a4f8c45f195187c8b66d75d09f9582c937ad9c50fb763",
+    "published_sha256": "7300b55bb7cf48ab45c73e040a3c1c17a6df72232ec57e617567ef0f7148e385",
+    "transformation": "gzip; decompressed bytes identical to original"
+  },
+  {
+    "file": "9001.stderr",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "42.stdout",
+    "original_sha256": "24d00268c7e57150608a7f59ccf1c3c899355011842454cada3bd3af374410b7",
+    "published_sha256": "24d00268c7e57150608a7f59ccf1c3c899355011842454cada3bd3af374410b7",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "2026.csv.gz",
+    "original_sha256": "2ac26cb3fda6799381e4cb786ea75648d5f1ec2c3dfb2314f5db7317a3a8271e",
+    "published_sha256": "a7d4817c25f5e79de9b74f0f0907530620b10305e401d55da1270f0d512b23f8",
+    "transformation": "gzip; decompressed bytes identical to original"
+  },
+  {
+    "file": "build.stderr",
+    "original_sha256": "376a48f02bf305a0c383aa68e8f2d8c5df3ec64cbee6a09491a649aa453baba9",
+    "published_sha256": "376a48f02bf305a0c383aa68e8f2d8c5df3ec64cbee6a09491a649aa453baba9",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "test.stdout",
+    "original_sha256": "f8ba796e674511f22afd83c9f7a72c8f6aad4fa793a4b5804aa0852cf98db947",
+    "published_sha256": "f8ba796e674511f22afd83c9f7a72c8f6aad4fa793a4b5804aa0852cf98db947",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "bridge-test.stdout",
+    "original_sha256": "b28d6045bf18292bb3403b33fcfae8c1a50338d28a753f9ecb611ad692cc6a71",
+    "published_sha256": "b28d6045bf18292bb3403b33fcfae8c1a50338d28a753f9ecb611ad692cc6a71",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "2026.stdout",
+    "original_sha256": "48799d159ebc0f0285e96c04166519d3a800be5b32f1f4d0ef8fc10ab57002c4",
+    "published_sha256": "48799d159ebc0f0285e96c04166519d3a800be5b32f1f4d0ef8fc10ab57002c4",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "1234.stderr",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "7.stdout",
+    "original_sha256": "0ae6321df538001abfd4f6bd1e9a25c2077bdabc48312083cce7ee6a41e633b3",
+    "published_sha256": "0ae6321df538001abfd4f6bd1e9a25c2077bdabc48312083cce7ee6a41e633b3",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "ANALYSIS.json",
+    "original_sha256": "8ae2d32bb71bd5fc1fdaa22ab109e94b20801811541be3ffd168437f9860c002",
+    "published_sha256": "8ae2d32bb71bd5fc1fdaa22ab109e94b20801811541be3ffd168437f9860c002",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "7.stderr",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "2026.stderr",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "1234.stdout",
+    "original_sha256": "98776c2ffae2d045930397bc31c0be9598db3e99a5397d48ebd44dd1fc8e2fc4",
+    "published_sha256": "98776c2ffae2d045930397bc31c0be9598db3e99a5397d48ebd44dd1fc8e2fc4",
+    "transformation": "unchanged"
+  },
+  {
+    "file": "1234.csv.gz",
+    "original_sha256": "36debf1a538d73cf1bb3ce1e71e427d15fd0a392ec5f5cb1066f7546cfb51916",
+    "published_sha256": "71a4cd2baa9e0986edaed2fedbe983c85c43edfb33c870c7edd8bc1723dbab6b",
+    "transformation": "gzip; decompressed bytes identical to original"
+  },
+  {
+    "file": "bridge-test.stderr",
+    "original_sha256": "dff88b6414509042070e7dad18fbd543709fabd27dc363fcc188112d860f4c7f",
+    "published_sha256": "1243945673690ebaa11c61e900a9a24eaeb0300734541760b648fcbb46af0e46",
+    "transformation": "workspace paths replaced"
+  },
+  {
+    "file": "RECEIPT.json",
+    "original_sha256": "d4bf209bc82907872ba7575ecefe21928c02768bfea84500cbe76015d9e5e500",
+    "published_sha256": "f73087359b4a1c35d701cfb3afe04be88cc3a59c073a6bea87014dfe17128f2a",
+    "transformation": "workspace paths replaced"
+  },
+  {
+    "file": "test.stderr",
+    "original_sha256": "a495f745bacba4aea0e8c7b9f0bc41b350d9ac306ab07df47c06b67ba78c8061",
+    "published_sha256": "8b2cdd06868f3d46b47fbd4b73cfa9a3a6ef0d2d619f3566e12a0d775e8ee74a",
+    "transformation": "workspace paths replaced"
+  }
+]

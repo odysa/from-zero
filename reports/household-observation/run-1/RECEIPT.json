@@ -1,0 +1,112 @@
+{
+  "slot": "129edbe9",
+  "start": "2026-12-14T08:49:27.999863+00:00",
+  "source": "e2db3eb18d321afcfa27ed2c66d91b1ae4744451",
+  "untimed": true,
+  "budget_seconds": 280,
+  "commands": [
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-14T08:49:28.017549+00:00",
+      "exit": 0,
+      "end": "2026-12-14T08:49:32.315583+00:00"
+    },
+    {
+      "name": "bridge-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--manifest-path",
+        "bridge/Cargo.toml",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-14T08:49:32.315752+00:00",
+      "exit": 0,
+      "end": "2026-12-14T08:49:32.512843+00:00"
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "household_observation"
+      ],
+      "start": "2026-12-14T08:49:32.513034+00:00",
+      "exit": 0,
+      "end": "2026-12-14T08:49:32.562143+00:00"
+    },
+    {
+      "name": "42",
+      "argv": [
+        "target/release/examples/household_observation",
+        "42",
+        "<workspace>/deliverables/household-observation-raw-1/42.csv"
+      ],
+      "start": "2026-12-14T08:49:32.562288+00:00",
+      "exit": 0,
+      "end": "2026-12-14T08:49:34.390063+00:00"
+    },
+    {
+      "name": "7",
+      "argv": [
+        "target/release/examples/household_observation",
+        "7",
+        "<workspace>/deliverables/household-observation-raw-1/7.csv"
+      ],
+      "start": "2026-12-14T08:49:34.390150+00:00",
+      "exit": 0,
+      "end": "2026-12-14T08:49:35.934940+00:00"
+    },
+    {
+      "name": "1234",
+      "argv": [
+        "target/release/examples/household_observation",
+        "1234",
+        "<workspace>/deliverables/household-observation-raw-1/1234.csv"
+      ],
+      "start": "2026-12-14T08:49:35.935029+00:00",
+      "exit": 0,
+      "end": "2026-12-14T08:49:37.509350+00:00"
+    },
+    {
+      "name": "2026",
+      "argv": [
+        "target/release/examples/household_observation",
+        "2026",
+        "<workspace>/deliverables/household-observation-raw-1/2026.csv"
+      ],
+      "start": "2026-12-14T08:49:37.509439+00:00",
+      "exit": 0,
+      "end": "2026-12-14T08:49:39.064277+00:00"
+    },
+    {
+      "name": "9001",
+      "argv": [
+        "target/release/examples/household_observation",
+        "9001",
+        "<workspace>/deliverables/household-observation-raw-1/9001.csv"
+      ],
+      "start": "2026-12-14T08:49:39.064369+00:00",
+      "exit": 0,
+      "end": "2026-12-14T08:49:40.641850+00:00"
+    }
+  ],
+  "end": "2026-12-14T08:49:40.641951+00:00"
+}

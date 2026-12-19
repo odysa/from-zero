@@ -1,0 +1,134 @@
+{
+  "slot": "033d4e07",
+  "start": "2026-12-13T23:14:01.273017+00:00",
+  "commit": "9d8a4e6ecd5185f7cf2d2d474bfe709d84137a3c",
+  "untimed": true,
+  "commands": [
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "-j",
+        "4",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "shop_budget_experiment"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "off-42",
+      "argv": [
+        "target/release/examples/shop_budget_experiment",
+        "off",
+        "42",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "on-42",
+      "argv": [
+        "target/release/examples/shop_budget_experiment",
+        "on",
+        "42",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "off-7",
+      "argv": [
+        "target/release/examples/shop_budget_experiment",
+        "off",
+        "7",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "on-7",
+      "argv": [
+        "target/release/examples/shop_budget_experiment",
+        "on",
+        "7",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "off-1234",
+      "argv": [
+        "target/release/examples/shop_budget_experiment",
+        "off",
+        "1234",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "on-1234",
+      "argv": [
+        "target/release/examples/shop_budget_experiment",
+        "on",
+        "1234",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "off-2026",
+      "argv": [
+        "target/release/examples/shop_budget_experiment",
+        "off",
+        "2026",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "on-2026",
+      "argv": [
+        "target/release/examples/shop_budget_experiment",
+        "on",
+        "2026",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "off-9001",
+      "argv": [
+        "target/release/examples/shop_budget_experiment",
+        "off",
+        "9001",
+        "--header"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "on-9001",
+      "argv": [
+        "target/release/examples/shop_budget_experiment",
+        "on",
+        "9001",
+        "--header"
+      ],
+      "exit": 0
+    }
+  ],
+  "end": "2026-12-13T23:14:29.370323+00:00"
+}

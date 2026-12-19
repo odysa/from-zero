@@ -1,0 +1,4 @@
+   Compiling from-zero-sim v0.1.0 (/workspace/from-zero)
+   Compiling from-zero-bridge v0.1.0 (/workspace/from-zero/bridge)
+    Finished `release` profile [optimized] target(s) in 4.83s
+     Running `target/release/examples/native_save 42 1000 100 3650 /workspace/from-zero/reports/integrated-validation-2/native_42_1000_100_3650.fzsave`

@@ -1,0 +1,42 @@
+{
+  "slot": "74a2daf6",
+  "start": "2026-12-15T02:38:25.727212+00:00",
+  "source": "740fe38e9840b8626915e864ceeedc4f4333a3d5",
+  "untimed": true,
+  "budget_seconds": 160,
+  "commands": [
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-15T02:38:25.743481+00:00",
+      "exit": 0,
+      "end": "2026-12-15T02:38:41.663302+00:00"
+    },
+    {
+      "name": "bridge-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--manifest-path",
+        "bridge/Cargo.toml",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-15T02:38:41.663493+00:00",
+      "exit": 0,
+      "end": "2026-12-15T02:38:50.123777+00:00"
+    }
+  ],
+  "end": "2026-12-15T02:38:50.123977+00:00"
+}

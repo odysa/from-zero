@@ -1,0 +1,127 @@
+{
+  "slot": "43907df8",
+  "start": "2026-12-14T02:03:51.334336+00:00",
+  "source": "80cba196b94923ad1203dcb5342b03d9829e71ae",
+  "untimed": true,
+  "budget_seconds": 280,
+  "commands": [
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-14T02:03:51.351881+00:00",
+      "exit": 0,
+      "end": "2026-12-14T02:04:05.024919+00:00"
+    },
+    {
+      "name": "bridge-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--manifest-path",
+        "bridge/Cargo.toml",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-14T02:04:05.025104+00:00",
+      "exit": 0,
+      "end": "2026-12-14T02:04:12.077264+00:00"
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "mill_observation"
+      ],
+      "start": "2026-12-14T02:04:12.077453+00:00",
+      "exit": 0,
+      "end": "2026-12-14T02:04:12.126549+00:00"
+    },
+    {
+      "name": "42",
+      "argv": [
+        "target/release/examples/mill_observation",
+        "42",
+        "reports/mill-observation/run-1/42.csv",
+        "1000",
+        "100",
+        "36500"
+      ],
+      "start": "2026-12-14T02:04:12.126780+00:00",
+      "exit": 0,
+      "end": "2026-12-14T02:04:14.570118+00:00"
+    },
+    {
+      "name": "7",
+      "argv": [
+        "target/release/examples/mill_observation",
+        "7",
+        "reports/mill-observation/run-1/7.csv",
+        "1000",
+        "100",
+        "36500"
+      ],
+      "start": "2026-12-14T02:04:14.570266+00:00",
+      "exit": 0,
+      "end": "2026-12-14T02:04:16.865517+00:00"
+    },
+    {
+      "name": "1234",
+      "argv": [
+        "target/release/examples/mill_observation",
+        "1234",
+        "reports/mill-observation/run-1/1234.csv",
+        "1000",
+        "100",
+        "36500"
+      ],
+      "start": "2026-12-14T02:04:16.865659+00:00",
+      "exit": 0,
+      "end": "2026-12-14T02:04:19.206514+00:00"
+    },
+    {
+      "name": "2026",
+      "argv": [
+        "target/release/examples/mill_observation",
+        "2026",
+        "reports/mill-observation/run-1/2026.csv",
+        "1000",
+        "100",
+        "36500"
+      ],
+      "start": "2026-12-14T02:04:19.206661+00:00",
+      "exit": 0,
+      "end": "2026-12-14T02:04:21.537545+00:00"
+    },
+    {
+      "name": "9001",
+      "argv": [
+        "target/release/examples/mill_observation",
+        "9001",
+        "reports/mill-observation/run-1/9001.csv",
+        "1000",
+        "100",
+        "36500"
+      ],
+      "start": "2026-12-14T02:04:21.537664+00:00",
+      "exit": 0,
+      "end": "2026-12-14T02:04:23.823156+00:00"
+    }
+  ],
+  "end": "2026-12-14T02:04:23.823268+00:00"
+}

@@ -1,0 +1,4 @@
+   Compiling from-zero-sim v0.1.0 (<checkout>)
+    Finished `release` profile [optimized] target(s) in 16.72s
+     Running unittests src/lib.rs (target/release/deps/from_zero_sim-d98ad6e2e31d49f9)
+error: test failed, to rerun pass `--lib`

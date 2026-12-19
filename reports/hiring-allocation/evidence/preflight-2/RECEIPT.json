@@ -1,0 +1,93 @@
+{
+  "slot": "a30abc56",
+  "stage": "preflight",
+  "start": "2026-12-16T15:34:17.980994+00:00",
+  "source": "7acabb05d2634d499040d04a998b3abbce095e23",
+  "budget_seconds": 240,
+  "untimed": true,
+  "commands": [
+    {
+      "name": "rustc",
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "start": "2026-12-16T15:34:17.999310+00:00",
+      "exit": 0,
+      "end": "2026-12-16T15:34:18.044790+00:00"
+    },
+    {
+      "name": "cargo",
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "start": "2026-12-16T15:34:18.045009+00:00",
+      "exit": 0,
+      "end": "2026-12-16T15:34:18.069627+00:00"
+    },
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-16T15:34:18.069778+00:00",
+      "exit": 0,
+      "end": "2026-12-16T15:34:40.826890+00:00"
+    },
+    {
+      "name": "bridge-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--manifest-path",
+        "bridge/Cargo.toml",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-16T15:34:40.827226+00:00",
+      "exit": 0,
+      "end": "2026-12-16T15:34:50.434407+00:00"
+    },
+    {
+      "name": "lifecycle",
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "lifecycle",
+        "--",
+        "<workspace>/deliverables/hiring-preflight-raw-2/legacy"
+      ],
+      "start": "2026-12-16T15:34:50.434560+00:00",
+      "exit": 0,
+      "end": "2026-12-16T15:34:53.357363+00:00"
+    },
+    {
+      "name": "legacy-check",
+      "argv": [
+        "python3",
+        "-c",
+        "from pathlib import Path; import sys; a=Path(sys.argv[1]); b=Path(sys.argv[2]); assert a.read_bytes()==b.read_bytes(); print(\"legacy1800 byte-identical\")",
+        "<workspace>/deliverables/hiring-preflight-raw-2/legacy/personal-days.csv",
+        "reports/pool-rounding/evidence/run-1/legacy/personal-days.csv"
+      ],
+      "start": "2026-12-16T15:34:53.357568+00:00",
+      "exit": 0,
+      "end": "2026-12-16T15:34:53.382190+00:00"
+    }
+  ],
+  "end": "2026-12-16T15:34:53.382369+00:00"
+}

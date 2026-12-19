@@ -1,0 +1,4 @@
+   Compiling from-zero-sim v0.1.0 (/workspace/from-zero)
+   Compiling from-zero-bridge v0.1.0 (/workspace/from-zero/bridge)
+    Finished `release` profile [optimized] target(s) in 0.97s
+8d4a2d840f57afcba663d417e0cbd43d58cb8ca9fdd2ecea7c8556f18fddd9a0  /workspace/from-zero/web/from_zero_bridge.wasm

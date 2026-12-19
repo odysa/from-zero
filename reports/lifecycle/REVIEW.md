@@ -1,0 +1,15 @@
+# Author static review before execution
+
+Contract3110a1e. This review is by the implementation author; no independent review.
+
+- New LifeScenario stores one World, stable person/source/controller, age/status, dedicated RNG and phase-aware receipt. It reuses only the day0 extraction constructor. IND3 stores World directly because IND1 invariants do not allow lifecycle changes.
+- Optional lifecycle tick skips the singleton in NPC demographics. NPC monthly update clears current employment on this path only. Ordinary tick/diagnostics and IND2 pass None; archived behavior remains on its original path.
+- Economic diagnostics capture paid labor/cash before monthly changes. Personal mortality and retirement run after the tick's NPC changes; the singleton was never passed to aggregate demographics. A final complete validation follows personal changes. No invalid singleton is repaired after aggregate mutation.
+- Age increments exactly once; mortality draws only each30thday, using opening status. Death precedes retirement and transfers all post-economic cash to the stable source once. Dead scenarios cannot advance. Retirement has no adult pool weight or wages, while food/housing remain.
+- Command works on clone; failures leave caller state and both RNGs unchanged. Day bound is checked before tick. Existing snapshot input bounds have numeric headroom: headcounts<=1e9 per band and<=100000groups, fertility<=1%; per-step totals remain below i64. Birth/death counters<=1e15 have room for one monthly update. Extra personal age<=MAX_DAY+6480 and death+1 cannot overflow. Cash transfers are bounded by conserved nonnegative total<=i64; estate transfers cannot exceed it. Output supported-range crossings are rejected by snapshot validation before commit, as in the existing bridge. Inventory current bounds and production headroom remain the existing World proof, not expanded here.
+- Receipt validation checks age/status/identity, historical paid-employer eligibility and wage, current employer convention, food/housing constraints, cash before/after estate, beneficiary debit/credit, terminal death and world counters. Canonical loader rejects old formats and invalid tags/checksums/lengths; not tamper-proof authentication.
+-10newtest groups cover first29dayIND2 parity at3source positions, known survival on30/60, synthetic near-retirement/death states with paid wages, retired/zero-cash estates, atomic commands/bounds, multi-month replay, malformed life states and inventory rejection. Forced late-life states are fixtures, not simulated full lifetimes. Five360dayexamples are mechanical evidence, not welfare or calibrated demographic claims.
+- Driver runs serial core/snapshot/bridge/example commands, jobs4,240s total deadline and process-group cleanup. First failure stops without retry. Fresh named lockrun slot and nice10 required; no execution yet.
+
+## Execution follow-up
+Source208d275 passed86tests and1800example restore/advance comparisons on its first run. See REPORT.md for mechanical guarantees and poor observed employment/food access. No source changes followed measurement; review remains author-only.

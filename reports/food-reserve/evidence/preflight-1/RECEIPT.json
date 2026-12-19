@@ -1,0 +1,46 @@
+{
+  "slot": "c0b2903f",
+  "stage": "reserve-preflight",
+  "start": "2026-12-17T12:08:13.492121+00:00",
+  "source": "b3ec402dc727d333fe7dd0164cee8f1791fab42c",
+  "budget_seconds": 240,
+  "untimed": true,
+  "commands": [
+    {
+      "name": "rustc",
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "start": "2026-12-17T12:08:13.509860+00:00",
+      "exit": 0,
+      "end": "2026-12-17T12:08:13.701931+00:00"
+    },
+    {
+      "name": "cargo",
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "start": "2026-12-17T12:08:13.702084+00:00",
+      "exit": 0,
+      "end": "2026-12-17T12:08:13.787767+00:00"
+    },
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-17T12:08:13.787917+00:00",
+      "exit": 101,
+      "end": "2026-12-17T12:08:39.489227+00:00"
+    }
+  ],
+  "end": "2026-12-17T12:08:39.489561+00:00"
+}

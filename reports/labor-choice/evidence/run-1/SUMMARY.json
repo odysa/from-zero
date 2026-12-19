@@ -1,0 +1,67 @@
+{
+  "1234": {
+    "days": 29,
+    "outcomes": {
+      "Rested": 6,
+      "Employed": 1,
+      "NotMatched": 22
+    },
+    "wages": 300,
+    "pool": 4826,
+    "food_days": 29,
+    "housing_days": 28,
+    "closing_cash": 1142
+  },
+  "2026": {
+    "days": 29,
+    "outcomes": {
+      "Rested": 6,
+      "Employed": 1,
+      "NotMatched": 22
+    },
+    "wages": 300,
+    "pool": 4826,
+    "food_days": 29,
+    "housing_days": 28,
+    "closing_cash": 1142
+  },
+  "42": {
+    "days": 29,
+    "outcomes": {
+      "Rested": 6,
+      "Employed": 1,
+      "NotMatched": 22
+    },
+    "wages": 300,
+    "pool": 4826,
+    "food_days": 29,
+    "housing_days": 28,
+    "closing_cash": 1142
+  },
+  "7": {
+    "days": 29,
+    "outcomes": {
+      "Rested": 6,
+      "Employed": 1,
+      "NotMatched": 22
+    },
+    "wages": 300,
+    "pool": 4826,
+    "food_days": 29,
+    "housing_days": 28,
+    "closing_cash": 1142
+  },
+  "9001": {
+    "days": 29,
+    "outcomes": {
+      "Rested": 6,
+      "Employed": 1,
+      "NotMatched": 22
+    },
+    "wages": 300,
+    "pool": 4826,
+    "food_days": 29,
+    "housing_days": 28,
+    "closing_cash": 1142
+  }
+}

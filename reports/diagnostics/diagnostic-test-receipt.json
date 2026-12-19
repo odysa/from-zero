@@ -1,0 +1,22 @@
+[
+  {
+    "command": [
+      "cargo",
+      "test",
+      "-j4"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--lib",
+      "--target",
+      "wasm32-unknown-unknown",
+      "-j4"
+    ],
+    "exit": 0
+  }
+]

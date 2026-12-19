@@ -1,0 +1,115 @@
+{
+  "slot": "8872a2db",
+  "start": "2026-12-16T16:05:03.151320+00:00",
+  "source": "1785a08b143ece608b33f4008ef4aaeabbc47cd2",
+  "budget_seconds": 1200,
+  "max_simulation_processes": 4,
+  "commands": [
+    {
+      "name": "plan",
+      "argv": [
+        "python3",
+        "reports/hiring-allocation/continuation.py",
+        "plan",
+        "<workspace>/deliverables/hiring-matrix-raw-2/matrix",
+        "<workspace>/deliverables/hiring-continuation-raw-1/PLAN.json"
+      ],
+      "start": "2026-12-16T16:05:03.167904+00:00",
+      "exit": 0,
+      "end": "2026-12-16T16:05:03.657618+00:00"
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "hiring_continue"
+      ],
+      "start": "2026-12-16T16:05:03.658042+00:00",
+      "exit": 0,
+      "end": "2026-12-16T16:05:08.333885+00:00"
+    },
+    {
+      "name": "worker-0",
+      "argv": [
+        "target/release/examples/hiring_continue",
+        "<workspace>/deliverables/hiring-continuation-raw-1/continuation/worker-0",
+        "144",
+        "0",
+        "4"
+      ],
+      "start": "2026-12-16T16:05:08.334227+00:00",
+      "exit": 0,
+      "end": "2026-12-16T16:12:31.354667+00:00"
+    },
+    {
+      "name": "worker-1",
+      "argv": [
+        "target/release/examples/hiring_continue",
+        "<workspace>/deliverables/hiring-continuation-raw-1/continuation/worker-1",
+        "144",
+        "1",
+        "4"
+      ],
+      "start": "2026-12-16T16:05:08.336210+00:00",
+      "exit": 0,
+      "end": "2026-12-16T16:13:47.805480+00:00"
+    },
+    {
+      "name": "worker-2",
+      "argv": [
+        "target/release/examples/hiring_continue",
+        "<workspace>/deliverables/hiring-continuation-raw-1/continuation/worker-2",
+        "144",
+        "2",
+        "4"
+      ],
+      "start": "2026-12-16T16:05:08.337762+00:00",
+      "exit": 0,
+      "end": "2026-12-16T16:12:31.354812+00:00"
+    },
+    {
+      "name": "worker-3",
+      "argv": [
+        "target/release/examples/hiring_continue",
+        "<workspace>/deliverables/hiring-continuation-raw-1/continuation/worker-3",
+        "144",
+        "3",
+        "4"
+      ],
+      "start": "2026-12-16T16:05:08.339333+00:00",
+      "exit": 0,
+      "end": "2026-12-16T16:13:56.724350+00:00"
+    },
+    {
+      "name": "combine",
+      "argv": [
+        "python3",
+        "reports/hiring-allocation/continuation.py",
+        "combine",
+        "<workspace>/deliverables/hiring-matrix-raw-2/matrix",
+        "<workspace>/deliverables/hiring-continuation-raw-1/continuation",
+        "<workspace>/deliverables/hiring-continuation-raw-1/matrix"
+      ],
+      "start": "2026-12-16T16:13:56.935375+00:00",
+      "exit": 0,
+      "end": "2026-12-16T16:13:59.500408+00:00"
+    },
+    {
+      "name": "analyze",
+      "argv": [
+        "python3",
+        "reports/hiring-allocation/analyze.py",
+        "<workspace>/deliverables/hiring-continuation-raw-1"
+      ],
+      "start": "2026-12-16T16:13:59.500588+00:00",
+      "exit": 0,
+      "end": "2026-12-16T16:14:15.891815+00:00"
+    }
+  ],
+  "end": "2026-12-16T16:14:15.892054+00:00"
+}

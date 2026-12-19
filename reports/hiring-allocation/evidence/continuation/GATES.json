@@ -1,0 +1,251 @@
+{
+  "gate1": [
+    {
+      "seed": 42,
+      "source": 0,
+      "median_jobs": 251,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 42,
+      "source": 250,
+      "median_jobs": 251,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 42,
+      "source": 500,
+      "median_jobs": 251,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 42,
+      "source": 999,
+      "median_jobs": 251,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 7,
+      "source": 0,
+      "median_jobs": 257,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 7,
+      "source": 250,
+      "median_jobs": 257,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 7,
+      "source": 500,
+      "median_jobs": 257,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 7,
+      "source": 999,
+      "median_jobs": 257,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 1234,
+      "source": 0,
+      "median_jobs": 265,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 1234,
+      "source": 250,
+      "median_jobs": 265,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 1234,
+      "source": 500,
+      "median_jobs": 264,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 1234,
+      "source": 999,
+      "median_jobs": 265,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 2026,
+      "source": 0,
+      "median_jobs": 263,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 2026,
+      "source": 250,
+      "median_jobs": 263,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 2026,
+      "source": 500,
+      "median_jobs": 263,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 2026,
+      "source": 999,
+      "median_jobs": 263,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 9001,
+      "source": 0,
+      "median_jobs": 251,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 9001,
+      "source": 250,
+      "median_jobs": 251,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 9001,
+      "source": 500,
+      "median_jobs": 251,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 9001,
+      "source": 999,
+      "median_jobs": 260,
+      "evaluable": true,
+      "passed": true
+    }
+  ],
+  "gate2": [
+    {
+      "seed": 42,
+      "old_range": 360,
+      "new_range": 0,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 7,
+      "old_range": 360,
+      "new_range": 0,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 1234,
+      "old_range": 360,
+      "new_range": 1,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 2026,
+      "old_range": 360,
+      "new_range": 0,
+      "evaluable": true,
+      "passed": true
+    },
+    {
+      "seed": 9001,
+      "old_range": 360,
+      "new_range": 9,
+      "evaluable": true,
+      "passed": true
+    }
+  ],
+  "gate3_failures": [],
+  "gate4_failures": [
+    {
+      "key": [
+        2026,
+        500,
+        1,
+        0,
+        1001
+      ],
+      "evaluable": true,
+      "food_delta": -17
+    },
+    {
+      "key": [
+        2026,
+        500,
+        1,
+        1,
+        1001
+      ],
+      "evaluable": true,
+      "food_delta": -9
+    },
+    {
+      "key": [
+        2026,
+        500,
+        1,
+        3,
+        1001
+      ],
+      "evaluable": true,
+      "food_delta": -6
+    },
+    {
+      "key": [
+        2026,
+        500,
+        1,
+        4,
+        1001
+      ],
+      "evaluable": true,
+      "food_delta": -8
+    },
+    {
+      "key": [
+        2026,
+        500,
+        2,
+        1,
+        1001
+      ],
+      "evaluable": true,
+      "food_delta": -11
+    },
+    {
+      "key": [
+        2026,
+        500,
+        2,
+        4,
+        1001
+      ],
+      "evaluable": true,
+      "food_delta": -8
+    }
+  ],
+  "censored": []
+}

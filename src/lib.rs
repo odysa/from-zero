@@ -1,4 +1,15 @@
 //! Deterministic, closed-cash economic sandbox. No UI or external dependencies.
+pub mod diagnostics;
+pub mod ownership;
+pub mod individual;
+pub mod planning_observation;
+pub mod snapshot;
+mod budget;
+#[cfg(test)]
+mod budget_tests;
+#[cfg(test)]
+mod mill_observation_tests;
+
 pub type Money = i64; // cents
 pub type Quantity = i64;
 pub type Account = usize;
@@ -167,6 +178,9 @@ pub struct World {
     initial_population: i64,
     total_births: i64,
     total_deaths: i64,
+    /// Shop operating budget (task #9, default on): cap shop hiring by wage plus
+    /// inventory-aware input budget. Saved in the snapshot header (rules code 3).
+    shop_budget: bool,
 }
 impl World {
     /// One city, three linked sectors, configurable number of aggregated POPs.
@@ -202,6 +216,7 @@ impl World {
             last: Daily::default(), ledger: Ledger { cash, initial }, inventory,
             landlord, rng: Rng(seed), fertility_ppm: 1_800,
             initial_population: groups as i64 * 100, total_births: 0, total_deaths: 0,
+            shop_budget: true,
         }
     }
     pub fn population(&self) -> i64 { self.pops.iter().map(Pop::population).sum() }
@@ -213,6 +228,10 @@ impl World {
     /// Monthly births per million adults (stylized, not calibrated TFR).
     pub fn set_fertility(&mut self, ppm: i64) { assert!((0..=10_000).contains(&ppm)); self.fertility_ppm = ppm; }
     pub fn add_housing(&mut self, units: i64) { assert!(units >= 0); self.housing_units += units; }
+    /// Joint wage + input budget for shop hiring (new-world default on).
+    /// Set false explicitly for historical policy comparisons.
+    pub fn set_shop_budget(&mut self, on: bool) { self.shop_budget = on; }
+    pub fn shop_budget(&self) -> bool { self.shop_budget }
 
     fn firms_in(&self, sector: Sector) -> Vec<usize> {
         self.firms.iter().enumerate().filter_map(|(i, f)| (f.sector == sector).then_some(i)).collect()
@@ -220,7 +239,13 @@ impl World {
     fn rotated<T>(xs: &mut [T], day: u64) {
         if !xs.is_empty() { let offset = (day % xs.len() as u64) as usize; xs.rotate_left(offset); }
     }
-    fn labor(&mut self, d: &mut Daily) {
+    fn labor(&mut self, d: &mut Daily, observation: &mut Option<&mut diagnostics::TickDiagnostics>,
+             choice: Option<(Account, individual::labor_choice::LaborChoice)>) {
+        self.labor_with_hiring(d, observation, choice, None)
+    }
+    fn labor_with_hiring(&mut self, d: &mut Daily, observation: &mut Option<&mut diagnostics::TickDiagnostics>,
+             choice: Option<(Account, individual::labor_choice::LaborChoice)>,
+             mut hiring: Option<&mut individual::hiring::Run>) {
         for p in &mut self.pops { p.employed = 0; }
         let mut indices: Vec<_> = (0..self.pops.len()).collect();
         Self::rotated(&mut indices, self.day);
@@ -240,36 +265,132 @@ impl World {
         let mut sites = [0_i64; 3];
         let slot = |s: Sector| match s { Sector::Farm => 0, Sector::Mill => 1, Sector::Shop => 2 };
         for f in &self.firms { sites[slot(f.sector)] += 1; }
+        let hiring_indices = if hiring.is_some() {
+            let mut v:Vec<_>=(0..self.pops.len()).collect();
+            v.sort_unstable_by_key(|&i|self.pops[i].account);v
+        } else {Vec::new()};
+        let hiring_person = choice.and_then(|(a,_)|hiring_indices.iter().position(|&i|self.pops[i].account==a));
+        let mut hiring_pool = hiring.as_ref().map(|_|individual::hiring::DayPool::new(
+            hiring_indices.iter().map(|&i|self.pops[i].adults).collect()));
         let mut cursor = 0;
         for fi in jobs {
             let f = &mut self.firms[fi];
             let k = slot(f.sector);
             let planned = ceil(need[k], sites[k].max(1)).min(f.capacity);
             sites[k] -= 1;
-            let mut remaining = planned.min(self.ledger.cash[f.account] / f.wage);
+            let cash = self.ledger.cash[f.account];
+            let wage_affordable = planned.min(cash / f.wage);
+            // Joint budget at the quote today's wholesale market will clear at.
+            // Computed for shops in both arms (observation only when off).
+            let budget_affordable = if f.sector == Sector::Shop {
+                budget::shop_budget_workers(
+                    wage_affordable, cash, f.wage, self.inventory[f.account][FOOD], self.prices.wholesale_food,
+                )
+            } else { wage_affordable };
+            let mut remaining = if self.shop_budget { budget_affordable } else { wage_affordable };
+            if let Some(o) = observation.as_mut() {
+                o.firms[fi].planned_workers = planned;
+                o.firms[fi].wage_affordable_workers = wage_affordable;
+                o.firms[fi].budget_affordable_workers = budget_affordable;
+                o.firms[fi].affordable_workers = remaining;
+            }
             f.workers = 0;
+            if let Some(run) = hiring.as_deref_mut() {
+                let pool=hiring_pool.as_mut().expect("hiring pool");
+                let excluded=choice.filter(|(_,c)|!c.accepts(f.sector)).and(hiring_person);
+                let player_eligible=hiring_person.is_some_and(|i|Some(i)!=excluded && pool.weight(i)>0);
+                let already_employed=hiring_person.is_some_and(|i|self.pops[hiring_indices[i]].employed>0);
+                let allocation=pool.sample(remaining,excluded,&mut run.rng,run.full);
+                let mut personal_hires=0;
+                for &(i,n) in &allocation.hires {
+                    let pi=hiring_indices[i];let p=&mut self.pops[pi];let pay=n*f.wage;
+                    self.ledger.transfer(f.account,p.account,pay);
+                    if let Some(o)=observation.as_mut() {
+                        if p.population()==1 && n==1 {o.pops[pi].employer_account=Some(f.account);}
+                    }
+                    p.employed+=n;f.workers+=n;remaining-=n;d.wages+=pay;
+                    if Some(i)==hiring_person {personal_hires=n;}
+                }
+                if run.observe {
+                    run.firms.push(individual::hiring::FirmAccess {
+                        firm:f.account, sector:f.sector, order:run.firms.len(), planned,
+                        wage_affordable, budget:allocation.budget, eligible_adults:allocation.available,
+                        seats:allocation.seats, player_eligible, already_employed,
+                        hired:personal_hires>0, wage:personal_hires*f.wage,
+                        total_hires:f.workers, residual:remaining, draws:allocation.draws,
+                        rejections:allocation.rejections,
+                        allocations:allocation.opening_weights.as_ref().map_or_else(Vec::new,|weights|
+                            hiring_indices.iter().enumerate().map(|(i,&pi)| {
+                                let hires=allocation.hires.binary_search_by_key(&i,|x|x.0).map_or(0,|j|allocation.hires[j].1);
+                                individual::hiring::AllocationRow {account:self.pops[pi].account,available:weights[i],hires}
+                            }).collect()),
+                    });
+                }
+                need[k]=(need[k]-f.workers).max(0);
+                continue;
+            }
+            let mut access = observation.as_ref().and_then(|o| o.personal_access.as_ref()).map(|a| {
+                individual::life::access::Hiring {
+                    firm: f.account, sector: f.sector, order: a.firms.len(),
+                    planned, wage_affordable, budget: remaining,
+                    accepts_sector: a.effective_choice.accepts(f.sector),
+                    already_employed: self.pops[a.index].employed > 0,
+                    earlier_hires: 0, at_rank: remaining, visited: false, hired: false,
+                    wage: 0, total_hires: 0, residual: 0,
+                }
+            });
+            let access_rank = observation.as_ref().and_then(|o| o.personal_access.as_ref()).map(|a| a.rank);
+            // Restricted applicants remain available to later eligible firms.
+            // Legacy callers retain the original shared cursor exactly.
+            if choice.is_some() { cursor = 0; }
             while remaining > 0 && cursor < indices.len() {
                 let p = &mut self.pops[indices[cursor]];
+                if access_rank == Some(cursor) { access.as_mut().unwrap().visited = true; }
+                if let Some((account, intention)) = choice {
+                    if p.account == account && !intention.accepts(f.sector) {
+                        cursor += 1;
+                        continue;
+                    }
+                }
                 let available = p.adults - p.employed;
                 if available == 0 { cursor += 1; continue; }
                 let n = available.min(remaining);
                 let pay = n * f.wage;
+                if let (Some(a), Some(rank)) = (&mut access, access_rank) {
+                    if cursor < rank { a.earlier_hires += n; }
+                    if cursor == rank { a.hired = n > 0; a.wage = pay; }
+                }
                 self.ledger.transfer(f.account, p.account, pay);
+                if let Some(o) = observation.as_mut() {
+                    // A singleton participant can have exactly one employer today.
+                    if p.population() == 1 && n == 1 {
+                        o.pops[indices[cursor]].employer_account = Some(f.account);
+                    }
+                }
                 p.employed += n;
                 f.workers += n;
                 remaining -= n;
                 d.wages += pay;
             }
             need[k] = (need[k] - f.workers).max(0);
+            if let Some(mut a) = access {
+                a.at_rank = a.budget - a.earlier_hires;
+                a.total_hires = f.workers; a.residual = remaining;
+                observation.as_mut().unwrap().personal_access.as_mut().unwrap().firms.push(a);
+            }
         }
     }
     fn housing(&mut self, d: &mut Daily) {
+        self.housing_policy(d, individual::food_reserve::Policy::Legacy);
+    }
+    fn housing_policy(&mut self, d: &mut Daily, policy: individual::food_reserve::Policy) {
         let mut available = self.housing_units;
         let mut order: Vec<_> = (0..self.pops.len()).collect();
         Self::rotated(&mut order, self.day);
         for i in order {
             let p = &self.pops[i];
-            let demand = p.households().min(self.ledger.cash[p.account] / self.prices.daily_rent);
+            let budget = individual::food_reserve::budget(self.ledger.cash[p.account], p.population(), self.prices.retail_food, policy).1;
+            let demand = p.households().min(budget / self.prices.daily_rent);
             d.housing_demand += demand;
             let n = demand.min(available);
             let pay = n * self.prices.daily_rent;
@@ -281,11 +402,15 @@ impl World {
         self.prices.daily_rent = adjust_price(self.prices.daily_rent, d.housing_demand, self.housing_units);
     }
     fn dividends(&mut self, d: &mut Daily) {
+        self.dividends_policy(d, individual::pool_rounding::Policy::Legacy, false);
+    }
+    fn dividends_policy(&mut self, d: &mut Daily, policy: individual::pool_rounding::Policy, audit: bool)
+        -> Option<individual::pool_rounding::PoolAudit> {
         // Aggregate domestic ownership: distribute excess cash, not fictional income.
         // Cash buffer is a heuristic; this is not yet profit-based corporate accounting.
         let owners: Vec<_> = self.pops.iter().filter(|p| p.adults > 0).map(|p| (p.account, p.adults)).collect();
         let total_weight: i64 = owners.iter().map(|(_, n)| *n).sum();
-        if total_weight == 0 { return; }
+        if total_weight == 0 { return audit.then(individual::pool_rounding::PoolAudit::default); }
         // Use the landlord account as a domestic distribution pool in this prototype.
         // Equal per-adult ownership is a placeholder for a real equity ledger.
         for f in &self.firms {
@@ -293,18 +418,28 @@ impl World {
             self.ledger.transfer(f.account, self.landlord, excess);
         }
         let pool = self.ledger.cash[self.landlord];
-        let mut left = pool;
-        for (i, &(account, weight)) in owners.iter().enumerate() {
-            let share = if i + 1 == owners.len() { left } else {
-                (pool as i128 * weight as i128 / total_weight as i128) as i64
-            };
-            self.ledger.transfer(self.landlord, account, share);
-            left -= share;
-        }
+        let result = if policy == individual::pool_rounding::Policy::LargestRemainder || audit {
+            let result = individual::pool_rounding::allocation(&owners, pool, self.day, policy)
+                .expect("validated distribution bounds");
+            for row in &result.rows { self.ledger.transfer(self.landlord, row.account, row.paid); }
+            Some(result)
+        } else {
+            let mut left = pool;
+            for (i, &(account, weight)) in owners.iter().enumerate() {
+                let share = if i + 1 == owners.len() { left } else {
+                    (pool as i128 * weight as i128 / total_weight as i128) as i64
+                };
+                self.ledger.transfer(self.landlord, account, share);
+                left -= share;
+            }
+            None
+        };
         d.dividends = pool;
+        if audit { result } else { None }
     }
-    fn demographics(&mut self, d: &mut Daily) {
+    fn demographics(&mut self, d: &mut Daily, individual: Option<Account>) {
         for p in &mut self.pops {
+            if Some(p.account) == individual { continue; }
             let births = self.rng.rate(p.adults, self.fertility_ppm);
             let child_deaths = self.rng.rate(p.children, 80).min(p.children);
             let adult_deaths = self.rng.rate(p.adults, 200).min(p.adults);
@@ -322,6 +457,11 @@ impl World {
         self.total_deaths += d.deaths;
         // Employment is a daily flow; after a demographic boundary,
         // trim the reported firm employment to match the surviving workforce.
+        if individual.is_some() {
+            for p in &mut self.pops { p.employed = 0; }
+            for f in &mut self.firms { f.workers = 0; }
+            return;
+        }
         let employed = self.workers();
         let mut left = employed;
         for f in &mut self.firms {
@@ -331,10 +471,52 @@ impl World {
     }
 
     pub fn tick(&mut self) -> Daily {
+        self.tick_inner(None, None, None, individual::pool_rounding::Policy::Legacy, None)
+    }
+
+    /// Observe settlement boundaries without changing decisions or RNG draws.
+    /// Rows describe POP groups, not individual households; money is cents.
+    pub fn tick_with_diagnostics(&mut self) -> (Daily, diagnostics::TickDiagnostics) {
+        let mut observation = diagnostics::TickDiagnostics::opening(self);
+        let daily = self.tick_inner(Some(&mut observation), None, None, individual::pool_rounding::Policy::Legacy, None);
+        (daily, observation)
+    }
+
+    fn tick_with_labor_choice(&mut self, account: Account, choice: individual::labor_choice::LaborChoice)
+        -> diagnostics::TickDiagnostics {
+        let mut observation = diagnostics::TickDiagnostics::opening(self);
+        self.tick_inner(Some(&mut observation), Some((account, choice)), None, individual::pool_rounding::Policy::Legacy, None);
+        observation
+    }
+
+    fn tick_with_lifecycle(&mut self, account: Account, choice: individual::labor_choice::LaborChoice, access: bool, policy: individual::pool_rounding::Policy, hiring: Option<&mut individual::hiring::Run>)
+        -> diagnostics::TickDiagnostics {
+        let mut observation = diagnostics::TickDiagnostics::opening(self);
+        if access {
+            let index = self.pops.iter().position(|p| p.account == account).expect("personal account");
+            let rank = (index + self.pops.len() - (self.day % self.pops.len() as u64) as usize) % self.pops.len();
+            observation.personal_access = Some(individual::life::access::AccessDay {
+                day: self.day + 1, account, index, rank, effective_choice: choice,
+                firms: Vec::with_capacity(self.firms.len()), retail: Default::default(), housing: Default::default(), pool: None, aggregate_wages: 0,
+            });
+        }
+        self.tick_inner(Some(&mut observation), Some((account, choice)), Some(account), policy, hiring);
+        observation
+    }
+
+    fn tick_inner(&mut self, mut observation: Option<&mut diagnostics::TickDiagnostics>,
+                  choice: Option<(Account, individual::labor_choice::LaborChoice)>, individual: Option<Account>, policy: individual::pool_rounding::Policy, hiring: Option<&mut individual::hiring::Run>) -> Daily {
+        let housing_policy = hiring.as_ref().map_or(individual::food_reserve::Policy::Legacy, |r|r.housing);
+        let housing_fork = hiring.as_ref().is_some_and(|r|r.housing_fork);
         let old_grain = self.stock(GRAIN);
         let old_food = self.stock(FOOD);
         let mut d = Daily::default();
-        self.labor(&mut d);
+        if hiring.is_some() { self.labor_with_hiring(&mut d, &mut observation, choice, hiring); }
+        else { self.labor(&mut d, &mut observation, choice); }
+        if let Some(o) = observation.as_mut() {
+            o.after_labor(self);
+            if let Some(a) = o.personal_access.as_mut() { a.aggregate_wages = d.wages; }
+        }
         let mut farms = self.firms_in(Sector::Farm);
         let mut mills = self.firms_in(Sector::Mill);
         let mut shops = self.firms_in(Sector::Shop);
@@ -354,7 +536,9 @@ impl World {
             Order { account: f.account, quantity: (f.workers * MILL_OUTPUT - self.inventory[f.account][GRAIN]).max(0) }
         }).collect();
         let sellers: Vec<_> = farms.iter().map(|&i| self.firms[i].account).collect();
+        if let Some(o) = observation.as_mut() { o.before_grain(self); }
         d.grain = clear_market(&mut self.ledger, &mut self.inventory, GRAIN, &buyers, &sellers, self.prices.grain);
+        if let Some(o) = observation.as_mut() { o.after_grain(self); }
         let next_grain =
             commodity_price(self.prices.grain, d.grain, wage_cost_per_unit(FARM_OUTPUT));
 
@@ -373,7 +557,9 @@ impl World {
             Order { account: f.account, quantity: (f.workers * SHOP_OUTPUT - self.inventory[f.account][FOOD]).max(0) }
         }).collect();
         let sellers: Vec<_> = mills.iter().map(|&i| self.firms[i].account).collect();
+        if let Some(o) = observation.as_mut() { o.before_wholesale(self); }
         d.wholesale_food = clear_market(&mut self.ledger, &mut self.inventory, FOOD, &buyers, &sellers, self.prices.wholesale_food);
+        if let Some(o) = observation.as_mut() { o.before_retail(self); }
         let next_wholesale = commodity_price(
             self.prices.wholesale_food,
             d.wholesale_food,
@@ -397,6 +583,7 @@ impl World {
         let sellers: Vec<_> = shops.iter().map(|&i| self.firms[i].account).collect();
         d.retail_food = clear_market(&mut self.ledger, &mut self.inventory, FOOD, &buyers, &sellers, self.prices.retail_food);
         for (a, q) in withheld { self.inventory[a][FOOD] += q; }
+        if let Some(o) = observation.as_mut() { o.after_retail(self); }
         self.prices.retail_food = commodity_price(
             self.prices.retail_food,
             d.retail_food,
@@ -410,10 +597,31 @@ impl World {
         }
         // Households buy food first. Recycle rent and excess firm cash after
         // markets close so those proceeds can fund the next day's purchases.
-        self.housing(&mut d);
-        self.dividends(&mut d);
+        if let Some(o) = observation.as_mut() { o.before_housing(self, housing_policy); }
+        if housing_fork {
+            let fork = individual::food_reserve::fork(self);
+            observation.as_mut().unwrap().personal_access.as_mut().unwrap().housing.fork = Some(fork);
+        }
+        if housing_policy == individual::food_reserve::Policy::Legacy {self.housing(&mut d);}
+        else {self.housing_policy(&mut d, housing_policy); }
+        if let Some(o) = observation.as_mut() {
+            o.after_housing(self);
+            if let Some(a) = &o.personal_access {
+                assert_eq!(a.housing.aggregate_submitted, d.housing_demand);
+                assert_eq!(a.housing.occupied, d.housing_occupied);
+                assert_eq!(a.housing.receipts, d.rent_paid);
+            }
+        }
+        let audit = observation.as_ref().is_some_and(|o| o.personal_access.is_some());
+        if policy == individual::pool_rounding::Policy::Legacy && !audit {
+            self.dividends(&mut d);
+        } else {
+            let pool = self.dividends_policy(&mut d, policy, audit);
+            if let Some(o) = observation.as_mut().and_then(|o| o.personal_access.as_mut()) { o.pool = pool; }
+        }
+        if let Some(o) = observation.as_mut() { o.closing(self); }
         if (self.day + 1) % 30 == 0 {
-            self.demographics(&mut d);
+            self.demographics(&mut d, individual);
         }
         self.day += 1;
         self.last = d;
@@ -508,3 +716,6 @@ mod tests {
         assert!(b.population() < a.population());
     }
 }
+
+#[cfg(test)]
+mod recovery_tests;

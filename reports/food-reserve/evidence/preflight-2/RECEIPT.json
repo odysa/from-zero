@@ -1,0 +1,93 @@
+{
+  "slot": "3fce51d3",
+  "stage": "reserve-preflight",
+  "start": "2026-12-17T12:12:20.073676+00:00",
+  "source": "ba261c4eb0eb2fe4fee749951edefb4546077a22",
+  "budget_seconds": 240,
+  "untimed": true,
+  "commands": [
+    {
+      "name": "rustc",
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "start": "2026-12-17T12:12:20.091442+00:00",
+      "exit": 0,
+      "end": "2026-12-17T12:12:20.135926+00:00"
+    },
+    {
+      "name": "cargo",
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "start": "2026-12-17T12:12:20.136082+00:00",
+      "exit": 0,
+      "end": "2026-12-17T12:12:20.158517+00:00"
+    },
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-17T12:12:20.158628+00:00",
+      "exit": 0,
+      "end": "2026-12-17T12:12:34.631025+00:00"
+    },
+    {
+      "name": "bridge-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--manifest-path",
+        "bridge/Cargo.toml",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-17T12:12:34.631200+00:00",
+      "exit": 0,
+      "end": "2026-12-17T12:12:44.479589+00:00"
+    },
+    {
+      "name": "lifecycle",
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "lifecycle",
+        "--",
+        "/workspace/work/from-zero-ownership/reports/food-reserve/evidence/preflight-2/legacy"
+      ],
+      "start": "2026-12-17T12:12:44.479782+00:00",
+      "exit": 0,
+      "end": "2026-12-17T12:12:47.292872+00:00"
+    },
+    {
+      "name": "legacy-check",
+      "argv": [
+        "python3",
+        "-c",
+        "from pathlib import Path; import sys; a=Path(sys.argv[1]); b=Path(sys.argv[2]); assert a.read_bytes()==b.read_bytes(); print(\"legacy1800 byte-identical\")",
+        "/workspace/work/from-zero-ownership/reports/food-reserve/evidence/preflight-2/legacy/personal-days.csv",
+        "reports/pool-rounding/evidence/run-1/legacy/personal-days.csv"
+      ],
+      "start": "2026-12-17T12:12:47.293003+00:00",
+      "exit": 0,
+      "end": "2026-12-17T12:12:47.316784+00:00"
+    }
+  ],
+  "end": "2026-12-17T12:12:47.316902+00:00"
+}

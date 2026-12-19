@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Zero — Worker benchmark</title>
+<style>
+  :root { color-scheme: light dark; font: 14px/1.4 system-ui, sans-serif; }
+  body { margin: 0 auto; max-width: 48rem; padding: 1rem; }
+  pre { white-space: pre-wrap; background: #8881; padding: .6rem; border-radius: 6px; }
+  input[type=number] { width: 6rem; }
+</style>
+</head>
+<body>
+<h1>Worker benchmark</h1>
+<p>Runs inside the same Worker as the game page. Two kinds of timing are reported and labelled separately:
+<b>per-chunk</b> (each sample is one chunk's mean ms per tick) and <b>per-tick</b> (each tick timed individually).
+Per-tick quantiles are limited by the browser timer resolution, which is reported with every result.
+Pause latency is page-to-worker-and-back time while a run is in progress. Results are copied as JSON below; record the browser, device and power state alongside them.</p>
+<label>Seed <input id="seed" type="number" value="42"></label>
+<label>Groups <input id="groups" type="number" value="1000"></label>
+<label>Firms/sector <input id="firms" type="number" value="100"></label>
+<label>Days <input id="days" type="number" value="3650"></label>
+<label>Chunk <input id="chunk" type="number" value="30"></label>
+<button id="go">Run benchmark</button>
+<pre id="out">Loading engine…</pre>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const worker = new Worker('./worker.js', { type: 'module' });
+const results = { userAgent: navigator.userAgent, hardwareConcurrency: navigator.hardwareConcurrency, runs: [] };
+// Simple message pump: resolve on the first message of `type` (or an error).
+function until(type) {
+  return new Promise((resolve) => {
+    const h = ({ data }) => { if (data.type === type || data.type === 'error') { worker.removeEventListener('message', h); resolve(data); } };
+    worker.addEventListener('message', h);
+  });
+}
+const show = () => { $('out').textContent = JSON.stringify(results, null, 2); };
+worker.postMessage({ type: 'init', wasmUrl: new URL('./from_zero_bridge.wasm', location.href).href });
+until('ready').then((m) => { $('out').textContent = m.type === 'ready' ? 'Ready.' : JSON.stringify(m); });
+
+$('go').onclick = async () => {
+  const cfg = { seed: +$('seed').value, groups: +$('groups').value, firms: +$('firms').value };
+  const days = +$('days').value, chunk = +$('chunk').value;
+  const run = { config: { ...cfg, days, chunk } };
+  for (const mode of ['chunk', 'tick']) {
+    worker.postMessage({ type: 'new', ...cfg }); await until('stats');
+    worker.postMessage({ type: 'bench', days, chunk, mode });
+    run[mode] = await until('bench');
+  }
+  // Pause latency: start a long run, pause after a few chunks, repeat.
+  const lat = [];
+  for (let i = 0; i < 10; i++) {
+    worker.postMessage({ type: 'new', ...cfg }); await until('stats');
+    worker.postMessage({ type: 'run', days: 36500, chunk });
+    await until('stats'); await until('stats');
+    const t = performance.now();
+    worker.postMessage({ type: 'pause' }); await until('paused');
+    lat.push(performance.now() - t);
+  }
+  lat.sort((a, b) => a - b);
+  run.pauseLatencyMs = { samples: lat.length, median: lat[5], max: lat[9], chunkDays: chunk };
+  worker.postMessage({ type: 'save', reqId: 1 });
+  const saved = await until('saved');
+  run.saveBytes = saved.bytes ? saved.bytes.byteLength : null;
+  run.saveDay = saved.day;
+  if (performance.memory) run.jsHeapUsedBytes = performance.memory.usedJSHeapSize; // Chrome only, page heap only
+  results.runs.push(run); show();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+{
+  "slot": "34bd705c",
+  "start": "2026-12-14T14:45:58.418951+00:00",
+  "source": "120cece10517b7fb61732ba7e3e006256f2854b9",
+  "untimed": true,
+  "budget_seconds": 280,
+  "commands": [
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-14T14:45:58.435781+00:00",
+      "exit": 0,
+      "end": "2026-12-14T14:46:11.612998+00:00"
+    },
+    {
+      "name": "bridge-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--manifest-path",
+        "bridge/Cargo.toml",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-14T14:46:11.613192+00:00",
+      "exit": 0,
+      "end": "2026-12-14T14:46:18.622591+00:00"
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "planning_observation"
+      ],
+      "start": "2026-12-14T14:46:18.622830+00:00",
+      "exit": 0,
+      "end": "2026-12-14T14:46:18.670452+00:00"
+    },
+    {
+      "name": "42",
+      "argv": [
+        "target/release/examples/planning_observation",
+        "42",
+        "<workspace>/deliverables/planning-observation-raw-2/42_daily.csv",
+        "<workspace>/deliverables/planning-observation-raw-2/42_shops.csv"
+      ],
+      "start": "2026-12-14T14:46:18.670643+00:00",
+      "exit": 0,
+      "end": "2026-12-14T14:46:21.429427+00:00"
+    },
+    {
+      "name": "7",
+      "argv": [
+        "target/release/examples/planning_observation",
+        "7",
+        "<workspace>/deliverables/planning-observation-raw-2/7_daily.csv",
+        "<workspace>/deliverables/planning-observation-raw-2/7_shops.csv"
+      ],
+      "start": "2026-12-14T14:46:21.429520+00:00",
+      "exit": 0,
+      "end": "2026-12-14T14:46:24.091500+00:00"
+    },
+    {
+      "name": "1234",
+      "argv": [
+        "target/release/examples/planning_observation",
+        "1234",
+        "<workspace>/deliverables/planning-observation-raw-2/1234_daily.csv",
+        "<workspace>/deliverables/planning-observation-raw-2/1234_shops.csv"
+      ],
+      "start": "2026-12-14T14:46:24.091596+00:00",
+      "exit": 0,
+      "end": "2026-12-14T14:46:26.752511+00:00"
+    },
+    {
+      "name": "2026",
+      "argv": [
+        "target/release/examples/planning_observation",
+        "2026",
+        "<workspace>/deliverables/planning-observation-raw-2/2026_daily.csv",
+        "<workspace>/deliverables/planning-observation-raw-2/2026_shops.csv"
+      ],
+      "start": "2026-12-14T14:46:26.752597+00:00",
+      "exit": 0,
+      "end": "2026-12-14T14:46:29.419202+00:00"
+    },
+    {
+      "name": "9001",
+      "argv": [
+        "target/release/examples/planning_observation",
+        "9001",
+        "<workspace>/deliverables/planning-observation-raw-2/9001_daily.csv",
+        "<workspace>/deliverables/planning-observation-raw-2/9001_shops.csv"
+      ],
+      "start": "2026-12-14T14:46:29.419300+00:00",
+      "exit": 0,
+      "end": "2026-12-14T14:46:32.076035+00:00"
+    },
+    {
+      "name": "analysis",
+      "argv": [
+        "python3",
+        "reports/planning-observation/analyze.py",
+        "<workspace>/deliverables/planning-observation-raw-2"
+      ],
+      "start": "2026-12-14T14:46:32.076119+00:00",
+      "exit": 0,
+      "end": "2026-12-14T14:46:34.796009+00:00"
+    }
+  ],
+  "end": "2026-12-14T14:46:34.796215+00:00"
+}

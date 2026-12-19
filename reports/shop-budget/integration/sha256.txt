@@ -1,0 +1,2 @@
+b1363a87cb1fbefd4de97c3b6f87b72e05cb5dbc167af3e9c21f78b4063fcd1f  web/from_zero_bridge.wasm
+415b00c974b522afa8e14bb195f4c4fa045578a9e80871fa556e7dd196a41fca  /workspace/from-zero/reports/shop-budget/integration/native_42_1000_100_3650.fzsave

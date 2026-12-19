@@ -1,0 +1,3 @@
+cells=60
+observer_byte_comparisons=60060
+one_day_forks=1625

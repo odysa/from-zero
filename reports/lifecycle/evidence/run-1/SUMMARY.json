@@ -1,0 +1,92 @@
+{
+  "1234": {
+    "days": 360,
+    "last_status": "WorkingAge",
+    "age_days": 6840,
+    "outcomes": {
+      "Rested": 72,
+      "Employed": 1,
+      "NotMatched": 287,
+      "Retired": 0
+    },
+    "wages": 300,
+    "pool": 43842,
+    "food_days": 183,
+    "housing_days": 303,
+    "closing_cash": 246,
+    "population": 99987,
+    "estate_out": 0
+  },
+  "2026": {
+    "days": 360,
+    "last_status": "WorkingAge",
+    "age_days": 6840,
+    "outcomes": {
+      "Rested": 72,
+      "Employed": 1,
+      "NotMatched": 287,
+      "Retired": 0
+    },
+    "wages": 300,
+    "pool": 43571,
+    "food_days": 180,
+    "housing_days": 304,
+    "closing_cash": 170,
+    "population": 100024,
+    "estate_out": 0
+  },
+  "42": {
+    "days": 360,
+    "last_status": "WorkingAge",
+    "age_days": 6840,
+    "outcomes": {
+      "Rested": 72,
+      "Employed": 1,
+      "NotMatched": 287,
+      "Retired": 0
+    },
+    "wages": 300,
+    "pool": 44407,
+    "food_days": 180,
+    "housing_days": 307,
+    "closing_cash": 257,
+    "population": 100051,
+    "estate_out": 0
+  },
+  "7": {
+    "days": 360,
+    "last_status": "WorkingAge",
+    "age_days": 6840,
+    "outcomes": {
+      "Rested": 72,
+      "Employed": 1,
+      "NotMatched": 287,
+      "Retired": 0
+    },
+    "wages": 300,
+    "pool": 44459,
+    "food_days": 181,
+    "housing_days": 305,
+    "closing_cash": 163,
+    "population": 100016,
+    "estate_out": 0
+  },
+  "9001": {
+    "days": 360,
+    "last_status": "WorkingAge",
+    "age_days": 6840,
+    "outcomes": {
+      "Rested": 72,
+      "Employed": 1,
+      "NotMatched": 287,
+      "Retired": 0
+    },
+    "wages": 300,
+    "pool": 44696,
+    "food_days": 184,
+    "housing_days": 304,
+    "closing_cash": 260,
+    "population": 100083,
+    "estate_out": 0
+  }
+}

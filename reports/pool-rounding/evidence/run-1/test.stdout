@@ -1,0 +1,112 @@
+
+running 83 tests
+test budget_tests::exact_budget_boundary ... ok
+test budget_tests::rule_off_hires_on_wages_alone_even_without_inputs ... ok
+test budget_tests::empty_shop_in_the_wage_to_joint_budget_band ... ok
+test budget_tests::rule_survives_save_and_load_and_foreign_codes_are_rejected ... ok
+test budget_tests::unfilled_shop_hiring_is_reallocated_to_later_shops ... ok
+test budget_tests::zero_stock_ample_stock_and_short_cash_in_the_world ... ok
+test diagnostics::tests::distinguishes_affordability_from_supply_shortfall ... ok
+test budget_tests::binary_search_matches_brute_force_and_closed_form_on_a_grid ... ok
+test individual::labor_choice::tests::anyjob_matches_legacy_world_and_receipts_at_every_rotation ... ok
+test individual::labor_choice::tests::choice_format_rejects_unknown_tags_inconsistent_outcomes_and_crossloads ... ok
+test individual::labor_choice::tests::eligible_firms_cannot_double_hire_and_intention_does_not_persist ... ok
+test individual::labor_choice::tests::labor_boundary_transfers_one_exact_wage_without_later_market_flows ... ok
+test individual::labor_choice::tests::mismatch_unfunded_and_exhausted_jobs_report_only_notmatched ... ok
+test diagnostics::tests::observed_replay_is_identical_and_settlements_reconcile ... ok
+test individual::labor_choice::tests::rest_retains_needs_and_pool_weight_and_frees_jobs_for_npcs ... ok
+test individual::labor_choice::tests::skipping_farm_keeps_person_eligible_for_shop_and_does_not_block_npcs ... ok
+test individual::life::tests::access_distinguishes_exhausted_and_zero_budgets ... ok
+test individual::life::tests::access_food_separates_cash_stock_and_success ... ok
+test individual::life::tests::access_records_restriction_rest_and_already_hired_without_priority ... ok
+test individual::labor_choice::tests::mixed_choices_replay_exactly_and_horizon_and_errors_are_atomic ... ok
+test individual::life::tests::access_survives_month_end_and_terminal_estate_without_state_changes ... ok
+test individual::life::tests::access_rejected_commands_are_atomic_and_observer_parity_spans_rotation ... ok
+test individual::life::tests::command_failures_and_day_limit_leave_rng_ledger_and_receipt_unchanged ... ok
+test individual::life::tests::adult_retired_and_retirement_day_death_transfer_once_and_end ... ok
+test individual::life::tests::demographic_headcount_and_counter_limit_roll_back_cloned_tick ... ok
+test individual::life::tests::malformed_lifecycle_states_reject_even_with_valid_checksums ... ok
+test individual::life::tests::monthly_survival_updates_npcs_once_and_clears_current_employment ... ok
+test individual::life::tests::first29days_match_ind2_and_old_horizons_stay_closed ... ok
+test individual::life::tests::retirement_boundary_preserves_paid_wage_then_stops_labor_and_pool_weight ... ok
+test individual::life::tests::rounded_pool_rolls_back_monthly_bounds ... ok
+test individual::life::tests::rounded_pool_same_state_forks_keep_economics_rng_and_settle_monthly_estates ... ok
+test individual::life::tests::unsupported_inventory_is_rejected_before_tick_and_live_receipt_cannot_claim_estate ... ok
+test individual::life::tests::zero_cash_estate_records_event_and_dead_person_cannot_receive_pool_again ... ok
+test individual::pool_rounding::tests::collection_identical_no_adults_retains_pool_empty_groups_not_paid ... ok
+test individual::pool_rounding::tests::envelope_conversion_replay_and_atomic_rejection ... ok
+test individual::pool_rounding::tests::examples_ties_zero_single_and_changing_weights ... ok
+test budget_tests::rule_on_is_deterministic_conserving_and_observation_neutral ... ok
+test individual::pool_rounding::tests::invalid_allocator_inputs_reject ... ok
+test individual::pool_rounding::tests::exhaustive_small_cases_match_reference_and_permutation ... ok
+test individual::tests::bad_constructor_arguments_and_repeated_extraction_are_rejected ... ok
+test individual::tests::duplicate_and_unauthorized_commands_are_atomic ... ok
+test individual::tests::extraction_conserves_cash_population_and_labor_and_forms_household ... ok
+test individual::tests::insufficient_employer_cash_and_food_scarcity_are_explicit ... ok
+test individual::tests::last_recipient_remainder_is_paid_once_with_removed_adult_weight ... ok
+test individual::tests::malformed_envelopes_rejected_even_with_repaired_checksums ... ok
+test individual::tests::all_29_days_resume_exactly_and_horizon_is_atomic ... ok
+test individual::tests::poverty_is_not_supply_shortfall_and_rent_cannot_overdraw ... ok
+test individual::tests::wage_food_rent_and_pool_are_separate_and_reconcile ... ok
+test mill_observation_tests::cash_and_supply_gaps_can_coexist ... ok
+test mill_observation_tests::cash_limited_grain_is_reported_apart_from_supply ... ok
+test mill_observation_tests::exact_mill_budget_boundary ... ok
+test mill_observation_tests::generic_budget_matches_brute_force_and_closed_form_for_mill_output ... ok
+test mill_observation_tests::in_world_candidate_zero_grain_ample_grain_and_short_cash ... ok
+test mill_observation_tests::long_run_reconciles_in_both_shop_arms ... ok
+test budget_tests::new_default_is_on_and_explicit_off_matches_archived_save ... ok
+test mill_observation_tests::storage_limit_is_reported_apart_from_cash_and_input ... ok
+test ownership::tests::contribution_and_draw_are_not_sales ... ok
+test individual::life::tests::multi_month_mixed_commands_replay_with_status_and_population_conservation ... ok
+test ownership::tests::invalid_initial_ownership_and_controller_maps ... ok
+test ownership::tests::largest_remainder_and_ties_are_deterministic ... ok
+test ownership::tests::malformed_saves_are_rejected_without_panics ... ok
+test ownership::tests::maximum_share_and_cash_arithmetic ... ok
+test ownership::tests::overflow_rolls_back_after_partial_distribution_work ... ok
+test ownership::tests::rejection_preserves_offers_and_sequence ... ok
+test ownership::tests::exhaustive_small_rounding_conserves_and_matches_quota ... ok
+test ownership::tests::reservations_cancellation_and_expiry ... ok
+test ownership::tests::reserved_snapshot_restore_and_future_replay ... ok
+test ownership::tests::secondary_sale_pays_seller_and_replay_is_atomic ... ok
+test planning_observation::tests::one_worker_budget_boundary_and_recovery_quote ... ok
+test planning_observation::tests::partition_covers_pop_and_other_accounts ... ok
+test planning_observation::tests::trapped_inventory_changes_only_shadow_request ... ok
+test recovery_tests::one_wage_and_saleable_inventory_break_the_zero_labor_condition ... ok
+test recovery_tests::sub_wage_shop_is_an_absorbing_state_even_with_inventory ... ok
+test tests::deterministic_replay ... ok
+test planning_observation::tests::planning_observation_preserves_replay ... ok
+test tests::initial_housing_shock_lowers_rent ... ok
+test tests::food_trade_survives_beyond_initial_cash_buffers ... ok
+test tests::lower_fertility_reduces_population ... ok
+test tests::market_respects_cash_inventory_and_conserves_cash ... ok
+test tests::price_moves_with_imbalance ... ok
+test individual::tests::ordinary_code3_replay_still_matches_pre_person_archive ... ok
+test tests::long_run_invariants ... ok
+test mill_observation_tests::observing_leaves_save_bytes_identical ... ok
+
+test result: ok. 83 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test aggregate_inventory_is_bounded ... ok
+test day_is_bounded ... ok
+test every_truncation_is_rejected ... ok
+test bit_flips_are_caught_by_checksum ... ok
+test population_counters_are_bounded_with_headroom ... ok
+test save_is_deterministic_and_versioned ... ok
+test semantic_validation_rejects_tampered_saves ... ok
+test random_resealed_mutations_never_panic_and_survivors_are_runnable ... ok
+test save_load_continue_matches_uninterrupted_run ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

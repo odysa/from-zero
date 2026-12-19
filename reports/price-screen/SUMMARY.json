@@ -1,0 +1,52 @@
+[
+  {
+    "seed": 42,
+    "baseline_coverage": 0.8085874487030293,
+    "variant_coverage": 0.7319739400718315,
+    "food_coverage_delta_pp": -7.661350863119787,
+    "employment_delta_pct": -7.775924283655645,
+    "cash_limited_groups_delta_pp": 49.99260273972603,
+    "baseline_final_price_cents": 424,
+    "variant_final_price_cents": 5480
+  },
+  {
+    "seed": 7,
+    "baseline_coverage": 0.8187113069529943,
+    "variant_coverage": 0.7604975015581092,
+    "food_coverage_delta_pp": -5.821380539488508,
+    "employment_delta_pct": -5.694207372151605,
+    "cash_limited_groups_delta_pp": 48.81780821917808,
+    "baseline_final_price_cents": 424,
+    "variant_final_price_cents": 5123
+  },
+  {
+    "seed": 1234,
+    "baseline_coverage": 0.8183978592636757,
+    "variant_coverage": 0.7914923261589744,
+    "food_coverage_delta_pp": -2.690553310470134,
+    "employment_delta_pct": -3.1785372617967877,
+    "cash_limited_groups_delta_pp": 69.90465753424657,
+    "baseline_final_price_cents": 262,
+    "variant_final_price_cents": 5060
+  },
+  {
+    "seed": 2026,
+    "baseline_coverage": 0.8081292159497612,
+    "variant_coverage": 0.7778409015313793,
+    "food_coverage_delta_pp": -3.0288314418381868,
+    "employment_delta_pct": -3.685268290887478,
+    "cash_limited_groups_delta_pp": 66.0517808219178,
+    "baseline_final_price_cents": 262,
+    "variant_final_price_cents": 4721
+  },
+  {
+    "seed": 9001,
+    "baseline_coverage": 0.7978853747612251,
+    "variant_coverage": 0.7315418286627435,
+    "food_coverage_delta_pp": -6.634354609848159,
+    "employment_delta_pct": -7.921186818903836,
+    "cash_limited_groups_delta_pp": 67.51123287671233,
+    "baseline_final_price_cents": 262,
+    "variant_final_price_cents": 5404
+  }
+]

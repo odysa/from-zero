@@ -1,0 +1,79 @@
+{
+  "slot": "a16a2741",
+  "start": "2026-12-15T08:41:11.942387+00:00",
+  "source": "46c27d31975acdcf69b03b3b05f1433022cfdfc2",
+  "untimed": true,
+  "budget_seconds": 240,
+  "commands": [
+    {
+      "name": "rustc",
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "start": "2026-12-15T08:41:11.960503+00:00",
+      "exit": 0,
+      "end": "2026-12-15T08:41:12.009311+00:00"
+    },
+    {
+      "name": "cargo",
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "start": "2026-12-15T08:41:12.009474+00:00",
+      "exit": 0,
+      "end": "2026-12-15T08:41:12.034354+00:00"
+    },
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-15T08:41:12.034492+00:00",
+      "exit": 0,
+      "end": "2026-12-15T08:41:22.123240+00:00"
+    },
+    {
+      "name": "bridge-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--manifest-path",
+        "bridge/Cargo.toml",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-15T08:41:22.123466+00:00",
+      "exit": 0,
+      "end": "2026-12-15T08:41:30.516365+00:00"
+    },
+    {
+      "name": "individual",
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "individual_start",
+        "--",
+        "<workspace>/deliverables/individual-raw-2/scenario"
+      ],
+      "start": "2026-12-15T08:41:30.516493+00:00",
+      "exit": 0,
+      "end": "2026-12-15T08:41:30.901743+00:00"
+    }
+  ],
+  "end": "2026-12-15T08:41:30.901945+00:00"
+}

@@ -1,0 +1,130 @@
+{
+  "cells": 60,
+  "observer_days": 60060,
+  "old_rows_matched": 1800,
+  "selected_fork_states": 325,
+  "one_day_choice_rescues": [
+    {
+      "seed": 42,
+      "source": 500,
+      "strategy": 1,
+      "day": 4,
+      "choices": [
+        "AnyJob",
+        "Sector(Farm)",
+        "Sector(Shop)"
+      ]
+    },
+    {
+      "seed": 42,
+      "source": 500,
+      "strategy": 2,
+      "day": 3,
+      "choices": [
+        "AnyJob",
+        "Sector(Farm)",
+        "Sector(Shop)"
+      ]
+    },
+    {
+      "seed": 7,
+      "source": 500,
+      "strategy": 1,
+      "day": 4,
+      "choices": [
+        "AnyJob",
+        "Sector(Farm)",
+        "Sector(Shop)"
+      ]
+    },
+    {
+      "seed": 7,
+      "source": 500,
+      "strategy": 2,
+      "day": 3,
+      "choices": [
+        "AnyJob",
+        "Sector(Farm)",
+        "Sector(Shop)"
+      ]
+    },
+    {
+      "seed": 1234,
+      "source": 500,
+      "strategy": 1,
+      "day": 4,
+      "choices": [
+        "AnyJob",
+        "Sector(Farm)",
+        "Sector(Shop)"
+      ]
+    },
+    {
+      "seed": 1234,
+      "source": 500,
+      "strategy": 2,
+      "day": 3,
+      "choices": [
+        "AnyJob",
+        "Sector(Farm)",
+        "Sector(Shop)"
+      ]
+    },
+    {
+      "seed": 2026,
+      "source": 500,
+      "strategy": 1,
+      "day": 4,
+      "choices": [
+        "AnyJob",
+        "Sector(Farm)",
+        "Sector(Shop)"
+      ]
+    },
+    {
+      "seed": 2026,
+      "source": 500,
+      "strategy": 2,
+      "day": 3,
+      "choices": [
+        "AnyJob",
+        "Sector(Farm)",
+        "Sector(Shop)"
+      ]
+    },
+    {
+      "seed": 9001,
+      "source": 500,
+      "strategy": 1,
+      "day": 4,
+      "choices": [
+        "AnyJob",
+        "Sector(Farm)",
+        "Sector(Shop)"
+      ]
+    },
+    {
+      "seed": 9001,
+      "source": 500,
+      "strategy": 2,
+      "day": 3,
+      "choices": [
+        "AnyJob",
+        "Sector(Farm)",
+        "Sector(Shop)"
+      ]
+    }
+  ]
+}
+0 0 {'first360': {'days': [360, 360], 'employed': [2, 2], 'food_served': [179, 187], 'food_unaffordable': [173, 181], 'food_unserved': [0, 0], 'missed_positive_budget': [358, 358], 'missed_positive_at_rank': [0, 0], 'food_gap': [3, 10]}, 'full': {'days': [1001, 1001], 'employed': [593, 599], 'food_served': [794, 804], 'food_unaffordable': [197, 207], 'food_unserved': [0, 0], 'missed_positive_budget': [402, 408], 'missed_positive_at_rank': [0, 0], 'food_gap': [3, 10]}}
+0 1 {'first360': {'days': [360, 360], 'employed': [1, 1], 'food_served': [180, 184], 'food_unaffordable': [176, 180], 'food_unserved': [0, 0], 'missed_positive_budget': [287, 287], 'missed_positive_at_rank': [0, 0], 'food_gap': [3, 9]}, 'full': {'days': [1001, 1001], 'employed': [393, 399], 'food_served': [796, 805], 'food_unaffordable': [196, 205], 'food_unserved': [0, 0], 'missed_positive_budget': [402, 408], 'missed_positive_at_rank': [0, 0], 'food_gap': [3, 9]}}
+0 2 {'first360': {'days': [360, 360], 'employed': [1, 1], 'food_served': [179, 185], 'food_unaffordable': [175, 181], 'food_unserved': [0, 0], 'missed_positive_budget': [287, 287], 'missed_positive_at_rank': [0, 0], 'food_gap': [3, 9]}, 'full': {'days': [1001, 1001], 'employed': [394, 400], 'food_served': [792, 806], 'food_unaffordable': [195, 209], 'food_unserved': [0, 0], 'missed_positive_budget': [400, 406], 'missed_positive_at_rank': [0, 0], 'food_gap': [3, 9]}}
+250 0 {'first360': {'days': [360, 360], 'employed': [252, 252], 'food_served': [360, 360], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [108, 108], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}, 'full': {'days': [1001, 1001], 'employed': [625, 637], 'food_served': [1001, 1001], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [364, 376], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}}
+250 1 {'first360': {'days': [360, 360], 'employed': [201, 201], 'food_served': [360, 360], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [87, 87], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}, 'full': {'days': [1001, 1001], 'employed': [416, 423], 'food_served': [949, 960], 'food_unaffordable': [41, 52], 'food_unserved': [0, 0], 'missed_positive_budget': [378, 385], 'missed_positive_at_rank': [0, 0], 'food_gap': [1, 2]}}
+250 2 {'first360': {'days': [360, 360], 'employed': [201, 201], 'food_served': [360, 360], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [87, 87], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}, 'full': {'days': [1001, 1001], 'employed': [416, 422], 'food_served': [941, 956], 'food_unaffordable': [45, 60], 'food_unserved': [0, 0], 'missed_positive_budget': [378, 384], 'missed_positive_at_rank': [0, 0], 'food_gap': [1, 2]}}
+500 0 {'first360': {'days': [360, 360], 'employed': [360, 360], 'food_served': [360, 360], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [0, 0], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}, 'full': {'days': [1001, 1001], 'employed': [656, 667], 'food_served': [1001, 1001], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [334, 345], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}}
+500 1 {'first360': {'days': [360, 360], 'employed': [249, 249], 'food_served': [360, 360], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [39, 39], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}, 'full': {'days': [1001, 1001], 'employed': [431, 439], 'food_served': [1001, 1001], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [362, 370], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}}
+500 2 {'first360': {'days': [360, 360], 'employed': [249, 249], 'food_served': [360, 360], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [39, 39], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}, 'full': {'days': [1001, 1001], 'employed': [431, 437], 'food_served': [1001, 1001], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [363, 369], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}}
+999 0 {'first360': {'days': [360, 360], 'employed': [0, 0], 'food_served': [360, 360], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [360, 360], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}, 'full': {'days': [1001, 1001], 'employed': [587, 602], 'food_served': [1001, 1001], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [399, 414], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}}
+999 1 {'first360': {'days': [360, 360], 'employed': [0, 0], 'food_served': [360, 360], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [288, 288], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}, 'full': {'days': [1001, 1001], 'employed': [391, 399], 'food_served': [1001, 1001], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [402, 410], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}}
+999 2 {'first360': {'days': [360, 360], 'employed': [0, 0], 'food_served': [360, 360], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [288, 288], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}, 'full': {'days': [1001, 1001], 'employed': [391, 399], 'food_served': [1001, 1001], 'food_unaffordable': [0, 0], 'food_unserved': [0, 0], 'missed_positive_budget': [401, 409], 'missed_positive_at_rank': [0, 0], 'food_gap': [0, 0]}}

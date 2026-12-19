@@ -1,0 +1,28 @@
+cell 1/360 seed=42 source=0 strategy=0 control days=1001
+cell 2/360 seed=42 source=0 strategy=0 hiring=0 days=1001 status=WorkingAge
+cell 3/360 seed=42 source=0 strategy=0 hiring=1 days=1001 status=WorkingAge
+cell 4/360 seed=42 source=0 strategy=0 hiring=2 days=1001 status=WorkingAge
+cell 5/360 seed=42 source=0 strategy=0 hiring=3 days=1001 status=WorkingAge
+cell 6/360 seed=42 source=0 strategy=0 hiring=4 days=1001 status=WorkingAge
+cell 7/360 seed=42 source=0 strategy=1 control days=1001
+cell 8/360 seed=42 source=0 strategy=1 hiring=0 days=1001 status=WorkingAge
+cell 9/360 seed=42 source=0 strategy=1 hiring=1 days=1001 status=WorkingAge
+cell 10/360 seed=42 source=0 strategy=1 hiring=2 days=1001 status=WorkingAge
+cell 11/360 seed=42 source=0 strategy=1 hiring=3 days=1001 status=WorkingAge
+cell 12/360 seed=42 source=0 strategy=1 hiring=4 days=1001 status=WorkingAge
+cell 13/360 seed=42 source=0 strategy=2 control days=1001
+cell 14/360 seed=42 source=0 strategy=2 hiring=0 days=1001 status=WorkingAge
+cell 15/360 seed=42 source=0 strategy=2 hiring=1 days=1001 status=WorkingAge
+cell 16/360 seed=42 source=0 strategy=2 hiring=2 days=1001 status=WorkingAge
+cell 17/360 seed=42 source=0 strategy=2 hiring=3 days=1001 status=WorkingAge
+cell 18/360 seed=42 source=0 strategy=2 hiring=4 days=1001 status=WorkingAge
+cell 19/360 seed=42 source=250 strategy=0 control days=1001
+cell 20/360 seed=42 source=250 strategy=0 hiring=0 days=1001 status=WorkingAge
+cell 21/360 seed=42 source=250 strategy=0 hiring=1 days=1001 status=WorkingAge
+cell 22/360 seed=42 source=250 strategy=0 hiring=2 days=1001 status=WorkingAge
+cell 23/360 seed=42 source=250 strategy=0 hiring=3 days=1001 status=WorkingAge
+cell 24/360 seed=42 source=250 strategy=0 hiring=4 days=1001 status=WorkingAge
+cell 25/360 seed=42 source=250 strategy=1 control days=1001
+cell 26/360 seed=42 source=250 strategy=1 hiring=0 days=1001 status=WorkingAge
+cell 27/360 seed=42 source=250 strategy=1 hiring=1 days=1001 status=WorkingAge
+cell 28/360 seed=42 source=250 strategy=1 hiring=2 days=1001 status=WorkingAge

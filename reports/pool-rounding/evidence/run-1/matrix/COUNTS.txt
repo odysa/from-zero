@@ -1,0 +1,3 @@
+cells=120
+observer_byte_comparisons=120120
+same_state_forks=360

@@ -1,0 +1,107 @@
+{
+  "slot": "32d03d1f",
+  "start": "2026-12-16T02:38:25.613134+00:00",
+  "source": "239b011fbc03f84432a6c32a6dbba9751ae17eed",
+  "untimed": true,
+  "budget_seconds": 360,
+  "commands": [
+    {
+      "name": "rustc",
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "start": "2026-12-16T02:38:25.629864+00:00",
+      "exit": 0,
+      "end": "2026-12-16T02:38:25.775819+00:00"
+    },
+    {
+      "name": "cargo",
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "start": "2026-12-16T02:38:25.776001+00:00",
+      "exit": 0,
+      "end": "2026-12-16T02:38:25.818387+00:00"
+    },
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-16T02:38:25.818532+00:00",
+      "exit": 0,
+      "end": "2026-12-16T02:38:44.684646+00:00"
+    },
+    {
+      "name": "bridge-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--manifest-path",
+        "bridge/Cargo.toml",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-16T02:38:44.684870+00:00",
+      "exit": 0,
+      "end": "2026-12-16T02:38:53.535651+00:00"
+    },
+    {
+      "name": "lifecycle",
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "lifecycle",
+        "--",
+        "<WORKSPACE>/deliverables/personal-access-raw-1/legacy"
+      ],
+      "start": "2026-12-16T02:38:53.535876+00:00",
+      "exit": 0,
+      "end": "2026-12-16T02:38:56.407827+00:00"
+    },
+    {
+      "name": "matrix",
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "personal_access",
+        "--",
+        "<WORKSPACE>/deliverables/personal-access-raw-1/matrix"
+      ],
+      "start": "2026-12-16T02:38:56.408001+00:00",
+      "exit": 0,
+      "end": "2026-12-16T02:40:20.920421+00:00"
+    },
+    {
+      "name": "analyze",
+      "argv": [
+        "python3",
+        "reports/personal-access/analyze.py",
+        "<WORKSPACE>/deliverables/personal-access-raw-1"
+      ],
+      "start": "2026-12-16T02:40:20.920576+00:00",
+      "exit": 0,
+      "end": "2026-12-16T02:40:21.575538+00:00"
+    }
+  ],
+  "end": "2026-12-16T02:40:21.575725+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "start": "2026-12-16T20:35:32.519855+00:00",
+  "slot": "e8dc31a8",
+  "hard_limit_seconds": 120,
+  "source_commit": "d8cfb26d43599ef7597ca0c83670f6f63dd616d9",
+  "input": "reports/hiring-allocation/evidence/continuation/matrix/days.csv",
+  "input_sha256": "615b01f994b80238fd46ed73034d6e159cd4d4dd93c6ffcb4e78f36fc91f1081",
+  "exit": 0,
+  "end": "2026-12-16T20:35:33.662972+00:00"
+}

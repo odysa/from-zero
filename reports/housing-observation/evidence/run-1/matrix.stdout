@@ -1,0 +1,12 @@
+strategy=1 control complete
+strategy=1 hire=0 complete
+strategy=1 hire=1 complete
+strategy=1 hire=2 complete
+strategy=1 hire=3 complete
+strategy=1 hire=4 complete
+strategy=2 control complete
+strategy=2 hire=0 complete
+strategy=2 hire=1 complete
+strategy=2 hire=2 complete
+strategy=2 hire=3 complete
+strategy=2 hire=4 complete

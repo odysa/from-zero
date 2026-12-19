@@ -1,0 +1,66 @@
+panel_ordinal 7/360 seed=42 source=0 strategy=1 control days=1001
+panel_ordinal 19/360 seed=42 source=250 strategy=0 control days=1001
+panel_ordinal 31/360 seed=42 source=250 strategy=2 control days=1001
+panel_ordinal 43/360 seed=42 source=500 strategy=1 control days=1001
+panel_ordinal 55/360 seed=42 source=999 strategy=0 control days=1001
+panel_ordinal 67/360 seed=42 source=999 strategy=2 control days=1001
+panel_ordinal 79/360 seed=7 source=0 strategy=1 control days=1001
+panel_ordinal 91/360 seed=7 source=250 strategy=0 control days=1001
+panel_ordinal 103/360 seed=7 source=250 strategy=2 control days=1001
+panel_ordinal 115/360 seed=7 source=500 strategy=1 control days=1001
+panel_ordinal 127/360 seed=7 source=999 strategy=0 control days=1001
+panel_ordinal 139/360 seed=7 source=999 strategy=2 control days=1001
+panel_ordinal 147/360 seed=1234 source=0 strategy=0 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 151/360 seed=1234 source=0 strategy=1 control days=1001
+panel_ordinal 155/360 seed=1234 source=0 strategy=1 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 159/360 seed=1234 source=0 strategy=2 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 163/360 seed=1234 source=250 strategy=0 control days=1001
+panel_ordinal 167/360 seed=1234 source=250 strategy=0 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 171/360 seed=1234 source=250 strategy=1 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 175/360 seed=1234 source=250 strategy=2 control days=1001
+panel_ordinal 179/360 seed=1234 source=250 strategy=2 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 183/360 seed=1234 source=500 strategy=0 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 187/360 seed=1234 source=500 strategy=1 control days=1001
+panel_ordinal 191/360 seed=1234 source=500 strategy=1 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 195/360 seed=1234 source=500 strategy=2 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 199/360 seed=1234 source=999 strategy=0 control days=1001
+panel_ordinal 203/360 seed=1234 source=999 strategy=0 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 207/360 seed=1234 source=999 strategy=1 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 211/360 seed=1234 source=999 strategy=2 control days=1001
+panel_ordinal 215/360 seed=1234 source=999 strategy=2 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 219/360 seed=2026 source=0 strategy=0 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 223/360 seed=2026 source=0 strategy=1 control days=1001
+panel_ordinal 227/360 seed=2026 source=0 strategy=1 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 231/360 seed=2026 source=0 strategy=2 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 235/360 seed=2026 source=250 strategy=0 control days=1001
+panel_ordinal 239/360 seed=2026 source=250 strategy=0 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 243/360 seed=2026 source=250 strategy=1 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 247/360 seed=2026 source=250 strategy=2 control days=1001
+panel_ordinal 251/360 seed=2026 source=250 strategy=2 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 255/360 seed=2026 source=500 strategy=0 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 259/360 seed=2026 source=500 strategy=1 control days=1001
+panel_ordinal 263/360 seed=2026 source=500 strategy=1 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 267/360 seed=2026 source=500 strategy=2 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 271/360 seed=2026 source=999 strategy=0 control days=1001
+panel_ordinal 275/360 seed=2026 source=999 strategy=0 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 279/360 seed=2026 source=999 strategy=1 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 283/360 seed=2026 source=999 strategy=2 control days=1001
+panel_ordinal 287/360 seed=2026 source=999 strategy=2 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 291/360 seed=9001 source=0 strategy=0 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 295/360 seed=9001 source=0 strategy=1 control days=1001
+panel_ordinal 299/360 seed=9001 source=0 strategy=1 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 303/360 seed=9001 source=0 strategy=2 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 307/360 seed=9001 source=250 strategy=0 control days=1001
+panel_ordinal 311/360 seed=9001 source=250 strategy=0 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 315/360 seed=9001 source=250 strategy=1 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 319/360 seed=9001 source=250 strategy=2 control days=1001
+panel_ordinal 323/360 seed=9001 source=250 strategy=2 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 327/360 seed=9001 source=500 strategy=0 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 331/360 seed=9001 source=500 strategy=1 control days=1001
+panel_ordinal 335/360 seed=9001 source=500 strategy=1 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 339/360 seed=9001 source=500 strategy=2 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 343/360 seed=9001 source=999 strategy=0 control days=1001
+panel_ordinal 347/360 seed=9001 source=999 strategy=0 hiring=3 days=1001 status=WorkingAge
+panel_ordinal 351/360 seed=9001 source=999 strategy=1 hiring=1 days=1001 status=WorkingAge
+panel_ordinal 355/360 seed=9001 source=999 strategy=2 control days=1001
+panel_ordinal 359/360 seed=9001 source=999 strategy=2 hiring=3 days=1001 status=WorkingAge

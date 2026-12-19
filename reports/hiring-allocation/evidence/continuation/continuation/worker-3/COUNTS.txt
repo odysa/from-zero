@@ -1,0 +1,4 @@
+cells=55
+observer_byte_comparisons=55055
+same_state_forks=0
+full_firm_allocations=0

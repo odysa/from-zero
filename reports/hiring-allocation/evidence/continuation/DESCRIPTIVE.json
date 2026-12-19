@@ -1,0 +1,612 @@
+{
+  "horizons": {
+    "360": {
+      "paired_comparisons": 300,
+      "food_delta": [
+        0,
+        179
+      ],
+      "coverage_delta_pp": [
+        20.270507801924175,
+        20.800735488398804
+      ],
+      "wages_delta_pct": [
+        19.53350342214617,
+        20.148545645163196
+      ],
+      "food_losses_over_five": 0,
+      "food_improvements": 150,
+      "food_worst": [
+        {
+          "seed": "7",
+          "source": "250",
+          "strategy": "0",
+          "hiring_seed": "0",
+          "horizon": "360",
+          "job_delta": "5",
+          "food_delta": "0",
+          "coverage_delta_pp": "20.387770389003546",
+          "wages_delta_pct": "19.66997564029791"
+        },
+        {
+          "seed": "7",
+          "source": "250",
+          "strategy": "0",
+          "hiring_seed": "1",
+          "horizon": "360",
+          "job_delta": "-3",
+          "food_delta": "0",
+          "coverage_delta_pp": "20.387770389003546",
+          "wages_delta_pct": "19.66997564029791"
+        },
+        {
+          "seed": "7",
+          "source": "250",
+          "strategy": "0",
+          "hiring_seed": "2",
+          "horizon": "360",
+          "job_delta": "21",
+          "food_delta": "0",
+          "coverage_delta_pp": "20.387770389003546",
+          "wages_delta_pct": "19.66997564029791"
+        },
+        {
+          "seed": "7",
+          "source": "250",
+          "strategy": "0",
+          "hiring_seed": "3",
+          "horizon": "360",
+          "job_delta": "3",
+          "food_delta": "0",
+          "coverage_delta_pp": "20.387770389003546",
+          "wages_delta_pct": "19.66997564029791"
+        },
+        {
+          "seed": "7",
+          "source": "250",
+          "strategy": "0",
+          "hiring_seed": "4",
+          "horizon": "360",
+          "job_delta": "18",
+          "food_delta": "0",
+          "coverage_delta_pp": "20.387770389003546",
+          "wages_delta_pct": "19.66997564029791"
+        }
+      ],
+      "all_working": true,
+      "days": [
+        360,
+        360
+      ]
+    },
+    "1001": {
+      "paired_comparisons": 300,
+      "food_delta": [
+        -17,
+        208
+      ],
+      "coverage_delta_pp": [
+        17.39602938688307,
+        18.352451520458256
+      ],
+      "wages_delta_pct": [
+        16.34838728546395,
+        17.403814390805028
+      ],
+      "food_losses_over_five": 6,
+      "food_improvements": 200,
+      "food_worst": [
+        {
+          "seed": "2026",
+          "source": "500",
+          "strategy": "1",
+          "hiring_seed": "0",
+          "horizon": "1001",
+          "job_delta": "-82",
+          "food_delta": "-17",
+          "coverage_delta_pp": "17.54550000880902",
+          "wages_delta_pct": "16.510973121124863"
+        },
+        {
+          "seed": "2026",
+          "source": "500",
+          "strategy": "2",
+          "hiring_seed": "1",
+          "horizon": "1001",
+          "job_delta": "-69",
+          "food_delta": "-11",
+          "coverage_delta_pp": "17.992153496429587",
+          "wages_delta_pct": "17.00352855634426"
+        },
+        {
+          "seed": "2026",
+          "source": "500",
+          "strategy": "1",
+          "hiring_seed": "1",
+          "horizon": "1001",
+          "job_delta": "-74",
+          "food_delta": "-9",
+          "coverage_delta_pp": "17.545461057340994",
+          "wages_delta_pct": "16.51093562934427"
+        },
+        {
+          "seed": "2026",
+          "source": "500",
+          "strategy": "1",
+          "hiring_seed": "4",
+          "horizon": "1001",
+          "job_delta": "-119",
+          "food_delta": "-8",
+          "coverage_delta_pp": "17.545352192981632",
+          "wages_delta_pct": "16.51084993384575"
+        },
+        {
+          "seed": "2026",
+          "source": "500",
+          "strategy": "2",
+          "hiring_seed": "4",
+          "horizon": "1001",
+          "job_delta": "-92",
+          "food_delta": "-8",
+          "coverage_delta_pp": "17.991959737845033",
+          "wages_delta_pct": "17.003367198047336"
+        }
+      ],
+      "all_working": true,
+      "days": [
+        1001,
+        1001
+      ]
+    }
+  },
+  "anyjob": [
+    {
+      "horizon": 360,
+      "source": 0,
+      "control": {
+        "jobs": [
+          2,
+          2
+        ],
+        "food": [
+          182,
+          188
+        ],
+        "wage": [
+          600,
+          600
+        ],
+        "transfers": [
+          43860,
+          44920
+        ],
+        "longest_spell": [
+          358,
+          358
+        ],
+        "closing_cash": [
+          180,
+          242
+        ]
+      },
+      "hiring": {
+        "jobs": [
+          236,
+          273
+        ],
+        "food": [
+          360,
+          360
+        ],
+        "wage": [
+          70800,
+          81900
+        ],
+        "transfers": [
+          89359,
+          117937
+        ],
+        "longest_spell": [
+          3,
+          6
+        ],
+        "closing_cash": [
+          452,
+          20322
+        ]
+      }
+    },
+    {
+      "horizon": 360,
+      "source": 250,
+      "control": {
+        "jobs": [
+          252,
+          252
+        ],
+        "food": [
+          360,
+          360
+        ],
+        "wage": [
+          75600,
+          75600
+        ],
+        "transfers": [
+          44425,
+          44767
+        ],
+        "longest_spell": [
+          108,
+          108
+        ],
+        "closing_cash": [
+          33360,
+          33539
+        ]
+      },
+      "hiring": {
+        "jobs": [
+          236,
+          273
+        ],
+        "food": [
+          360,
+          360
+        ],
+        "wage": [
+          70800,
+          81900
+        ],
+        "transfers": [
+          89359,
+          117937
+        ],
+        "longest_spell": [
+          3,
+          6
+        ],
+        "closing_cash": [
+          1173,
+          22825
+        ]
+      }
+    },
+    {
+      "horizon": 360,
+      "source": 500,
+      "control": {
+        "jobs": [
+          360,
+          360
+        ],
+        "food": [
+          360,
+          360
+        ],
+        "wage": [
+          108000,
+          108000
+        ],
+        "transfers": [
+          43777,
+          44728
+        ],
+        "longest_spell": [
+          0,
+          0
+        ],
+        "closing_cash": [
+          65675,
+          65916
+        ]
+      },
+      "hiring": {
+        "jobs": [
+          236,
+          273
+        ],
+        "food": [
+          360,
+          360
+        ],
+        "wage": [
+          70800,
+          81900
+        ],
+        "transfers": [
+          89359,
+          117937
+        ],
+        "longest_spell": [
+          3,
+          6
+        ],
+        "closing_cash": [
+          328,
+          20200
+        ]
+      }
+    },
+    {
+      "horizon": 360,
+      "source": 999,
+      "control": {
+        "jobs": [
+          0,
+          0
+        ],
+        "food": [
+          182,
+          189
+        ],
+        "wage": [
+          0,
+          0
+        ],
+        "transfers": [
+          44206,
+          44697
+        ],
+        "longest_spell": [
+          360,
+          360
+        ],
+        "closing_cash": [
+          195,
+          298
+        ]
+      },
+      "hiring": {
+        "jobs": [
+          236,
+          271
+        ],
+        "food": [
+          360,
+          360
+        ],
+        "wage": [
+          70800,
+          81300
+        ],
+        "transfers": [
+          89359,
+          117940
+        ],
+        "longest_spell": [
+          3,
+          5
+        ],
+        "closing_cash": [
+          450,
+          20323
+        ]
+      }
+    },
+    {
+      "horizon": 1001,
+      "source": 0,
+      "control": {
+        "jobs": [
+          591,
+          601
+        ],
+        "food": [
+          799,
+          806
+        ],
+        "wage": [
+          177300,
+          180300
+        ],
+        "transfers": [
+          105428,
+          115159
+        ],
+        "longest_spell": [
+          400,
+          410
+        ],
+        "closing_cash": [
+          116705,
+          121132
+        ]
+      },
+      "hiring": {
+        "jobs": [
+          695,
+          754
+        ],
+        "food": [
+          1001,
+          1001
+        ],
+        "wage": [
+          208500,
+          226200
+        ],
+        "transfers": [
+          336703,
+          372880
+        ],
+        "longest_spell": [
+          3,
+          6
+        ],
+        "closing_cash": [
+          3144,
+          16618
+        ]
+      }
+    },
+    {
+      "horizon": 1001,
+      "source": 250,
+      "control": {
+        "jobs": [
+          626,
+          637
+        ],
+        "food": [
+          1001,
+          1001
+        ],
+        "wage": [
+          187800,
+          191100
+        ],
+        "transfers": [
+          112055,
+          114202
+        ],
+        "longest_spell": [
+          364,
+          375
+        ],
+        "closing_cash": [
+          81243,
+          85164
+        ]
+      },
+      "hiring": {
+        "jobs": [
+          695,
+          757
+        ],
+        "food": [
+          1001,
+          1001
+        ],
+        "wage": [
+          208500,
+          227100
+        ],
+        "transfers": [
+          336423,
+          372258
+        ],
+        "longest_spell": [
+          3,
+          6
+        ],
+        "closing_cash": [
+          6976,
+          20846
+        ]
+      }
+    },
+    {
+      "horizon": 1001,
+      "source": 500,
+      "control": {
+        "jobs": [
+          655,
+          666
+        ],
+        "food": [
+          1001,
+          1001
+        ],
+        "wage": [
+          196500,
+          199800
+        ],
+        "transfers": [
+          110357,
+          115617
+        ],
+        "longest_spell": [
+          335,
+          345
+        ],
+        "closing_cash": [
+          89840,
+          94245
+        ]
+      },
+      "hiring": {
+        "jobs": [
+          695,
+          755
+        ],
+        "food": [
+          1001,
+          1001
+        ],
+        "wage": [
+          208500,
+          226500
+        ],
+        "transfers": [
+          336721,
+          372879
+        ],
+        "longest_spell": [
+          3,
+          6
+        ],
+        "closing_cash": [
+          6632,
+          17413
+        ]
+      }
+    },
+    {
+      "horizon": 1001,
+      "source": 999,
+      "control": {
+        "jobs": [
+          591,
+          600
+        ],
+        "food": [
+          797,
+          807
+        ],
+        "wage": [
+          177300,
+          180000
+        ],
+        "transfers": [
+          109092,
+          116602
+        ],
+        "longest_spell": [
+          401,
+          410
+        ],
+        "closing_cash": [
+          117723,
+          121368
+        ]
+      },
+      "hiring": {
+        "jobs": [
+          695,
+          755
+        ],
+        "food": [
+          1001,
+          1001
+        ],
+        "wage": [
+          208500,
+          226500
+        ],
+        "transfers": [
+          336378,
+          376032
+        ],
+        "longest_spell": [
+          4,
+          6
+        ],
+        "closing_cash": [
+          6228,
+          18326
+        ]
+      }
+    }
+  ]
+}

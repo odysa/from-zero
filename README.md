@@ -1,3 +1,5 @@
+> Development stopped on 2026-12-19. Existing results are preserved; IND6 full economic validation was not run. See [final status](HANDOFF.md) and [publication provenance](reports/PUBLICATION.md).
+
 # From Zero
 
 Mobile-first 单机经济社会模拟游戏。以 Victoria 3 的 POP、Needs、Production Methods 和 Markets 为参考，从普通劳动者成长为创业者、投资者与资本所有者。

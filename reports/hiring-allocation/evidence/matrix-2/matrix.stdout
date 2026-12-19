@@ -1,0 +1,143 @@
+cell 1/360 seed=42 source=0 strategy=0 control days=1001
+cell 2/360 seed=42 source=0 strategy=0 hiring=0 days=1001 status=WorkingAge
+cell 3/360 seed=42 source=0 strategy=0 hiring=1 days=1001 status=WorkingAge
+cell 4/360 seed=42 source=0 strategy=0 hiring=2 days=1001 status=WorkingAge
+cell 5/360 seed=42 source=0 strategy=0 hiring=3 days=1001 status=WorkingAge
+cell 6/360 seed=42 source=0 strategy=0 hiring=4 days=1001 status=WorkingAge
+cell 7/360 seed=42 source=0 strategy=1 control days=1001
+cell 8/360 seed=42 source=0 strategy=1 hiring=0 days=1001 status=WorkingAge
+cell 9/360 seed=42 source=0 strategy=1 hiring=1 days=1001 status=WorkingAge
+cell 10/360 seed=42 source=0 strategy=1 hiring=2 days=1001 status=WorkingAge
+cell 11/360 seed=42 source=0 strategy=1 hiring=3 days=1001 status=WorkingAge
+cell 12/360 seed=42 source=0 strategy=1 hiring=4 days=1001 status=WorkingAge
+cell 13/360 seed=42 source=0 strategy=2 control days=1001
+cell 14/360 seed=42 source=0 strategy=2 hiring=0 days=1001 status=WorkingAge
+cell 15/360 seed=42 source=0 strategy=2 hiring=1 days=1001 status=WorkingAge
+cell 16/360 seed=42 source=0 strategy=2 hiring=2 days=1001 status=WorkingAge
+cell 17/360 seed=42 source=0 strategy=2 hiring=3 days=1001 status=WorkingAge
+cell 18/360 seed=42 source=0 strategy=2 hiring=4 days=1001 status=WorkingAge
+cell 19/360 seed=42 source=250 strategy=0 control days=1001
+cell 20/360 seed=42 source=250 strategy=0 hiring=0 days=1001 status=WorkingAge
+cell 21/360 seed=42 source=250 strategy=0 hiring=1 days=1001 status=WorkingAge
+cell 22/360 seed=42 source=250 strategy=0 hiring=2 days=1001 status=WorkingAge
+cell 23/360 seed=42 source=250 strategy=0 hiring=3 days=1001 status=WorkingAge
+cell 24/360 seed=42 source=250 strategy=0 hiring=4 days=1001 status=WorkingAge
+cell 25/360 seed=42 source=250 strategy=1 control days=1001
+cell 26/360 seed=42 source=250 strategy=1 hiring=0 days=1001 status=WorkingAge
+cell 27/360 seed=42 source=250 strategy=1 hiring=1 days=1001 status=WorkingAge
+cell 28/360 seed=42 source=250 strategy=1 hiring=2 days=1001 status=WorkingAge
+cell 29/360 seed=42 source=250 strategy=1 hiring=3 days=1001 status=WorkingAge
+cell 30/360 seed=42 source=250 strategy=1 hiring=4 days=1001 status=WorkingAge
+cell 31/360 seed=42 source=250 strategy=2 control days=1001
+cell 32/360 seed=42 source=250 strategy=2 hiring=0 days=1001 status=WorkingAge
+cell 33/360 seed=42 source=250 strategy=2 hiring=1 days=1001 status=WorkingAge
+cell 34/360 seed=42 source=250 strategy=2 hiring=2 days=1001 status=WorkingAge
+cell 35/360 seed=42 source=250 strategy=2 hiring=3 days=1001 status=WorkingAge
+cell 36/360 seed=42 source=250 strategy=2 hiring=4 days=1001 status=WorkingAge
+cell 37/360 seed=42 source=500 strategy=0 control days=1001
+cell 38/360 seed=42 source=500 strategy=0 hiring=0 days=1001 status=WorkingAge
+cell 39/360 seed=42 source=500 strategy=0 hiring=1 days=1001 status=WorkingAge
+cell 40/360 seed=42 source=500 strategy=0 hiring=2 days=1001 status=WorkingAge
+cell 41/360 seed=42 source=500 strategy=0 hiring=3 days=1001 status=WorkingAge
+cell 42/360 seed=42 source=500 strategy=0 hiring=4 days=1001 status=WorkingAge
+cell 43/360 seed=42 source=500 strategy=1 control days=1001
+cell 44/360 seed=42 source=500 strategy=1 hiring=0 days=1001 status=WorkingAge
+cell 45/360 seed=42 source=500 strategy=1 hiring=1 days=1001 status=WorkingAge
+cell 46/360 seed=42 source=500 strategy=1 hiring=2 days=1001 status=WorkingAge
+cell 47/360 seed=42 source=500 strategy=1 hiring=3 days=1001 status=WorkingAge
+cell 48/360 seed=42 source=500 strategy=1 hiring=4 days=1001 status=WorkingAge
+cell 49/360 seed=42 source=500 strategy=2 control days=1001
+cell 50/360 seed=42 source=500 strategy=2 hiring=0 days=1001 status=WorkingAge
+cell 51/360 seed=42 source=500 strategy=2 hiring=1 days=1001 status=WorkingAge
+cell 52/360 seed=42 source=500 strategy=2 hiring=2 days=1001 status=WorkingAge
+cell 53/360 seed=42 source=500 strategy=2 hiring=3 days=1001 status=WorkingAge
+cell 54/360 seed=42 source=500 strategy=2 hiring=4 days=1001 status=WorkingAge
+cell 55/360 seed=42 source=999 strategy=0 control days=1001
+cell 56/360 seed=42 source=999 strategy=0 hiring=0 days=1001 status=WorkingAge
+cell 57/360 seed=42 source=999 strategy=0 hiring=1 days=1001 status=WorkingAge
+cell 58/360 seed=42 source=999 strategy=0 hiring=2 days=1001 status=WorkingAge
+cell 59/360 seed=42 source=999 strategy=0 hiring=3 days=1001 status=WorkingAge
+cell 60/360 seed=42 source=999 strategy=0 hiring=4 days=1001 status=WorkingAge
+cell 61/360 seed=42 source=999 strategy=1 control days=1001
+cell 62/360 seed=42 source=999 strategy=1 hiring=0 days=1001 status=WorkingAge
+cell 63/360 seed=42 source=999 strategy=1 hiring=1 days=1001 status=WorkingAge
+cell 64/360 seed=42 source=999 strategy=1 hiring=2 days=1001 status=WorkingAge
+cell 65/360 seed=42 source=999 strategy=1 hiring=3 days=1001 status=WorkingAge
+cell 66/360 seed=42 source=999 strategy=1 hiring=4 days=1001 status=WorkingAge
+cell 67/360 seed=42 source=999 strategy=2 control days=1001
+cell 68/360 seed=42 source=999 strategy=2 hiring=0 days=1001 status=WorkingAge
+cell 69/360 seed=42 source=999 strategy=2 hiring=1 days=1001 status=WorkingAge
+cell 70/360 seed=42 source=999 strategy=2 hiring=2 days=1001 status=WorkingAge
+cell 71/360 seed=42 source=999 strategy=2 hiring=3 days=1001 status=WorkingAge
+cell 72/360 seed=42 source=999 strategy=2 hiring=4 days=1001 status=WorkingAge
+cell 73/360 seed=7 source=0 strategy=0 control days=1001
+cell 74/360 seed=7 source=0 strategy=0 hiring=0 days=1001 status=WorkingAge
+cell 75/360 seed=7 source=0 strategy=0 hiring=1 days=1001 status=WorkingAge
+cell 76/360 seed=7 source=0 strategy=0 hiring=2 days=1001 status=WorkingAge
+cell 77/360 seed=7 source=0 strategy=0 hiring=3 days=1001 status=WorkingAge
+cell 78/360 seed=7 source=0 strategy=0 hiring=4 days=1001 status=WorkingAge
+cell 79/360 seed=7 source=0 strategy=1 control days=1001
+cell 80/360 seed=7 source=0 strategy=1 hiring=0 days=1001 status=WorkingAge
+cell 81/360 seed=7 source=0 strategy=1 hiring=1 days=1001 status=WorkingAge
+cell 82/360 seed=7 source=0 strategy=1 hiring=2 days=1001 status=WorkingAge
+cell 83/360 seed=7 source=0 strategy=1 hiring=3 days=1001 status=WorkingAge
+cell 84/360 seed=7 source=0 strategy=1 hiring=4 days=1001 status=WorkingAge
+cell 85/360 seed=7 source=0 strategy=2 control days=1001
+cell 86/360 seed=7 source=0 strategy=2 hiring=0 days=1001 status=WorkingAge
+cell 87/360 seed=7 source=0 strategy=2 hiring=1 days=1001 status=WorkingAge
+cell 88/360 seed=7 source=0 strategy=2 hiring=2 days=1001 status=WorkingAge
+cell 89/360 seed=7 source=0 strategy=2 hiring=3 days=1001 status=WorkingAge
+cell 90/360 seed=7 source=0 strategy=2 hiring=4 days=1001 status=WorkingAge
+cell 91/360 seed=7 source=250 strategy=0 control days=1001
+cell 92/360 seed=7 source=250 strategy=0 hiring=0 days=1001 status=WorkingAge
+cell 93/360 seed=7 source=250 strategy=0 hiring=1 days=1001 status=WorkingAge
+cell 94/360 seed=7 source=250 strategy=0 hiring=2 days=1001 status=WorkingAge
+cell 95/360 seed=7 source=250 strategy=0 hiring=3 days=1001 status=WorkingAge
+cell 96/360 seed=7 source=250 strategy=0 hiring=4 days=1001 status=WorkingAge
+cell 97/360 seed=7 source=250 strategy=1 control days=1001
+cell 98/360 seed=7 source=250 strategy=1 hiring=0 days=1001 status=WorkingAge
+cell 99/360 seed=7 source=250 strategy=1 hiring=1 days=1001 status=WorkingAge
+cell 100/360 seed=7 source=250 strategy=1 hiring=2 days=1001 status=WorkingAge
+cell 101/360 seed=7 source=250 strategy=1 hiring=3 days=1001 status=WorkingAge
+cell 102/360 seed=7 source=250 strategy=1 hiring=4 days=1001 status=WorkingAge
+cell 103/360 seed=7 source=250 strategy=2 control days=1001
+cell 104/360 seed=7 source=250 strategy=2 hiring=0 days=1001 status=WorkingAge
+cell 105/360 seed=7 source=250 strategy=2 hiring=1 days=1001 status=WorkingAge
+cell 106/360 seed=7 source=250 strategy=2 hiring=2 days=1001 status=WorkingAge
+cell 107/360 seed=7 source=250 strategy=2 hiring=3 days=1001 status=WorkingAge
+cell 108/360 seed=7 source=250 strategy=2 hiring=4 days=1001 status=WorkingAge
+cell 109/360 seed=7 source=500 strategy=0 control days=1001
+cell 110/360 seed=7 source=500 strategy=0 hiring=0 days=1001 status=WorkingAge
+cell 111/360 seed=7 source=500 strategy=0 hiring=1 days=1001 status=WorkingAge
+cell 112/360 seed=7 source=500 strategy=0 hiring=2 days=1001 status=WorkingAge
+cell 113/360 seed=7 source=500 strategy=0 hiring=3 days=1001 status=WorkingAge
+cell 114/360 seed=7 source=500 strategy=0 hiring=4 days=1001 status=WorkingAge
+cell 115/360 seed=7 source=500 strategy=1 control days=1001
+cell 116/360 seed=7 source=500 strategy=1 hiring=0 days=1001 status=WorkingAge
+cell 117/360 seed=7 source=500 strategy=1 hiring=1 days=1001 status=WorkingAge
+cell 118/360 seed=7 source=500 strategy=1 hiring=2 days=1001 status=WorkingAge
+cell 119/360 seed=7 source=500 strategy=1 hiring=3 days=1001 status=WorkingAge
+cell 120/360 seed=7 source=500 strategy=1 hiring=4 days=1001 status=WorkingAge
+cell 121/360 seed=7 source=500 strategy=2 control days=1001
+cell 122/360 seed=7 source=500 strategy=2 hiring=0 days=1001 status=WorkingAge
+cell 123/360 seed=7 source=500 strategy=2 hiring=1 days=1001 status=WorkingAge
+cell 124/360 seed=7 source=500 strategy=2 hiring=2 days=1001 status=WorkingAge
+cell 125/360 seed=7 source=500 strategy=2 hiring=3 days=1001 status=WorkingAge
+cell 126/360 seed=7 source=500 strategy=2 hiring=4 days=1001 status=WorkingAge
+cell 127/360 seed=7 source=999 strategy=0 control days=1001
+cell 128/360 seed=7 source=999 strategy=0 hiring=0 days=1001 status=WorkingAge
+cell 129/360 seed=7 source=999 strategy=0 hiring=1 days=1001 status=WorkingAge
+cell 130/360 seed=7 source=999 strategy=0 hiring=2 days=1001 status=WorkingAge
+cell 131/360 seed=7 source=999 strategy=0 hiring=3 days=1001 status=WorkingAge
+cell 132/360 seed=7 source=999 strategy=0 hiring=4 days=1001 status=WorkingAge
+cell 133/360 seed=7 source=999 strategy=1 control days=1001
+cell 134/360 seed=7 source=999 strategy=1 hiring=0 days=1001 status=WorkingAge
+cell 135/360 seed=7 source=999 strategy=1 hiring=1 days=1001 status=WorkingAge
+cell 136/360 seed=7 source=999 strategy=1 hiring=2 days=1001 status=WorkingAge
+cell 137/360 seed=7 source=999 strategy=1 hiring=3 days=1001 status=WorkingAge
+cell 138/360 seed=7 source=999 strategy=1 hiring=4 days=1001 status=WorkingAge
+cell 139/360 seed=7 source=999 strategy=2 control days=1001
+cell 140/360 seed=7 source=999 strategy=2 hiring=0 days=1001 status=WorkingAge
+cell 141/360 seed=7 source=999 strategy=2 hiring=1 days=1001 status=WorkingAge
+cell 142/360 seed=7 source=999 strategy=2 hiring=2 days=1001 status=WorkingAge
+cell 143/360 seed=7 source=999 strategy=2 hiring=3 days=1001 status=WorkingAge

@@ -1,0 +1,17 @@
+{
+  "rows": 360360,
+  "preoptimization_rows_matched": 28980,
+  "preoptimization_saves_matched": 28,
+  "control_rows_matched": 60060,
+  "paths": 360,
+  "same_state_forks": 1800,
+  "fork_firm_rows": 540000,
+  "independent_full_allocations": 1800,
+  "gate1_passes": 20,
+  "gate2_passes": 5,
+  "gate3_failure_count": 0,
+  "gate4_failure_count": 6,
+  "censored_pairs": 0,
+  "all_screening_gates_pass": false,
+  "default_adopted": false
+}

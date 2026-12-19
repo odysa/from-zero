@@ -1,0 +1,8 @@
+{
+  "TOOLCHAIN.txt": "441e13fe2bd03db7b5f95cb495f685cd762e5f32dc1749baea7ae873cb5009cd",
+  "test.stdout": "a5f7438bb17b8b5b55af91db61a20a293d1b98d043fb4315d740195c68a5a89c",
+  "bridge-test.stdout": "4807bf7b2ff7831b0efedeed3b61192466b23bd2c397dd24c9d1842354e0f775",
+  "bridge-test.stderr": "0ccb8a56679306da26a17d51d9809a73f0aeddabc027443be532d290f0e108f3",
+  "RECEIPT.json": "535394fc16630f770ea51dcd5a45f44df6050523eab938a81eec03fb1e3525c5",
+  "test.stderr": "6b96e062c470ad85aa129e042b8f0ca76189ad28978d4626d3e11143724b7ff8"
+}

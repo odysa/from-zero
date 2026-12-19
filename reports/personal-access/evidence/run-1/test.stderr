@@ -1,0 +1,6 @@
+   Compiling from-zero-sim v0.1.0 (<WORKSPACE>/work/from-zero-ownership)
+    Finished `release` profile [optimized] target(s) in 17.69s
+     Running unittests src/lib.rs (target/release/deps/from_zero_sim-d98ad6e2e31d49f9)
+     Running unittests src/main.rs (target/release/deps/from_zero_sim-b8a0973b2884503b)
+     Running tests/snapshot_roundtrip.rs (target/release/deps/snapshot_roundtrip-35ff1cfea1e141fb)
+   Doc-tests from_zero_sim

@@ -1,3 +1,24 @@
+# Final development status — 2026-12-19
+
+Development and experiments are stopped at the owner's request. This snapshot
+publishes existing work only; it adds no new validation run.
+
+- The adopted joint shop budget remains the default. Historical saves keep their policy.
+- Individual lifecycle, pooled-transfer rounding and weighted hiring are opt-in modes.
+- Weighted hiring passed mechanical checks but failed the frozen food-access
+  protection in six paired cases; default adoption was rejected.
+- The opt-in food-reserve mode (IND6) is implemented. Its corrected preflight
+  passed 115 tests and reproduced 1,800 legacy CSV rows. The first failed
+  boundary fixture and its correction are both preserved.
+- The full 600-path food-reserve panel and its independent economic audit were
+  **not run**. Food/housing improvements and adoption are unverified.
+- Browser work and finance/ownership integration remain incomplete. This is a
+  simulator development snapshot, not a finished game.
+
+Read reports/hiring-allocation/REPORT.md, reports/housing-observation/REPORT.md
+and reports/food-reserve/REVIEW.md for measured results and limitations.
+Historical “next” instructions below are superseded by this stop status.
+
 # From Zero — development handoff
 
 ## Product decisions (latest discussion)
@@ -42,3 +63,147 @@ The five-seed observation at 80cba19 found zero paid-mill cash-limited input
 events and zero candidate budget-cap differences over 18.25 million mill-days.
 No mill budget rule is adopted. Mill diagnostics are now available, with cash,
 supply and storage constraints kept separate. See reports/mill-observation.
+
+## Current next observation: household food distribution
+The earlier procurement, resale and mill-budget follow-ups are closed; use their
+reports instead of the historical active-task list above. The next prepared
+observation is in reports/household-observation/PLAN.md: five adopted-policy
+seeds, full POP-group rows for the final year, affordability versus supply
+shortfalls and buyer position. Exporter and analyser have been validated: 43 tests and five runs pass, with
+1825000 final-year POP rows reconciled. Coverage is81.72–85.22%; mean daily
+p10 is0.501–0.552. Offered food sells out daily in every seed. See REPORT.md
+for distinct affordability/supply mechanisms and rotation-window caveats.
+No rationing policy is implemented or adopted.
+
+## Bounded individual start (task24)
+`individual::Scenario` now provides a distinct person/account through a private
+singleton settlement adapter, conserved adult/cash extraction, personal daily
+receipts, authorization/sequence checks and IND1 save/replay. This is opt-in and
+halts after29days before monthly demographics; ordinary World is unchanged.
+See reports/individual/REPORT.md for68 passing tests, the preserved first fixture
+failure,145 short replay comparisons and important limitations. All five example
+seeds share the same pre-demographic cash-flow path, not independent outcomes.
+Only advance is player-controlled; jobs/consumption remain automatic and pooled
+transfers are not share dividends. Resolve labor decisions/lifecycle before
+lifting the horizon; OWN1 remains unconnected. Browser work remains deferred.
+
+## Personal labor choices (task26)
+Opt-in `individual::labor_choice::ChoiceScenario` adds per-day AnyJob, selected
+sector or Rest with IND2 full-state replay.76tests and145 mixed-choice example
+replays passed;116AnyJob day comparisons match the original IND1 state and
+receipts. See reports/labor-choice/REPORT.md for evidence and limits. Both
+individual modes still stop after29days; consumption is automatic and OWN1 is
+not integrated. Next core work is an explicit personal lifecycle/estate contract
+before lifting the horizon. No performance or welfare improvement is claimed.
+
+## Monthly single-life scenario (task28)
+Opt-in `individual::life::LifeScenario`/IND3 advances across monthly boundaries,
+with synthetic age/retirement/mortality and terminal cash estate to the source
+POP.86tests and1800example replay comparisons passed; old IND1/IND2still stop
+at29days. See reports/lifecycle/REPORT.md for controlled death/retirement fixtures
+and360dayexamples. No ownership/pension/succession integration. Example players
+worked only1day and obtained food on180–184of360days; correctness is not healthy
+gameplay. Next core work: diagnose personal hiring/food access before another
+policy or finance expansion. Ordinary economics/public branch remain unchanged.
+
+## Personal access audit (task29)
+Source-only audit and the next observation contract are in
+reports/personal-access/PLAN.md. The example uses a 1001-entry POP rotation,
+starts the person at index1, and rests exactly on day2 when their queue rank is0;
+360days do not cover a full rotation. This scheduling confound is not a measured
+causal diagnosis. Next implement transient hiring/retail turn diagnostics with
+byte-identical observer parity, then compare source positions and fixed strategy
+phases over one rotation. No policy change is selected; no new runs in this audit.
+
+## Personal access observations delivered (task30)
+Measured239b011adds transient advance_observed/AccessDay without changing IND3
+or policy.91tests and60060daily byte comparisons passed; old1800CSVrows reproduce.
+See reports/personal-access/REPORT.md: all missed seeking days had accepted-sector
+budgets consumed before player rank; all3522personal food gaps were unaffordable
+with stock at turn. First360AnyJob employment spans0–360days across sourcepositions.
+Source999also receives accumulated pooled-transfer rounding residuals as last
+recipient. Next isolate a conserved fairer rounding contract before a separate
+queue scheduling trial; do not conflate the two position effects. No policyadopted.
+
+## Pooled-transfer rounding contract (task31)
+Source-only contract: reports/pool-rounding/CONTRACT.md. Proposed opt-in IND4
+PoolScenario uses per-adult largest remainders with deterministic rotating
+account-ID ties: exact pool conservation, each account within one cent of quota.
+Legacy World/IND1/IND2/IND3 retain existing behavior. No implementation or new
+execution yet. Freeze mechanical checks and60paired1001day descriptive scenarios
+before adoption; do not combine with hiring changes. Household split-invariance,
+long-term fairness and improved welfare are not promised by this rounding rule.
+
+## Opt-in pooled-transfer rounding delivered (task32)
+Measured841379e implements PoolScenario/IND4 with the contracted largest-remainder
+rule and legacy formats unchanged.98tests,120120daily replay checks,360same-state
+forks and720full-account independent checks passed; old1800CSVrows byte-identical
+and60060old matrix rows matched. See reports/pool-rounding/REPORT.md for scope.
+Source999always-AnyJob first360food access falls360→182–189days after losing the
+rounding windfall, still0employed days. Thus allocation correctness is not a
+healthy-gameplay claim. Keep new mode opt-in; use it as a declared baseline for
+separate hiring-allocation investigation. No default adoption/public push.
+
+## Hiring allocation contract (task33)
+Source-only design in reports/hiring-allocation/CONTRACT.md: explicit IND4 control,
+opt-in IND5 weighted sampling of remaining adults without replacement, separate
+serialized hiring RNG and unchanged old formats. No player priority. Requires
+legacy reproduction, exact allocation checks,300 treatment/60 control paths and
+frozen gameplay/regression gates before any adoption review. No implementation
+or new run yet; next implement the isolated trial. Default remains unchanged.
+
+## Weighted hiring trial delivered (task34)
+Opt-in HiringScenario/IND5 on fixed IND4 is implemented and validated. Engine
+7acabb0; continuation driver1785a08.107tests,360360unique daily replay checks,
+60060old control rows,1800forks and1800independently replayed full allocations
+pass. Default adoption is rejected: six mixed-strategy pairs lose6–17food days
+over1001days, violating the fixed5day protection, despite improved employment
+position balance and aggregate coverage. See reports/hiring-allocation/REPORT.md
+for every failed cell and preserved interrupted-run evidence. Old modes/defaults
+remain unchanged. Next audit daily affordability in failed and matched passing
+pairs before another policy; no browser/finance expansion or public push.
+
+## Hiring affordability audit (task35)
+Read-only d8cfb26 audit reconciles all12fixed paths/12012days, including6failed
+and4passing treatment pairs. Large extra rent outflows accompany depleted cash
+buffers; worstpair rent18435→255930c. Foodstillcomesbeforerent, and exact food
+quotes on gap days were omitted from the old exporter. No causal rent claim or
+new policy follows. See reports/hiring-affordability/REPORT.md. Next specify
+byte-preserving housing/price/cash observations for the same12paths before any
+counterfactual or rule change.
+
+## Food and housing observation contract (task36)
+Source-only contract in reports/housing-observation/CONTRACT.md freezes the same
+12paths/12012days, exact settlement versus next quotes, phase cash, nominal versus
+affordable housing demand, occupancy and pool cash. Require daily receipt/save/RNG
+parity, original row/final-save reproduction and independent price/accounting
+checks. No implementation, execution, policy change or adoption in this tranche.
+Next implement transient observations and a bounded runner in a separate task.
+
+## Food and housing observation delivered (task37)
+Measured1addc9e adds transient phase cash and housing records.109tests,
+12012daily receipt/save/RNG comparisons,12012old rows,12old final saves and
+1800legacy rows pass first attempt. Worstday965 cash146c versus food157c,
+thenrent126c andpool125c; foodstillfirst. Alltenpairs first affordablehousing
+difference37,occupancy38,rentquote39,foodquote40; priorcashdiffersdays1–8.
+See reports/housing-observation/REPORT.md for all failed/passing paths and
+causal limits. No rule/default adoption. Next freeze a separate counterfactual
+contract before changing housing spending, measuring both food and housing.
+
+## One-day food reserve contract (task38)
+Source-only reports/food-reserve/CONTRACT.md freezes opt-in ReserveScenario/IND6:
+every household retains current population times the already-known next food
+quote before housing. Separate cash-affordable, policy-withheld and physical
+housing shortfalls. Fixed300 IND5/300 IND6 paths, original IND4 reference, six
+failed-cell recovery plus universal food/housing/wage protections. No code or
+runs yet; no default adoption. Implement separately with old-byte reproduction,
+whole-wrapper rollback, independent settlement replay and fresh named slots.
+
+## Reserve implementation and preflight (task39, ongoing)
+Opt-in ReserveScenario/IND6 and housing policy/observations are implemented.
+115tests and1800legacy rows pass at ba261c4. First preflight failed because a
+new test generated negative cash at R=0; raw evidence retained, fixture corrected.
+See reports/food-reserve/REVIEW.md. Full600path panel remains unexecuted;
+run_panel.py must use a fresh named slot, never a released preflight slot.
+No welfare, adoption or default-policy claim. scheduler queues the full window
+after current qualification/binding work; do not treat this as execution permission.

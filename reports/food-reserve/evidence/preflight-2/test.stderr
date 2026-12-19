@@ -1,0 +1,15 @@
+   Compiling from-zero-sim v0.1.0 (/workspace/work/from-zero-ownership)
+warning: unused import: `PoolScenario`
+ --> examples/reserve.rs:2:134
+  |
+2 | ...e::{LifeDay,Status,Outcome,access::Retail},pool_rounding::{PoolScenario,PoolAudit},food_reserve::ReserveScenario,hiring::{HiringSc...
+  |                                                               ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `from-zero-sim` (example "reserve") generated 1 warning (run `cargo fix --example "reserve" -p from-zero-sim` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 13.36s
+     Running unittests src/lib.rs (target/release/deps/from_zero_sim-d98ad6e2e31d49f9)
+     Running unittests src/main.rs (target/release/deps/from_zero_sim-b8a0973b2884503b)
+     Running tests/snapshot_roundtrip.rs (target/release/deps/snapshot_roundtrip-35ff1cfea1e141fb)
+   Doc-tests from_zero_sim

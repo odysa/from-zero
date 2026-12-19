@@ -1,0 +1,107 @@
+{
+  "slot": "fa0b38ef",
+  "start": "2026-12-16T08:42:55.945845+00:00",
+  "source": "841379ec0cf98c6f6b058e173c4cb464703a4994",
+  "untimed": true,
+  "budget_seconds": 480,
+  "commands": [
+    {
+      "name": "rustc",
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "start": "2026-12-16T08:42:55.963375+00:00",
+      "exit": 0,
+      "end": "2026-12-16T08:42:56.165961+00:00"
+    },
+    {
+      "name": "cargo",
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "start": "2026-12-16T08:42:56.166112+00:00",
+      "exit": 0,
+      "end": "2026-12-16T08:42:56.257504+00:00"
+    },
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-16T08:42:56.257628+00:00",
+      "exit": 0,
+      "end": "2026-12-16T08:43:17.291284+00:00"
+    },
+    {
+      "name": "bridge-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "-j",
+        "4",
+        "--manifest-path",
+        "bridge/Cargo.toml",
+        "--",
+        "--test-threads=4"
+      ],
+      "start": "2026-12-16T08:43:17.291520+00:00",
+      "exit": 0,
+      "end": "2026-12-16T08:43:26.507996+00:00"
+    },
+    {
+      "name": "lifecycle",
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "lifecycle",
+        "--",
+        "<workspace>/deliverables/pool-rounding-raw-1/legacy"
+      ],
+      "start": "2026-12-16T08:43:26.508207+00:00",
+      "exit": 0,
+      "end": "2026-12-16T08:43:29.314728+00:00"
+    },
+    {
+      "name": "matrix",
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "-j",
+        "4",
+        "--example",
+        "pool_rounding",
+        "--",
+        "<workspace>/deliverables/pool-rounding-raw-1/matrix"
+      ],
+      "start": "2026-12-16T08:43:29.314909+00:00",
+      "exit": 0,
+      "end": "2026-12-16T08:47:48.120268+00:00"
+    },
+    {
+      "name": "analyze",
+      "argv": [
+        "python3",
+        "reports/pool-rounding/analyze.py",
+        "<workspace>/deliverables/pool-rounding-raw-1"
+      ],
+      "start": "2026-12-16T08:47:48.120430+00:00",
+      "exit": 0,
+      "end": "2026-12-16T08:47:52.044393+00:00"
+    }
+  ],
+  "end": "2026-12-16T08:47:52.044578+00:00"
+}

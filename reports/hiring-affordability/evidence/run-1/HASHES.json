@@ -1,0 +1,20 @@
+[
+  {
+    "file": "RECEIPT.json",
+    "raw_sha256": "662cdbdfd03f41778707a7dc94773cf1691beabb5fab39613fda4489e562ee60",
+    "packaged_sha256": "662cdbdfd03f41778707a7dc94773cf1691beabb5fab39613fda4489e562ee60",
+    "bytes": 386
+  },
+  {
+    "file": "RESULTS.json",
+    "raw_sha256": "e827221d84a79a7968f1af1443d093995e284e886c28c0b2d886002cfcc92a16",
+    "packaged_sha256": "e827221d84a79a7968f1af1443d093995e284e886c28c0b2d886002cfcc92a16",
+    "bytes": 57372
+  },
+  {
+    "file": "selected-days.csv",
+    "raw_sha256": "10774e2321760862ee942ca1cd2c34829400d076e4a6d68e7829d17f3d5a1833",
+    "packaged_sha256": "10774e2321760862ee942ca1cd2c34829400d076e4a6d68e7829d17f3d5a1833",
+    "bytes": 765809
+  }
+]

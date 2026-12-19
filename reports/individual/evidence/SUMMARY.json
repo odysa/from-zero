@@ -1,0 +1,52 @@
+[
+  {
+    "seed": 42,
+    "days": 29,
+    "employed_days": 2,
+    "food_days": 29,
+    "housed_days": 28,
+    "wages": 600,
+    "pooled_transfer": 4826,
+    "closing_cash": 1442
+  },
+  {
+    "seed": 7,
+    "days": 29,
+    "employed_days": 2,
+    "food_days": 29,
+    "housed_days": 28,
+    "wages": 600,
+    "pooled_transfer": 4826,
+    "closing_cash": 1442
+  },
+  {
+    "seed": 1234,
+    "days": 29,
+    "employed_days": 2,
+    "food_days": 29,
+    "housed_days": 28,
+    "wages": 600,
+    "pooled_transfer": 4826,
+    "closing_cash": 1442
+  },
+  {
+    "seed": 2026,
+    "days": 29,
+    "employed_days": 2,
+    "food_days": 29,
+    "housed_days": 28,
+    "wages": 600,
+    "pooled_transfer": 4826,
+    "closing_cash": 1442
+  },
+  {
+    "seed": 9001,
+    "days": 29,
+    "employed_days": 2,
+    "food_days": 29,
+    "housed_days": 28,
+    "wages": 600,
+    "pooled_transfer": 4826,
+    "closing_cash": 1442
+  }
+]

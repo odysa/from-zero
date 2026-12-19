@@ -1,0 +1,207 @@
+{
+  "seeds": {
+    "42": {
+      "windows": {
+        "365": {
+          "requested_capacity": 2748403,
+          "resident_need": 31863480,
+          "ratio": "2748403/31863480",
+          "ratio_display": 0.08625558162510812,
+          "positive_days": 365,
+          "pass": true,
+          "B_sum": 2748450,
+          "B_budget_sum": 0,
+          "food_produced": 27136018,
+          "food_traded": 27136018,
+          "trapped_unique": 22,
+          "trapped_all_days": 22,
+          "budget_unique": 0
+        },
+        "1000": {
+          "requested_capacity": 7529970,
+          "resident_need": 87422620,
+          "ratio": "752997/8742262",
+          "ratio_display": 0.08613297107773708,
+          "positive_days": 1000,
+          "pass": true,
+          "B_sum": 7530000,
+          "B_budget_sum": 0,
+          "food_produced": 74375518,
+          "food_traded": 74375518,
+          "trapped_unique": 22,
+          "trapped_all_days": 22,
+          "budget_unique": 0
+        }
+      },
+      "passes_both": true,
+      "first_positive_day": 1380,
+      "last_positive_day": 36500,
+      "daily_rows": 36500,
+      "shop_rows": 100000,
+      "snapshot_checks": 1000
+    },
+    "7": {
+      "windows": {
+        "365": {
+          "requested_capacity": 2587781,
+          "resident_need": 32009950,
+          "ratio": "369683/4572850",
+          "ratio_display": 0.08084301912374121,
+          "positive_days": 365,
+          "pass": true,
+          "B_sum": 2587850,
+          "B_budget_sum": 0,
+          "food_produced": 27279714,
+          "food_traded": 27279714,
+          "trapped_unique": 13,
+          "trapped_all_days": 13,
+          "budget_unique": 0
+        },
+        "1000": {
+          "requested_capacity": 7089866,
+          "resident_need": 87848440,
+          "ratio": "3544933/43924220",
+          "ratio_display": 0.08070565624159064,
+          "positive_days": 1000,
+          "pass": true,
+          "B_sum": 7090000,
+          "B_budget_sum": 0,
+          "food_produced": 75288997,
+          "food_traded": 75288997,
+          "trapped_unique": 13,
+          "trapped_all_days": 13,
+          "budget_unique": 0
+        }
+      },
+      "passes_both": true,
+      "first_positive_day": 1343,
+      "last_positive_day": 36500,
+      "daily_rows": 36500,
+      "shop_rows": 100000,
+      "snapshot_checks": 1000
+    },
+    "1234": {
+      "windows": {
+        "365": {
+          "requested_capacity": 3890614,
+          "resident_need": 31716190,
+          "ratio": "1945307/15858095",
+          "ratio_display": 0.1226696523132192,
+          "positive_days": 365,
+          "pass": true,
+          "B_sum": 3890535,
+          "B_budget_sum": 0,
+          "food_produced": 26232493,
+          "food_traded": 26232493,
+          "trapped_unique": 11,
+          "trapped_all_days": 11,
+          "budget_unique": 0
+        },
+        "1000": {
+          "requested_capacity": 10659145,
+          "resident_need": 87060200,
+          "ratio": "2131829/17412040",
+          "ratio_display": 0.12243418921619753,
+          "positive_days": 1000,
+          "pass": true,
+          "B_sum": 10659000,
+          "B_budget_sum": 0,
+          "food_produced": 71867243,
+          "food_traded": 71867243,
+          "trapped_unique": 11,
+          "trapped_all_days": 11,
+          "budget_unique": 0
+        }
+      },
+      "passes_both": true,
+      "first_positive_day": 1355,
+      "last_positive_day": 36500,
+      "daily_rows": 36500,
+      "shop_rows": 100000,
+      "snapshot_checks": 1000
+    },
+    "2026": {
+      "windows": {
+        "365": {
+          "requested_capacity": 3911705,
+          "resident_need": 31567620,
+          "ratio": "111763/901932",
+          "ratio_display": 0.1239151066821002,
+          "positive_days": 365,
+          "pass": true,
+          "B_sum": 3911705,
+          "B_budget_sum": 0,
+          "food_produced": 25797891,
+          "food_traded": 25797891,
+          "trapped_unique": 12,
+          "trapped_all_days": 12,
+          "budget_unique": 0
+        },
+        "1000": {
+          "requested_capacity": 10717000,
+          "resident_need": 86665970,
+          "ratio": "1071700/8666597",
+          "ratio_display": 0.12365868633328629,
+          "positive_days": 1000,
+          "pass": true,
+          "B_sum": 10717000,
+          "B_budget_sum": 0,
+          "food_produced": 70877583,
+          "food_traded": 70877583,
+          "trapped_unique": 12,
+          "trapped_all_days": 12,
+          "budget_unique": 0
+        }
+      },
+      "passes_both": true,
+      "first_positive_day": 1439,
+      "last_positive_day": 36500,
+      "daily_rows": 36500,
+      "shop_rows": 100000,
+      "snapshot_checks": 1000
+    },
+    "9001": {
+      "windows": {
+        "365": {
+          "requested_capacity": 2878827,
+          "resident_need": 31551690,
+          "ratio": "959609/10517230",
+          "ratio_display": 0.09124161019584054,
+          "positive_days": 365,
+          "pass": true,
+          "B_sum": 2878755,
+          "B_budget_sum": 0,
+          "food_produced": 26889800,
+          "food_traded": 26889800,
+          "trapped_unique": 12,
+          "trapped_all_days": 12,
+          "budget_unique": 2
+        },
+        "1000": {
+          "requested_capacity": 7887012,
+          "resident_need": 86582650,
+          "ratio": "563358/6184475",
+          "ratio_display": 0.09109229158497689,
+          "positive_days": 1000,
+          "pass": true,
+          "B_sum": 7887000,
+          "B_budget_sum": 0,
+          "food_produced": 73635660,
+          "food_traded": 73635660,
+          "trapped_unique": 12,
+          "trapped_all_days": 12,
+          "budget_unique": 2
+        }
+      },
+      "passes_both": true,
+      "first_positive_day": 1440,
+      "last_positive_day": 36500,
+      "daily_rows": 36500,
+      "shop_rows": 100000,
+      "snapshot_checks": 1000
+    }
+  },
+  "gate": "same >=3/5 seeds, both windows: ratio>=1/200 and positive days>=half",
+  "pass_count": 5,
+  "priority_pass": true
+}
